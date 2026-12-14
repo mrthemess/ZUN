@@ -40,6 +40,7 @@ button,input{font:inherit;color:inherit}
 /* panel */
 #panel{max-width:1100px;margin:0 auto;padding:28px 16px 60px}
 #panel header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:22px}
+#panel .acts{display:flex;gap:8px;flex-wrap:wrap}#panel .acts a{text-decoration:none}
 #panel h1{font-size:2rem;margin:0}
 #panel header p{margin:4px 0 0;color:var(--muted)}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
@@ -75,7 +76,7 @@ button,input{font:inherit;color:inherit}
 <section id="panel" hidden>
   <header>
     <div><h1>🔧 Pokój nauczycielski</h1><p>Narzędzia tylko dla prowadzącego. Kawa jest w szafce, ale jej nie ma.</p></div>
-    <button class="btn ghost" id="out" type="button">Wyloguj</button>
+    <div class="acts"><a class="btn ghost" href="../index.html">← Strona główna</a><button class="btn ghost" id="out" type="button">Wyloguj</button></div>
   </header>
   <div id="grid"></div>
 </section>
@@ -92,8 +93,8 @@ button,input{font:inherit;color:inherit}
 <script>
 (function(){
   // HASLO i LISTA wpisuje skrypty/zaplecze.py – nie edytuj ręcznie
-  var HASLO=/*haslo*/'e160c50d0611a74bab4ecb4dbdeda4ad4e7167c6d535eea9a1dd3e4964a10220'/*/haslo*/;
-  var LISTA=/*lista*/[{"id": "minutnik", "nazwa": "Minutnik", "ikona": "⏱️", "opis": "Duży licznik czasu na tablicę: kartkówka, praca w grupach, przerwa na oddech."}]/*/lista*/;
+  var HASLO=/*haslo*/'4321a760da61c4a13b6ecd7e745211daecd075eb2b0f992aafa967babf5b8cdc'/*/haslo*/;
+  var LISTA=/*lista*/[{"id": "mapa-migracji", "nazwa": "Mapa migracji – karty postaci", "ikona": "🧳", "opis": "Postacie z kart migracji: wybierz osobę, kliknij cel na mapie i zbierz klasową mapę strzałek."}, {"id": "minutnik", "nazwa": "Minutnik", "ikona": "⏱️", "opis": "Duży licznik czasu na tablicę: kartkówka, praca w grupach, przerwa na oddech."}]/*/lista*/;
   var K='zunZaplecze', $=function(id){return document.getElementById(id)};
   var msg=function(t,bad){$('msg').textContent=t;$('msg').className=bad?'bad':''};
   function sha(s){
