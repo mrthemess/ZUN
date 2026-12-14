@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head><!--straz--><meta name="robots" content="noindex, nofollow"><script>try{if(!(sessionStorage.getItem("zunZaplecze")||localStorage.getItem("zunZaplecze")))location.replace("./#"+location.pathname.split("/").pop().replace(/\.html$/,""))}catch(e){}</script><!--/straz-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minutnik</title>
+<meta name="zaplecze-ikona" content="⏱️">
+<meta name="zaplecze-opis" content="Duży licznik czasu na tablicę: kartkówka, praca w grupach, przerwa na oddech.">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f1ea;color:#231f17;font:18px/1.4 system-ui,sans-serif;text-align:center}
+#t{font:800 min(28vw,40vh)/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:0}
+#t.end{color:#b3261e;animation:b 1s steps(2) infinite}@keyframes b{50%{opacity:.2}}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+button{font:700 1.1rem system-ui;padding:12px 18px;border-radius:12px;border:1.5px solid #dcd4c3;background:#fdfcf8;cursor:pointer}
+button.main{background:#8a5a24;color:#fff;border-color:#8a5a24}
+</style>
+</head>
+<body>
+<div>
+  <p id="t">05:00</p>
+  <div class="row"><button data-m="1">1 min</button><button data-m="3">3 min</button><button data-m="5">5 min</button><button data-m="10">10 min</button><button data-m="15">15 min</button></div>
+  <div class="row"><button class="main" id="go">Start</button><button id="rs">Od nowa</button></div>
+</div>
+<script>
+var total=300,left=300,run=null,end=0,t=document.getElementById('t'),go=document.getElementById('go');
+function draw(){var s=Math.max(0,Math.ceil(left));t.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');t.className=s===0?'end':''}
+function tick(){left=(end-Date.now())/1000;if(left<=0){left=0;stop()}draw()}
+function stop(){clearInterval(run);run=null;go.textContent='Start'}
+go.onclick=function(){if(run)return stop();if(left<=0)left=total;end=Date.now()+left*1000;run=setInterval(tick,200);go.textContent='Pauza'};
+document.getElementById('rs').onclick=function(){stop();left=total;draw()};
+document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){stop();total=left=b.dataset.m*60;draw()}});
+draw();
+</script>
+</body>
+</html>

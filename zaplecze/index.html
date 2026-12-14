@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head><script id="zun-motyw">try{var m=localStorage.getItem('zunMotyw');if(m==='dark'||m==='light')document.documentElement.setAttribute('data-theme',m)}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Pokój nauczycielski – Zakład utylizacji niewiedzy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ea;--paper:#fdfcf8;--ink:#231f17;--muted:#6b6355;--line:#dcd4c3;--acc:#8a5a24;--acc-ink:#fff;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15130f;--paper:#1e1b15;--ink:#ece6da;--muted:#a99f8d;--line:#373126;--acc:#c48a45;--acc-ink:#1a140c;--bad:#f2b8b5}}
+:root[data-theme="dark"]{--bg:#15130f;--paper:#1e1b15;--ink:#ece6da;--muted:#a99f8d;--line:#373126;--acc:#c48a45;--acc-ink:#1a140c;--bad:#f2b8b5}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif}
+h1,h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;line-height:1.15}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #2f6fbf;outline-offset:2px}
+.btn{cursor:pointer;border:0;border-radius:12px;padding:12px 20px;font-weight:700;background:var(--acc);color:var(--acc-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.6;cursor:wait}
+/* logowanie */
+#login{min-height:100%;display:grid;place-items:center;padding:24px 16px}
+#login form{max-width:460px;width:100%;background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:32px 28px;text-align:center}
+.door{font-size:4rem;line-height:1;margin:0}
+#login h1{font-size:1.7rem;margin:10px 0 8px}
+#login p{margin:0 0 18px;color:var(--muted)}
+#login input[type=password]{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);margin-bottom:12px}
+#login label.rem{display:flex;gap:8px;align-items:center;justify-content:center;font-size:.92rem;color:var(--muted);margin:0 0 16px;cursor:pointer}
+#login .btn{width:100%}
+#msg{min-height:1.5em;margin:12px 0 0!important;font-weight:700}
+#msg.bad{color:var(--bad)}
+#login .back{display:inline-block;margin-top:14px;color:var(--muted);font-size:.9rem}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+/* panel */
+#panel{max-width:1100px;margin:0 auto;padding:28px 16px 60px}
+#panel header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:22px}
+#panel h1{font-size:2rem;margin:0}
+#panel header p{margin:4px 0 0;color:var(--muted)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:18px;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-2px);border-color:var(--acc)}
+.tile:focus-visible{outline:3px solid #2f6fbf;outline-offset:2px}
+.tile .i{font-size:2rem;line-height:1}
+.tile b{font:800 1.15rem/1.2 'Bricolage Grotesque',sans-serif}
+.tile span{color:var(--muted);font-size:.93rem}
+/* otwarte narzędzie */
+#tool{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);z-index:5}
+#tool .bar{display:flex;gap:10px;align-items:center;padding:8px 12px;border-bottom:1.5px solid var(--line);background:var(--paper)}
+#tool .bar b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tool .bar .btn{padding:8px 14px}
+#tool iframe{flex:1;border:0;width:100%;background:#fff}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <form id="f" autocomplete="off">
+    <p class="door" aria-hidden="true">🚪</p>
+    <h1>Pokój nauczycielski</h1>
+    <p>Uczniom wstęp wzbroniony. Jeśli tu trafiłeś przypadkiem, to gratuluję spostrzegawczości, ale dalej i tak nie wejdziesz.</p>
+    <input type="password" id="pw" placeholder="Hasło" aria-label="Hasło" autocomplete="current-password" required>
+    <label class="rem"><input type="checkbox" id="rem"> Zapamiętaj na tym urządzeniu</label>
+    <button class="btn" id="go">Wejdź</button>
+    <p id="msg" role="status"></p>
+    <a class="back" href="../index.html">← wracam do narzędzi dla uczniów</a>
+  </form>
+</section>
+
+<section id="panel" hidden>
+  <header>
+    <div><h1>🔧 Pokój nauczycielski</h1><p>Narzędzia tylko dla prowadzącego. Kawa jest w szafce, ale jej nie ma.</p></div>
+    <button class="btn ghost" id="out" type="button">Wyloguj</button>
+  </header>
+  <div id="grid"></div>
+</section>
+
+<section id="tool" hidden>
+  <div class="bar">
+    <button class="btn ghost" id="close" type="button">← Zaplecze</button>
+    <b id="toolName"></b>
+    <button class="btn ghost" id="full" type="button" title="Pełny ekran">⛶</button>
+  </div>
+  <iframe id="frame" title="Narzędzie"></iframe>
+</section>
+
+<script>
+(function(){
+  // HASLO i LISTA wpisuje skrypty/zaplecze.py – nie edytuj ręcznie
+  var HASLO=/*haslo*/'e160c50d0611a74bab4ecb4dbdeda4ad4e7167c6d535eea9a1dd3e4964a10220'/*/haslo*/;
+  var LISTA=/*lista*/[{"id": "minutnik", "nazwa": "Minutnik", "ikona": "⏱️", "opis": "Duży licznik czasu na tablicę: kartkówka, praca w grupach, przerwa na oddech."}]/*/lista*/;
+  var K='zunZaplecze', $=function(id){return document.getElementById(id)};
+  var msg=function(t,bad){$('msg').textContent=t;$('msg').className=bad?'bad':''};
+  function sha(s){
+    return crypto.subtle.digest('SHA-256',new TextEncoder().encode('zun-zaplecze:'+s)).then(function(b){
+      return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');
+    });
+  }
+  function zalogowany(){try{return (sessionStorage.getItem(K)||localStorage.getItem(K))===HASLO&&HASLO!==''}catch(e){return false}}
+  function show(){
+    var g=$('grid');g.textContent='';
+    LISTA.forEach(function(t){
+      var b=document.createElement('button');b.type='button';b.className='tile';
+      b.innerHTML='<div class="i"></div><b></b><span></span>';
+      b.children[0].textContent=t.ikona;b.children[1].textContent=t.nazwa;b.children[2].textContent=t.opis||'';
+      b.onclick=function(){openTool(t)};
+      g.append(b);
+    });
+    if(!LISTA.length)g.textContent='Na razie pusto. Wrzuć plik .html do folderu zaplecze/ i uruchom skrypty/zaplecze.py.';
+    $('login').hidden=true;$('panel').hidden=false;
+    var h=decodeURIComponent(location.hash.slice(1)),t=LISTA.find(function(t){return t.id===h});
+    if(t)openTool(t);
+  }
+  function openTool(t){
+    $('toolName').textContent=t.ikona+' '+t.nazwa;
+    $('frame').src=t.id+'.html';$('tool').hidden=false;
+    history.replaceState(null,'','#'+encodeURIComponent(t.id));
+  }
+  function closeTool(){
+    $('tool').hidden=true;$('frame').src='about:blank';
+    history.replaceState(null,'',location.pathname);
+    if(document.fullscreenElement)document.exitFullscreen();
+  }
+  $('f').onsubmit=function(ev){
+    ev.preventDefault();
+    if(!HASLO)return msg('Hasło nie jest jeszcze ustawione (skrypty/zaplecze.py --haslo).',true);
+    sha($('pw').value).then(function(h){
+      if(h!==HASLO){
+        msg('Niewiedza wykryta. Hasło nieprawidłowe.',true);
+        $('f').classList.remove('shake');void $('f').offsetWidth;$('f').classList.add('shake');
+        $('pw').select();return;
+      }
+      try{($('rem').checked?localStorage:sessionStorage).setItem(K,h)}catch(e){}
+      $('pw').value='';msg('');show();
+    });
+  };
+  $('out').onclick=function(){try{sessionStorage.removeItem(K);localStorage.removeItem(K)}catch(e){}location.replace(location.pathname)};
+  $('close').onclick=closeTool;
+  $('full').onclick=function(){var f=$('tool');document.fullscreenElement?document.exitFullscreen():f.requestFullscreen&&f.requestFullscreen()};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('tool').hidden&&!document.fullscreenElement)closeTool()});
+  if(zalogowany())show();else $('pw').focus();
+})();
+</script>
+</body>
+</html>

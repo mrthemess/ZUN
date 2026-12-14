@@ -164,7 +164,7 @@ for f in sorted(root.rglob('*.html')):
     s = f.read_text(encoding='utf-8')
     s = HEAD_RE.sub('', s)
     s = re.sub(r'(<head[^>]*>)', lambda m: m.group(1) + HEAD, s, count=1)
-    if rel in SKIP:
+    if rel in SKIP or rel.startswith('zaplecze/'):  # zaplecze: tylko motyw, bez paska
         f.write_text(s, encoding='utf-8')
         print('ok', rel, 'tylko motyw')
         continue
