@@ -129,7 +129,7 @@ body{display:flex;flex-direction:column}
 @media print{.modebar,#viewer{display:none!important}}
 /* pod narzędziem jest sekcja „O narzędziu”: mapa wypełnia ekran, a tekst jest niżej, po przewinięciu */
 html,body{height:auto}body{min-height:100vh}
-@media (min-width:861px){#viewer,.app{flex:none;height:calc(100vh - 49px)}}
+@media screen and (min-width:861px){#viewer,.app{flex:none;height:calc(100vh - 49px);grid-template-rows:minmax(0,1fr)}.app>*,#stage{min-height:0}}
 
 .app[hidden]{display:none!important}
 .modebar .lang{margin-left:auto;display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
