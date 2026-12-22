@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head><script id="zun-motyw">try{var m=localStorage.getItem('zunMotyw');if(m==='dark'||m==='light')document.documentElement.setAttribute('data-theme',m)}catch(e){}</script>
+<!--og--><meta property="og:type" content="website"><meta property="og:site_name" content="Zakład utylizacji niewiedzy"><meta property="og:title" content="Dobór naturalny – gra"><meta property="og:url" content="https://narzedzia.netlify.app/biologia/dobor-naturalny.html"><meta property="og:image" content="https://narzedzia.netlify.app/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!--og-->
+<!--seo--><meta name="description" content="Gra o doborze naturalnym: jesteś ptakiem i polujesz na ćmy. Zobacz, jak z pokolenia na pokolenie zmienia się ubarwienie populacji."><meta property="og:description" content="Gra o doborze naturalnym: jesteś ptakiem i polujesz na ćmy. Zobacz, jak z pokolenia na pokolenie zmienia się ubarwienie populacji."><!--seo--><!--seo2--><script type="application/ld+json" id="seo-ld">{"@context":"https://schema.org","@type":"LearningResource","name":"Dobór naturalny – gra","description":"Jesteś ptakiem i polujesz na ćmy siedzące na korze. Ocalałe się rozmnażają, a Ty patrzysz, jak z pokolenia na pokolenie zmienia się populacja. Do tego pojęcia z ekologii i ewolucji z ćwiczeniami.","url":"https://narzedzia.netlify.app/biologia/dobor-naturalny.html","inLanguage":"pl","learningResourceType":"interactive resource","educationalLevel":["szkoła podstawowa","liceum"],"audience":{"@type":"EducationalAudience","educationalRole":"student"},"about":{"@type":"Thing","name":"Biologia"},"isAccessibleForFree":true,"author":{"@type":"Person","name":"Bartłomiej Wrona"},"isPartOf":{"@type":"WebSite","name":"Zakład utylizacji niewiedzy","url":"https://narzedzia.netlify.app/"},"license":"https://creativecommons.org/licenses/by-nc-sa/4.0/"}</script><script>(function(){var V=[{"k":"dobor","q":"","m":null,"en":true,"d":["Jesteś ptakiem i polujesz na ćmy siedzące na korze. Ocalałe się rozmnażają, a Ty patrzysz, jak z pokolenia na pokolenie zmienia się populacja. Do tego pojęcia z ekologii i ewolucji z ćwiczeniami.","You are a bird hunting moths on tree bark. The survivors breed and you watch the population change from generation to generation. Plus key terms in ecology and evolution with practice."],"ld":[{"@context":"https://schema.org","@type":"LearningResource","name":"Dobór naturalny – gra","description":"Jesteś ptakiem i polujesz na ćmy siedzące na korze. Ocalałe się rozmnażają, a Ty patrzysz, jak z pokolenia na pokolenie zmienia się populacja. Do tego pojęcia z ekologii i ewolucji z ćwiczeniami.","url":"https://narzedzia.netlify.app/biologia/dobor-naturalny.html","inLanguage":"pl","learningResourceType":"interactive resource","educationalLevel":["szkoła podstawowa","liceum"],"audience":{"@type":"EducationalAudience","educationalRole":"student"},"about":{"@type":"Thing","name":"Biologia"},"isAccessibleForFree":true,"author":{"@type":"Person","name":"Bartłomiej Wrona"},"isPartOf":{"@type":"WebSite","name":"Zakład utylizacji niewiedzy","url":"https://narzedzia.netlify.app/"},"license":"https://creativecommons.org/licenses/by-nc-sa/4.0/"},{"@context":"https://schema.org","@type":"LearningResource","name":"Natural selection – the game","description":"You are a bird hunting moths on tree bark. The survivors breed and you watch the population change from generation to generation. Plus key terms in ecology and evolution with practice.","url":"https://narzedzia.netlify.app/biologia/dobor-naturalny.html?lang=en","inLanguage":"en","learningResourceType":"interactive resource","educationalLevel":["primary school","secondary school"],"audience":{"@type":"EducationalAudience","educationalRole":"student"},"about":{"@type":"Thing","name":"Biology"},"isAccessibleForFree":true,"author":{"@type":"Person","name":"Bartłomiej Wrona"},"isPartOf":{"@type":"WebSite","name":"Zakład utylizacji niewiedzy","url":"https://narzedzia.netlify.app/"},"license":"https://creativecommons.org/licenses/by-nc-sa/4.0/"}]}],B="https://narzedzia.netlify.app/biologia/dobor-naturalny.html",p=new URLSearchParams(location.search),v=V[0],h=document.head,i;for(i=1;i<V.length;i++)if(p.get(V[i].m[0])===V[i].m[1]){v=V[i];break}var en=v.en&&p.get('lang')==='en';document.documentElement.setAttribute('data-seo',v.k);function u(l){var q=[];if(l)q.push('lang=en');if(v.q)q.push(v.q);return B+(q.length?'?'+q.join('&'):'')}function ln(r,x,hl){var e=document.createElement('link');e.rel=r;e.href=x;if(hl)e.hreflang=hl;h.appendChild(e)}ln('canonical',u(en));if(v.en){ln('alternate',u(0),'pl');ln('alternate',u(1),'en');ln('alternate',u(0),'x-default')}var m=document.querySelector('meta[name=description]');if(m)m.content=v.d[en?1:0];var j=document.getElementById('seo-ld');if(j)j.textContent=JSON.stringify(v.ld[en?1:0]);})();</script><!--seo2-->
+<!--site-lang--><script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l!=='pl'&&l!=='en')return;try{localStorage.setItem('doborLang',l)}catch(e){}})();</script><!--site-lang-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dobór naturalny – gra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#edf3ef;--paper:#fcfdfc;--ink:#14201a;--muted:#53645b;--line:#cfdcd4;--soft:#e2ede6;--acc:#1d7a58;--acc-t:#16684a;--acc-ink:#fff;--ok:#2e7d4f;--no:#b4432a;--focus:#c2571a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1714;--paper:#16201c;--ink:#e2ece6;--muted:#97a9a0;--line:#2a3a33;--soft:#1d2a25;--acc:#3fae84;--acc-t:#8fdcb8;--acc-ink:#08140f;--ok:#5cc28a;--no:#f08a70;--focus:#f0a36a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1714;--paper:#16201c;--ink:#e2ece6;--muted:#97a9a0;--line:#2a3a33;--soft:#1d2a25;--acc:#3fae84;--acc-t:#8fdcb8;--acc-ink:#08140f;--ok:#5cc28a;--no:#f08a70;--focus:#f0a36a;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque','Atkinson Hyperlegible',system-ui,sans-serif;letter-spacing:-.015em;line-height:1.15}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 80px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:14px}
+header h1{margin:0;font-size:clamp(1.6rem,3.4vw,2.4rem);font-weight:800}header p{margin:2px 0 0;color:var(--muted)}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+@media (max-width:640px){.hr{align-items:flex-start}}
+.lang{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{font:inherit;font-size:.9rem;border:0;background:var(--paper);color:var(--ink);padding:5px 12px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 15px}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.btn{font:inherit;font-size:.95rem;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:8px 14px}
+.btn:hover{border-color:var(--acc)}.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:700}
+.btn.xl{font-size:1.2rem;padding:13px 28px;border-radius:14px}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:16px;min-width:0}
+.card h2{margin:0 0 6px;font-size:1.45rem}.card h3{margin:14px 0 6px;font-size:1.12rem}
+.card p{margin:0 0 10px}.card ul,.card ol{margin:0 0 10px;padding-left:20px}.card li{margin:4px 0}
+.note{font-size:.9rem;color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px}
+.bar>div:not(.seg){display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.lbl{font-size:.88rem;color:var(--muted);font-weight:700}
+.seg{display:inline-flex;flex-wrap:wrap;max-width:100%;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:.9rem;border:0;background:var(--paper);color:var(--ink);padding:6px 12px;cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);font-weight:700}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:start}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}
+@media (max-width:900px){.mgrid,.two{grid-template-columns:minmax(0,1fr);gap:0}}
+.stage{position:relative;margin-top:16px;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper)}
+.hud{display:flex;justify-content:space-between;gap:10px;padding:8px 14px;font-weight:700;font-variant-numeric:tabular-nums}
+.hud span{white-space:nowrap}@media (max-width:480px){.hud{font-size:.85rem;padding:8px 10px}}
+.tbar{height:8px;background:var(--soft)}.tbar i{display:block;height:100%;width:100%;background:var(--acc)}.tbar.low i{background:var(--no)}
+.cv{position:relative}
+canvas{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.hunting canvas{cursor:crosshair;touch-action:none}
+.over{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:rgba(15,23,20,.35)}
+.over>div{background:var(--paper);border-radius:16px;padding:18px 22px;text-align:center;max-width:440px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.over h2{margin:0 0 6px;font-size:1.35rem}.over p{margin:0 0 14px}
+.under{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.9rem;color:var(--muted)}
+.key b{color:var(--ink)}
+.surv{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:10px 0}
+.surv>div{text-align:center;font-size:.85rem;line-height:1.25}
+.surv .col{height:96px;display:flex;align-items:flex-end;justify-content:center;border-bottom:1.5px solid var(--muted)}
+.surv .all{width:74%;border:1.5px dashed var(--muted);border-bottom:0;display:flex;align-items:flex-end}
+.surv .all i{display:block;width:100%;background:var(--ok)}
+.surv svg{width:100%;max-width:44px;height:auto;display:block;margin:4px auto 0}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{fill:var(--ink);font:14px 'Atkinson Hyperlegible',sans-serif}.chart text.m{fill:var(--muted)}
+.leg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.9rem;color:var(--muted);margin-top:6px}
+.leg i{width:24px;height:16px;border:1px solid var(--muted);display:inline-block}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.nums div{background:var(--soft);border-radius:12px;padding:8px 10px}
+.nums span{display:block;font-size:.85rem;color:var(--muted)}
+.nums b{font-size:1.35rem;font-family:'Bricolage Grotesque','Atkinson Hyperlegible',sans-serif}
+.tablewrap{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.98rem}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}thead th{background:var(--soft)}
+.q{font-size:1.2rem;font-weight:700;margin:4px 0 14px!important}
+.opts{display:grid;gap:10px}
+.opts button{font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:12px 14px;text-align:left}
+.opts button:hover:not(:disabled){border-color:var(--acc)}.opts button:disabled{cursor:default;color:var(--ink)}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--paper))}
+.opts button.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 12%,var(--paper))}
+.fb{margin-top:14px!important;font-weight:700}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+ul.terms{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.terms>li{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px}
+.terms h3{margin:0 0 6px;font-size:1.2rem}.terms p{margin:0 0 8px}.terms p:last-child{margin:0}
+.opts.k{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1 id="t1"></h1><p id="t2"></p></div>
+<div class="hr"><div class="lang" role="group" aria-label="Język / Language"><button data-lang="pl">PL</button><button data-lang="en">EN</button></div>
+<div class="tabs" role="tablist" id="tabs"></div></div></header>
+<main id="app"></main>
+<div class="sr" id="live" role="status" aria-live="polite"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let L='pl';try{const s=localStorage.getItem('doborLang');if(s==='pl'||s==='en')L=s;}catch(e){}
+const tr=(pl,en)=>L==='pl'?pl:en, T=a=>a[L==='pl'?0:1];
+const NF=n=>n.toLocaleString(L==='pl'?'pl-PL':'en-GB',{minimumFractionDigits:1,maximumFractionDigits:1});
+const shuffle=a=>{const c=[...a];for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]];}return c;};
+const plN=(n,a,b,c)=>{const d=n%10,h=n%100;return n===1?a:(d>=2&&d<=4&&(h<12||h>14))?b:c;};
+const mothW=n=>tr(plN(n,'ćma','ćmy','ciem'),n===1?'moth':'moths');
+
+// ================= model =================
+// Ubarwienie: 7 odcieni (0 = najjaśniejszy). Potomek dziedziczy odcień po rodzicu, czasem z mutacją.
+const N=30,CAP=18,K=7;
+const START=[3,4,5,6,5,4,3];
+const ENV=[
+ {lv:.3,n:['Jasna kora z porostami','Pale, lichen-covered bark']},
+ {lv:3,n:['Brązowa kora','Brown bark']},
+ {lv:5.7,n:['Kora czarna od sadzy','Soot-blackened bark']},
+];
+const PLAN={dark:[0,0,0,2,2,2,2,2,2],light:[2,2,2,0,0,0,0,0,0]};
+const RAMP=[[232,225,207],[205,193,168],[173,156,128],[138,118,92],[104,86,66],[72,60,49],[44,39,36]];
+const shade=v=>{v=Math.max(0,Math.min(K-1,v));const i=Math.min(K-2,Math.floor(v)),t=v-i;return RAMP[i].map((c,k)=>Math.round(c+(RAMP[i+1][k]-c)*t));};
+const css=(v,a=1)=>`rgba(${shade(v).join(',')},${a})`;
+const countsOf=p=>{const c=Array(K).fill(0);p.forEach(x=>c[x]++);return c;};
+const mean=c=>c.reduce((s,n,i)=>s+n*(i+1),0)/c.reduce((s,n)=>s+n,0);
+const startPop=v=>v==='same'?Array(N).fill(3):START.flatMap((n,i)=>Array(n).fill(i));
+function breed(surv,mut){
+  const out=[];
+  while(out.length<N)out.push(...shuffle(surv)); // każda ocalała ćma ma mniej więcej tyle samo potomstwa
+  return out.slice(0,N).map(x=>{
+    if(!mut||Math.random()>.25)return x;
+    const st=(Math.random()<.5?-1:1)*(1+Math.floor(Math.random()*3)); // częste i duże mutacje, żeby kilka pokoleń wystarczyło
+    return Math.max(0,Math.min(K-1,x+st));
+  });
+}
+// polowanie bez gracza: ptak wypatruje (im większa różnica od tła, tym łatwiej) albo ginie losowa część
+function autoHunt(pop,env,kind){
+  const p=x=>kind==='blind'?.55:Math.min(.95,.06+.17*Math.abs(x-ENV[env].lv));
+  return new Set(pop.map((x,i)=>[i,p(x)]).filter(a=>Math.random()<a[1]).map(a=>[a[0],Math.random()/a[1]]).sort((a,b)=>a[1]-b[1]).slice(0,CAP).map(a=>a[0]));
+}
+
+const S={tab:'game',mode:'dark',time:12,pred:'me',vari:'big',mut:true};
+let G;
+function newGame(){
+  stopHunt();
+  const free=S.mode==='free';
+  G={gen:1,env:free?(S.env??0):PLAN[S.mode][0],pop:startPop(free?S.vari:'big'),mut:free?S.mut:true,hist:[],phase:'ready',guess:null,caught:new Set(),miss:0,total:0,me:true};
+  layout();
+}
+
+// ================= rysowanie ciem i kory =================
+const WING='M0,-15 C-6,-14 -21,5 -22,13 C-14,18 -5,16 0,11 C5,16 14,18 22,13 C21,5 6,-14 0,-15Z';
+const BODY='M0,-16 C3.4,-15 3.4,7 0,14 C-3.4,7 -3.4,-15 0,-16Z';
+const LINES='M-16,4 C-11,8 -6,5 -2,7 M16,4 C11,8 6,5 2,7 M-10,-4 C-7,-1 -4,-3 -2,-2 M10,-4 C7,-1 4,-3 2,-2';
+const pW=new Path2D(WING),pB=new Path2D(BODY),pL=new Path2D(LINES);
+const edge=x=>x>4?x-1.1:x+1.1; // detale: na ciemnych ćmach jaśniejsze, na jasnych ciemniejsze
+const mothSvg=x=>`<svg viewBox="-24 -19 48 38" aria-hidden="true"><path d="${WING}" fill="${css(x)}" stroke="#7a7a72" stroke-width="1.2"/><path d="${LINES}" fill="none" stroke="${css(edge(x))}" stroke-width="1.6"/><path d="${BODY}" fill="${css(edge(x))}"/></svg>`;
+let W=900,H=540,spots=[],bark=null;
+function layout(){
+  const small=innerWidth<700;W=small?440:900;H=small?560:540;
+  spots=[];const order=shuffle(G.pop.map((_,i)=>i));let d=small?72:96;
+  for(const i of order){let p,t=0;do{p={x:30+Math.random()*(W-60),y:28+Math.random()*(H-56)};if(++t%200===0)d*=.93;}while(spots.some(q=>q&&Math.hypot(q.x-p.x,q.y-p.y)<d));p.a=(Math.random()-.5)*2.4;spots[i]=p;}
+  const c=document.createElement('canvas');c.width=W*2;c.height=H*2;const g=c.getContext('2d');g.scale(2,2);
+  const lv=ENV[G.env].lv,R=Math.random;g.fillStyle=css(lv);g.fillRect(0,0,W,H);
+  g.lineCap='round';
+  for(let i=0;i<W*H/260;i++){const x=R()*W,y=R()*H,l=8+R()*34;g.strokeStyle=css(lv+(R()-.5)*2.4,.4);g.lineWidth=1+R()*3;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+(R()-.5)*9,y+l/2,x+(R()-.5)*7,y+l);g.stroke();}
+  for(let i=0;i<W*H/3600;i++){const x=R()*W,y=R()*H;g.save();g.translate(x,y);g.rotate(R()*6.3);g.fillStyle=css(lv+(R()-.5)*2.2,.45);
+    if(i%3){g.beginPath();for(let k=0;k<9;k++){const a=k/9*6.283,r=6+R()*11;g.lineTo(Math.cos(a)*r,Math.sin(a)*r);}g.closePath();g.fill();}else{g.scale(.95,.95);g.fill(pW);}
+    g.restore();}
+  bark=c;
+}
+function draw(){
+  const cv=$('#cv');if(!cv)return;
+  if(cv.width!==W*2||cv.height!==H*2){cv.width=W*2;cv.height=H*2;}
+  const g=cv.getContext('2d');g.setTransform(2,0,0,2,0,0);g.drawImage(bark,0,0,W,H);
+  if(G.phase==='ready')return;
+  const res=G.phase==='result';
+  G.pop.forEach((x,i)=>{
+    const p=spots[i],dead=G.caught.has(i);if(dead&&!res)return;
+    g.save();g.translate(p.x,p.y);
+    if(res){g.beginPath();g.arc(0,0,27,0,7);g.fillStyle=dead?'rgba(180,67,42,.30)':'rgba(46,125,79,.30)';g.fill();g.lineWidth=5;g.strokeStyle='#fff';g.stroke();g.lineWidth=2.6;g.strokeStyle=dead?'#b4432a':'#1f7a4d';g.setLineDash(dead?[6,5]:[]);g.stroke();g.setLineDash([]);}
+    g.save();g.rotate(p.a);g.globalAlpha=dead?.55:1;
+    g.fillStyle=css(x);g.fill(pW);g.strokeStyle=css(edge(x),.55);g.lineWidth=1.1;g.stroke(pW);g.stroke(pL);g.fillStyle=css(edge(x),.6);g.fill(pB);g.restore();
+    if(dead){g.lineCap='round';for(const[w,c]of[[7,'#fff'],[3.4,'#b4432a']]){g.lineWidth=w;g.strokeStyle=c;g.beginPath();g.moveTo(-9,-9);g.lineTo(9,9);g.moveTo(9,-9);g.lineTo(-9,9);g.stroke();}}
+    g.restore();
+  });
+}
+
+// ================= polowanie =================
+let timer=null,left=0,last=0;
+function stopHunt(){clearInterval(timer);timer=null;}
+function abortHunt(){if(timer){stopHunt();G.phase='ready';G.caught=new Set();G.total-=G.round;G.miss-=G.rmiss;layout();}}
+function hunt(){
+  G.caught=new Set();G.round=0;G.rmiss=0;
+  if(S.pred!=='me'){G.me=false;G.caught=autoHunt(G.pop,G.env,S.pred);G.by=S.pred;return finish();}
+  G.by='me';G.phase='hunt';left=S.time*1000;last=performance.now();render();
+  $('.stage').scrollIntoView({block:'nearest'});
+  timer=setInterval(()=>{const n=performance.now();if(!document.hidden)left-=n-last;last=n;if(left<=0)return finish();hud();},80);
+}
+function finish(){
+  stopHunt();G.phase='result';
+  G.hist.push({c:countsOf(G.pop),env:G.env,caught:G.caught.size,by:G.by});render();
+  const s=N-G.caught.size;$('#live').textContent=tr(`Koniec polowania. Złapane: ${G.caught.size}, przeżyło: ${s}.`,`Hunt over. Caught: ${G.caught.size}, survived: ${s}.`);
+  $('#nextG')?.focus({preventScroll:true});
+}
+function hud(){
+  const t=$('#hTime');if(!t)return;
+  t.textContent=G.phase==='hunt'?NF(Math.max(0,left)/1000)+' s':S.pred==='me'?S.time+' s':'';
+  $('#hC').textContent=tr('Złapane: ','Caught: ')+G.caught.size+' / '+CAP;
+  const f=G.phase==='hunt'?Math.max(0,left)/(S.time*1000):G.phase==='ready'?1:0;
+  $('#tb').style.width=f*100+'%';$('.tbar').classList.toggle('low',f<.3);
+}
+document.addEventListener('pointerdown',e=>{
+  if(e.target.id!=='cv'||G.phase!=='hunt'||e.button>0)return;e.preventDefault();
+  const r=e.target.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
+  let b=-1,bd=e.pointerType==='touch'?32:26;
+  G.pop.forEach((_,i)=>{if(G.caught.has(i))return;const d=Math.hypot(spots[i].x-x,spots[i].y-y);if(d<bd){bd=d;b=i;}});
+  if(b>=0){G.caught.add(b);G.total++;G.round++;draw();hud();if(G.caught.size>=CAP)finish();}
+  else{G.miss++;G.rmiss++;left-=1000;draw();const g=e.target.getContext('2d');g.lineWidth=3;g.strokeStyle='#d6452a';g.beginPath();g.arc(x,y,14,0,7);g.stroke();g.font='700 17px sans-serif';g.lineWidth=4;g.strokeStyle='#fff';g.fillStyle='#b4432a';g.strokeText('−1 s',x-14,y-20);g.fillText('−1 s',x-14,y-20);if(left<=0)finish();else hud();}
+});
+function next(){
+  G.pop=breed(G.pop.filter((_,i)=>!G.caught.has(i)),G.mut);G.gen++;G.caught=new Set();
+  G.phase='ready';
+  if(S.mode!=='free'){
+    const pl=PLAN[S.mode];
+    if(G.gen>pl.length){G.hist.push({c:countsOf(G.pop),env:G.env,caught:null});G.phase='end';render();$('#endH').scrollIntoView({block:'start'});return;}
+    const e=pl[G.gen-1];if(e!==G.env){G.env=e;G.phase='change';}
+  }
+  layout();render();if(G.phase==='ready')$('#go')?.focus({preventScroll:true});
+}
+
+// ================= widoki =================
+const UI={
+ t1:['Dobór naturalny – gra','Natural selection – the game'],
+ t2:['Poluj na ćmy i zobacz, jak zmienia się populacja.','Hunt moths and watch the population change.'],
+ tabs:{game:['Gra','Game'],terms:['Pojęcia','Key terms'],how:['Jak to działa?','How does it work?'],quiz:['Quiz','Quiz']},
+};
+const seg=(k,cur,opts,lab)=>`<div><span class="lbl">${lab}</span><div class="seg" role="group" aria-label="${lab}">${opts.map(([v,t])=>`<button data-set="${k}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${t}</button>`).join('')}</div></div>`;
+function settings(){
+  const free=S.mode==='free';
+  return `<div class="bar">${seg('mode',S.mode,[['dark',tr('Fabryki dymią','Smoking factories')],['light',tr('Powietrze się oczyszcza','The air clears')],['free',tr('Własne doświadczenie','Your own experiment')]],tr('Scenariusz','Scenario'))}
+  ${seg('pred',S.pred,[['me',tr('Ty','You')],['bird',tr('Ptak (automat)','Bird (automatic)')],...(free?[['blind',tr('Ślepy los','Blind chance')]]:[])],tr('Kto poluje','Who hunts'))}
+  ${S.pred==='me'?seg('time',S.time,[[8,'8 s'],[12,'12 s'],[20,'20 s']],tr('Czas','Time')):''}</div>
+  ${free?`<div class="bar">${seg('env',G.env,ENV.map((e,i)=>[i,T(e.n)]),tr('Tło','Background'))}
+  ${seg('vari',S.vari,[['big',tr('różne ćmy','varied moths')],['same',tr('wszystkie jednakowe','all identical')]],tr('Na początku','At the start'))}
+  ${seg('mut',S.mut,[['true',tr('tak','on')],['false',tr('nie','off')]],tr('Mutacje','Mutations'))}</div>`:''}`;
+}
+function survTable(){
+  const all=countsOf(G.pop),s=countsOf(G.pop.filter((_,i)=>!G.caught.has(i))),mx=Math.max(...all);
+  return `<div class="surv">${all.map((n,i)=>`<div><div class="col"><div class="all" style="height:${n/mx*100}%${n?'':';display:none'}"><i style="height:${n?s[i]/n*100:0}%"></i></div></div>${mothSvg(i)}<b>${n?s[i]+'/'+n:'–'}</b></div>`).join('')}</div>
+  <p class="note">${tr('Zielone pole i pierwsza liczba: ćmy, które przeżyły. Przerywana linia i druga liczba: wszystkie ćmy tego odcienia.','Green area and first number: moths that survived. Dashed line and second number: all moths of that shade.')}</p>`;
+}
+function side(){
+  if(G.phase==='result'){
+    const c=G.caught.size,s=N-c,a=countsOf(G.pop),v=countsOf(G.pop.filter((_,i)=>!G.caught.has(i))),lv=ENV[G.env].lv;
+    const near=i=>Math.abs(i-lv)<=1.6,sum=(x,f)=>x.reduce((q,n,i)=>q+(f(i)?n:0),0);
+    const na=sum(a,near),nv=sum(v,near),fa=N-na,fv=s-nv;
+    const pc=(x,y)=>Math.round(x/y*100)+'%';
+    const cmp=na&&fa?`<p>${tr(`Z ciem podobnych do tła przeżyło <b>${pc(nv,na)}</b>, a z tych, które się od niego odróżniały, <b>${pc(fv,fa)}</b>.`,`Of the moths that matched the background <b>${pc(nv,na)}</b> survived; of those that stood out, <b>${pc(fv,fa)}</b>.`)}</p>`:`<p>${na?tr('W tym pokoleniu wszystkie ćmy były podobne do tła.','In this generation all moths matched the background.'):tr('W tym pokoleniu żadna ćma nie była podobna do tła.','In this generation no moth matched the background.')}</p>`;
+    return `<div class="card"><h2>${tr(`Przeżyło ${s} z ${N}`,`${s} of ${N} survived`)}</h2>${cmp}${survTable()}<p>${tr('Teraz ocalałe ćmy się rozmnożą. Potomstwo odziedziczy po nich ubarwienie.','Now the survivors breed. Their offspring inherit their colouring.')}</p></div>`;
+  }
+  return `<div class="card"><h2>${tr('Zasady','Rules')}</h2><ul>
+  <li>${tr(`Jesteś ptakiem. Na korze siedzi ${N} ciem. Klikaj te, które zauważysz.`,`You are a bird. There are ${N} moths on the bark. Click the ones you spot.`)}</li>
+  <li>${tr(`Najesz się po ${CAP} ćmach. Pudło kosztuje sekundę.`,`You are full after ${CAP} moths. A miss costs one second.`)}</li>
+  <li>${tr('Ocalałe ćmy się rozmnażają. Potomstwo ma ich odcień, ale czasem zdarza się mutacja.','Survivors breed. Offspring have their shade, but sometimes a mutation occurs.')}</li>
+  <li>${S.mode==='free'?tr('Tło możesz zmienić przed każdym polowaniem.','You can change the background before each hunt.'):tr('Pokoleń jest 9. Po trzecim zmieni się środowisko.','There are 9 generations. After the third the environment changes.')}</li></ul></div>`;
+}
+function stage(){
+  const res=G.phase==='result',s=S.pred;
+  return `<div class="stage ${G.phase==='hunt'?'hunting':''}"><div class="hud"><span>${tr('Pokolenie','Generation')} ${G.gen}${S.mode!=='free'?' / '+PLAN[S.mode].length:''}</span><span id="hC"></span><span id="hTime"></span></div><div class="tbar"><i id="tb"></i></div>
+  <div class="cv"><canvas id="cv" role="img" aria-label="${tr('Kora drzewa z ćmami. Aby grać bez myszy, wybierz polowanie automatyczne.','Tree bark with moths. To play without a mouse, choose automatic hunting.')}"></canvas>
+  ${G.phase==='ready'?`<div class="over"><div><h2>${T(ENV[G.env].n)}</h2><p>${s==='me'?tr(`Masz ${S.time} sekund. Łap ćmy, które widzisz.`,`You have ${S.time} seconds. Catch the moths you can see.`):s==='bird'?tr('Ptak najczęściej łapie ćmy, które odróżniają się od tła.','The bird mostly catches moths that stand out.'):tr('Ćmy giną losowo, bez względu na ubarwienie.','Moths die at random, whatever their colour.')}</p><button class="btn primary xl" id="go">${s==='me'?tr('Poluj!','Hunt!'):tr('Dalej','Go')}</button></div></div>`:''}</div>
+  ${res?`<div class="under"><span class="key"><span>◯ <b>${tr('przeżyła','survived')}</b></span><span>✕ <b>${tr('złapana','caught')}</b></span></span><button class="btn primary" id="nextG">${G.gen===PLAN[S.mode]?.length?tr('Zakończ i zobacz wynik','Finish and see the result'):tr('Następne pokolenie →','Next generation →')}</button></div>`:''}</div>`;
+}
+const GUESS=[['one',['Pojedyncze ćmy zmienią kolor, żeby się ukryć.','Individual moths will change colour to hide.']],['pop',['Ćmy nie zmienią koloru, ale z pokolenia na pokolenie przybędzie tych, które pasują do nowego tła.','Moths will not change colour, but each generation will have more that match the new background.']],['none',['Nic, populacja zostanie taka, jaka jest.','Nothing, the population will stay as it is.']]];
+function change(){
+  const d=S.mode==='dark';
+  return `<div class="card"><h2>${tr('Zmiana środowiska!','The environment changes!')}</h2><p>${d?tr('W okolicy powstały fabryki. Dym zabił jasne porosty, a sadza pokryła korę drzew na czarno.','Factories were built nearby. Smoke killed the pale lichens and soot blackened the tree bark.'):tr('Fabryki przestały dymić. Deszcz zmył sadzę, a na korę wróciły jasne porosty.','The factories stopped smoking. Rain washed the soot away and pale lichens returned to the bark.')}</p>
+  <p class="q">${tr('Jak myślisz, co się teraz stanie z ćmami?','What do you think will happen to the moths now?')}</p><div class="opts">${GUESS.map(([k,t])=>`<button data-guess="${k}">${T(t)}</button>`).join('')}</div><p class="note" style="margin-top:12px">${tr('Odpowiedź sprawdzisz na końcu, na własnych danych.','You will check your answer at the end, using your own data.')}</p></div>`;
+}
+function chart(){
+  const h=G.phase==='ready'||G.phase==='hunt'||G.phase==='change'?[...G.hist,{c:countsOf(G.pop),env:G.env,caught:null}]:G.hist;
+  const cols=h.length,cw=Math.min(1100,Math.max(300,$('#app').clientWidth-44)),fit=Math.max(4,Math.floor((cw-10)/34)),off=Math.max(0,cols-fit),v=h.slice(off);
+  const slots=Math.max(v.length,S.mode==='free'?6:PLAN.dark.length+1),step=(cw-6)/slots,bw=Math.min(70,step*.78),y0=24,bh=190,HH=y0+bh+48;
+  let s='';
+  v.forEach((g,i)=>{const x=3+step*i+(step-bw)/2;let y=y0;
+    g.c.forEach((n,k)=>{if(!n)return;const hh=n/N*bh;s+=`<rect x="${x}" y="${y}" width="${bw}" height="${hh}" fill="${css(k)}" stroke="#7a7a72" stroke-width="1"><title>${tr('Pokolenie','Generation')} ${off+i+1}, ${tr('odcień','shade')} ${k+1}: ${n} ${mothW(n)}</title></rect>`;y+=hh;});
+    if(g.caught!=null)s+=`<text x="${x+bw/2}" y="16" text-anchor="middle">${g.caught}</text>`;
+    s+=`<rect x="${3+step*i}" y="${y0+bh+7}" width="${step}" height="12" fill="${css(ENV[g.env].lv)}" stroke="#7a7a72" stroke-width="1"/><text class="m" x="${x+bw/2}" y="${y0+bh+38}" text-anchor="middle">${off+i+1}</text>`;});
+  const f=mean(h[0].c),l=mean(h[cols-1].c);
+  return `<div class="card chart"><h2>${tr('Populacja w kolejnych pokoleniach','The population over the generations')}</h2>
+  <svg viewBox="0 0 ${cw} ${HH}" role="img" aria-label="${tr(`Średni odcień: na początku ${NF(f)}, teraz ${NF(l)} (1 najjaśniejszy, 7 najciemniejszy)`,`Mean shade: ${NF(f)} at the start, ${NF(l)} now (1 lightest, 7 darkest)`)}">${s}</svg>
+  <div class="leg">${tr('jasne','light')} ${RAMP.map((_,i)=>`<i style="background:${css(i)}"></i>`).join('')} ${tr('ciemne','dark')}</div>
+  <p class="note" style="margin-top:6px">${tr('Słupek to 30 ciem z jednego pokolenia, przed polowaniem. Nad nim: ile złapano. Pod nim: kolor tła i numer pokolenia.','Each bar is the 30 moths of one generation, before the hunt. Above it: how many were caught. Below it: the background colour and the generation number.')}</p>
+  <p>${tr('Średni odcień (1 najjaśniejszy, 7 najciemniejszy)','Mean shade (1 lightest, 7 darkest)')}: <b>${NF(f)}</b>${cols>1?` → <b>${NF(l)}</b>`:''}</p></div>`;
+}
+function endCard(){
+  const n=PLAN[S.mode].findIndex(e=>e!==PLAN[S.mode][0]),a=mean(G.hist[0].c),b=mean(G.hist[n].c),c=mean(G.hist[G.hist.length-1].c),dir=S.mode==='dark'?1:-1,sh=(c-b)*dir;
+  const cl=G.hist[n-1].caught,cf=G.hist[n].caught;
+  const word=dir>0?tr('pociemniała','became darker'):tr('pojaśniała','became lighter');
+  const gs=sh<.5?'':G.guess==='pop'
+   ?`<p class="fb ok">${tr('Twoje przewidywanie było trafne.','Your prediction was right.')}</p>`
+   :`<p class="fb no">${tr('Twoje przewidywanie się nie sprawdziło.','Your prediction did not hold.')}</p>`;
+  const why=sh>=.5?tr(`Po zmianie tła populacja ${word}: średni odcień zmienił się z ${NF(b)} na ${NF(c)}. Żadna ćma nie zmieniła przy tym koloru. Te, które pasowały do nowego tła, częściej przeżywały i zostawiały potomstwo podobne do siebie.`,`After the background changed the population ${word}: the mean shade went from ${NF(b)} to ${NF(c)}. No moth changed its own colour. Those that matched the new background survived more often and left offspring like themselves.`)
+   :tr(`U Ciebie średni odcień po zmianie tła prawie się nie przesunął w stronę nowego tła (${NF(b)} → ${NF(c)}). Tak bywa, gdy ginie mało ciem, giną przypadkowe albo w populacji zabrakło odcieni pasujących do nowego tła. Zagraj jeszcze raz i porównaj wykresy.`,`In your game the mean shade hardly moved towards the new background (${NF(b)} → ${NF(c)}). This happens when few moths die, when they die by chance, or when the population lacks shades that match the new background. Play again and compare the charts.`);
+  let best='';
+  if(G.me){let r=0;try{r=+localStorage.getItem('doborRekord')||0;if(G.total>r)localStorage.setItem('doborRekord',G.total);}catch(e){}best=Math.max(r,G.total);}
+  const acc=G.total+G.miss?Math.round(G.total/(G.total+G.miss)*100):0;
+  return `<div class="card"><h2 id="endH">${tr('Koniec gry: co się stało z populacją?','Game over: what happened to the population?')}</h2>
+  <div class="nums"><div><span>${tr('Średni odcień na początku','Mean shade at the start')}</span><b>${NF(a)}</b></div><div><span>${tr('Przed zmianą tła','Before the change')}</span><b>${NF(b)}</b></div><div><span>${tr('Na końcu','At the end')}</span><b>${NF(c)}</b></div></div>
+  ${gs}<p>${why}</p>
+  ${cl!=null&&cf>cl&&G.me?`<p>${tr(`Zauważ też: tuż przed zmianą tła udało Ci się złapać ${cl} ${mothW(cl).replace('ćma','ćmę')}, a zaraz po niej ${cf}. Cecha, która chroniła, w nowym środowisku przestała chronić.`,`Notice too: just before the change you caught ${cl}, and right after it ${cf}. The trait that had protected the moths no longer did in the new environment.`)}</p>`:''}
+  ${G.me?`<p class="note">${tr(`Twoje łowy: ${G.total} ${mothW(G.total)}, celność ${acc}%. Rekord: ${best}.`,`Your catch: ${G.total} ${mothW(G.total)}, accuracy ${acc}%. Best: ${best}.`)}</p>`:''}
+  <div class="bar"><button class="btn primary" id="again">${tr('Zagraj jeszcze raz','Play again')}</button><button class="btn" data-tab="how">${tr('Jak to działa?','How does it work?')}</button><button class="btn" data-tab="quiz">${tr('Quiz','Quiz')}</button></div></div>`;
+}
+function gameView(){
+  return settings()+(G.phase==='end'?endCard():G.phase==='change'?change():`<div class="mgrid">${stage()}<div>${side()}</div></div>`)+chart();
+}
+const EXP=[
+ {v:{vari:'same',mut:false,pred:'bird'},t:['Bez różnic między ćmami','No differences between moths'],d:['Wszystkie ćmy są jednakowe i nie ma mutacji. Czy dobór może coś zmienić?','All moths are identical and there are no mutations. Can selection change anything?'],r:['Nie. Bez zmienności nie ma z czego wybierać i populacja się nie zmienia, choć ćmy nadal giną.','No. Without variation there is nothing to select from, so the population does not change even though moths still die.']},
+ {v:{vari:'same',mut:true,pred:'bird'},t:['Te same ćmy, ale z mutacjami','Identical moths, but with mutations'],d:['Zaczynasz od jednakowych ciem, ale zdarzają się mutacje. Zagraj 8–10 pokoleń na jasnej korze.','You start with identical moths, but mutations occur. Play 8–10 generations on pale bark.'],r:['Mutacje tworzą nowe odcienie w przypadkowych kierunkach, a drapieżnik usuwa głównie te widoczne. Populacja powoli jaśnieje.','Mutations create new shades in random directions and the predator removes mainly the visible ones. The population slowly becomes lighter.']},
+ {v:{vari:'big',mut:true,pred:'blind'},t:['Śmierć losowa','Random death'],d:['Ćmy giną przypadkowo, np. podczas burzy. Czy populacja upodobni się do tła?','Moths die by chance, e.g. in a storm. Will the population come to match the background?'],r:['Nie dostosuje się do tła. Skład populacji waha się przypadkowo. To dryf genetyczny, a nie dobór naturalny.','It will not adapt to the background. Its make-up fluctuates by chance. This is genetic drift, not natural selection.']},
+];
+function howView(){
+  return `<div class="card"><h2>${tr('Cztery warunki doboru naturalnego','Four conditions for natural selection')}</h2><ol>
+  <li><b>${tr('Zmienność.','Variation.')}</b> ${tr('Osobniki tego samego gatunku różnią się między sobą. Nowe odmiany genów powstają przez przypadkowe mutacje.','Individuals of one species differ. New gene variants arise through random mutations.')}</li>
+  <li><b>${tr('Dziedziczenie.','Inheritance.')}</b> ${tr('Przynajmniej część tych różnic przechodzi z rodziców na potomstwo.','At least some of these differences pass from parents to offspring.')}</li>
+  <li><b>${tr('Walka o byt.','Struggle for existence.')}</b> ${tr('Rodzi się więcej osobników, niż może przeżyć: brakuje pokarmu i miejsca, są drapieżniki i choroby.','More individuals are born than can survive: food and space are limited, and there are predators and diseases.')}</li>
+  <li><b>${tr('Nierówny sukces rozrodczy.','Unequal reproductive success.')}</b> ${tr('Osobniki z cechami korzystnymi w danym środowisku mają średnio więcej potomstwa.','Individuals with traits that help in a given environment leave more offspring on average.')}</li></ol>
+  <p>${tr('Skutek: korzystne cechy stają się w populacji coraz częstsze. Zmienia się populacja, a nie pojedynczy osobnik.','The result: helpful traits become more common in the population. It is the population that changes, not the individual.')}</p></div>
+  <div class="card"><h2>${tr('Typowe błędy','Common mistakes')}</h2><div class="tablewrap"><table><thead><tr><th>${tr('Często słyszymy','We often hear')}</th><th>${tr('Poprawnie','Correct')}</th></tr></thead><tbody>${[
+   [['Ćmy ściemniały, żeby się ukryć.','The moths turned dark in order to hide.'],['Ciemne ćmy już były w populacji albo pojawiły się przez mutację. Częściej przeżywały, więc było ich coraz więcej.','Dark moths were already there or arose by mutation. They survived more often, so their share grew.']],
+   [['Mutacja pojawia się, bo jest potrzebna.','Mutations appear because they are needed.'],['Mutacje są przypadkowe. To, czy pomagają, zależy od środowiska.','Mutations are random. Whether they help depends on the environment.']],
+   [['Przeżywa najsilniejszy.','The strongest survive.'],['Przewagę ma ten, kto jest lepiej dostosowany i zostawia więcej potomstwa. Czasem wystarczy być niewidocznym.','The advantage goes to those better adapted, who leave more offspring. Sometimes being hard to see is enough.']],
+   [['Ewolucja dąży do doskonałości.','Evolution strives for perfection.'],['Nie ma celu. Gdy zmienia się środowisko, dawna zaleta może stać się wadą.','It has no goal. When the environment changes, a former advantage can become a drawback.']],
+  ].map(r=>`<tr>${r.map(c=>`<td>${T(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
+  <div class="two"><div class="card"><h2>${tr('Prawdziwa historia: krępak nabrzozak','The true story: the peppered moth')}</h2>
+  <p>${tr('Gra opiera się na prawdziwym przykładzie z Anglii. Krępak nabrzozak <i>(Biston betularia)</i> to ćma, która w dzień odpoczywa na drzewach. Zwykle jest jasna w ciemne plamki.','The game is based on a real case from England. The peppered moth <i>(Biston betularia)</i> rests on trees during the day. It is usually pale with dark speckles.')}</p>
+  <p>${tr('W 1848 roku w okolicach Manchesteru odnotowano formę ciemną. Pod koniec XIX wieku, gdy drzewa były czarne od sadzy, stanowiła tam około 98% populacji. Gdy w drugiej połowie XX wieku powietrze się oczyściło, znów zaczęły przeważać ćmy jasne.','A dark form was recorded near Manchester in 1848. By the end of the 19th century, when trees were black with soot, it made up about 98% of the population there. When the air became cleaner in the second half of the 20th century, pale moths became dominant again.')}</p>
+  <p>${tr('Doświadczenia terenowe potwierdziły, że ptaki częściej zjadają ćmy, które odróżniają się od kory.','Field experiments confirmed that birds eat more of the moths that stand out against the bark.')}</p></div>
+  <div class="card"><h2>${tr('Dobór dzieje się także dziś','Selection is happening today')}</h2><ul>
+  <li><b>${tr('Bakterie i antybiotyki.','Bacteria and antibiotics.')}</b> ${tr('Antybiotyk zabija bakterie wrażliwe, a oporne przeżywają i się namnażają. Bakterie nie „przyzwyczajają się” do leku.','The antibiotic kills susceptible bacteria, while resistant ones survive and multiply. Bacteria do not “get used to” the drug.')}</li>
+  <li><b>${tr('Owady i środki owadobójcze.','Insects and insecticides.')}</b> ${tr('Po wielokrotnym opryskiwaniu tym samym środkiem przybywa owadów opornych.','After repeated spraying with the same product, resistant insects become more common.')}</li>
+  <li><b>${tr('Zięby Darwina.','Darwin’s finches.')}</b> ${tr('Po suszy na Galapagos w 1977 roku zostały głównie duże, twarde nasiona. Częściej przeżywały ptaki z większymi dziobami i takie dzioby miało też ich potomstwo.','After the 1977 drought in the Galápagos mostly large, hard seeds were left. Birds with bigger beaks survived more often, and so their offspring had bigger beaks too.')}</li></ul>
+  <h3>${tr('A dobór sztuczny?','And artificial selection?')}</h3><p>${tr('Działa tak samo, tylko że o rozmnażaniu decyduje człowiek. Tak powstały rasy psów i odmiany kapusty.','It works the same way, except that people decide who breeds. This is how dog breeds and cabbage varieties came about.')}</p></div></div>
+  <div class="card"><h2>${tr('Trzy doświadczenia do sprawdzenia w grze','Three experiments to try in the game')}</h2><p>${tr('Najpierw przewidź wynik, potem uruchom doświadczenie. Poluje automat, więc jedno pokolenie to dwa kliknięcia.','Predict the result first, then run the experiment. Hunting is automatic, so one generation takes two clicks.')}</p>${EXP.map((e,i)=>`<h3>${i+1}. ${T(e.t)}</h3><p>${T(e.d)}</p><div class="bar" style="margin:0 0 8px"><button class="btn primary" data-exp="${i}">${tr('Uruchom','Run')}</button></div><details><summary>${tr('Czego się spodziewać?','What to expect?')}</summary><p>${T(e.r)}</p></details>`).join('')}</div>
+  <div class="card"><h2>${tr('Co gra upraszcza','What the game simplifies')}</h2><ul>
+  <li>${tr('W grze każda ćma ma jednego rodzica. W przyrodzie ćmy rozmnażają się płciowo.','In the game each moth has one parent. In nature moths reproduce sexually.')}</li>
+  <li>${tr('Mutację ma tu mniej więcej co czwarty potomek, żeby zmiany było widać po kilku pokoleniach. Naprawdę takie mutacje są rzadkie, a zmiany zwykle trwają dłużej.','Here about one in four offspring has a mutation, so that change shows after a few generations. In reality they are rare and change usually takes longer.')}</li>
+  <li>${tr('Odcieni jest siedem i wszystkie zmieniają się stopniowo. U krępaka o ciemnej formie decyduje głównie jeden gen.','There are seven shades that change gradually. In the peppered moth the dark form is controlled mainly by one gene.')}</li></ul></div>`;
+}
+
+// ================= pojęcia =================
+const GR={eco:['Gdzie i jak żyje organizm','Where and how organisms live'],sel:['Dobór','Selection'],evo:['Ewolucja i jej dowody','Evolution and its evidence']};
+// [id, grupa, nazwa, definicja, przykład, uwaga]
+const TM=[
+ ['siedlisko','eco',['Siedlisko','Habitat'],['Miejsce, w którym żyje dany organizm, razem z panującymi tam warunkami.','The place where an organism lives, together with the conditions found there.'],['Siedliskiem bobra są brzegi rzek, strumieni i jezior porośnięte drzewami.','The beaver’s habitat is the wooded banks of rivers, streams and lakes.'],['To „adres” organizmu.','It is the organism’s “address”.']],
+ ['nisza','eco',['Nisza ekologiczna','Ecological niche'],['Całość wymagań organizmu wobec środowiska i jego rola w ekosystemie: co je, kiedy jest aktywny, gdzie się rozmnaża, kto go zjada, jakie warunki znosi.','All of an organism’s requirements and its role in the ecosystem: what it eats, when it is active, where it breeds, what eats it, which conditions it tolerates.'],['Bóbr zjada korę, gałązki i rośliny zielne, jest aktywny głównie nocą, a budując tamy, podnosi poziom wody.','The beaver eats bark, twigs and herbs, is active mainly at night and raises the water level by building dams.'],['Jeśli siedlisko to „adres”, nisza to „zawód” organizmu.','If habitat is the “address”, the niche is the organism’s “job”.']],
+ ['populacja','eco',['Populacja','Population'],['Osobniki jednego gatunku, które żyją w tym samym czasie na wspólnym obszarze i mogą się ze sobą rozmnażać.','Individuals of one species living in the same area at the same time and able to breed with each other.'],['Wszystkie żubry w Puszczy Białowieskiej.','All the European bison in Białowieża Forest.'],['Ewoluuje populacja, a nie pojedynczy osobnik.','It is the population that evolves, not the individual.']],
+ ['konkurencja','eco',['Konkurencja','Competition'],['Rywalizacja osobników o te same zasoby, których brakuje: pokarm, światło, miejsce, partnera.','Rivalry between individuals for the same limited resources: food, light, space, mates.'],['Młode sosny rosnące gęsto obok siebie rywalizują o światło i wodę.','Young pines growing close together compete for light and water.'],['Jest tym silniejsza, im bardziej podobne są nisze konkurentów.','The more similar the competitors’ niches, the stronger it is.']],
+ ['tolerancja','eco',['Zakres tolerancji','Tolerance range'],['Przedział wartości danego czynnika środowiska, np. temperatury, w którym organizm może żyć.','The range of an environmental factor, e.g. temperature, within which an organism can live.'],['Pstrąg potokowy potrzebuje wody chłodnej i dobrze natlenionej, a karaś znosi także ciepłą i ubogą w tlen.','Brown trout need cool, well-oxygenated water, while crucian carp also tolerate warm, oxygen-poor water.'],['Gatunki o wąskim zakresie mogą być wskaźnikami stanu środowiska, np. wiele porostów.','Species with a narrow range can indicate the state of the environment, e.g. many lichens.']],
+ ['przystosowanie','eco',['Przystosowanie (adaptacja)','Adaptation'],['Dziedziczna cecha, która ułatwia przeżycie i rozmnażanie w danym środowisku.','An inherited trait that helps an organism survive and reproduce in its environment.'],['Błona pławna między palcami kaczki albo kolce kaktusa.','The webbed feet of a duck or the spines of a cactus.'],['Powstaje w populacji przez wiele pokoleń. Opalenizna przystosowaniem w tym sensie nie jest.','It arises in a population over many generations. A suntan is not an adaptation in this sense.']],
+ ['zmiennosc','sel',['Zmienność genetyczna','Genetic variation'],['Dziedziczne różnice między osobnikami tego samego gatunku.','Inherited differences between individuals of the same species.'],['Różne odcienie ciem w populacji, od której zaczynasz grę.','The different shades of moths in the population you start the game with.'],['Bez niej dobór nie ma z czego wybierać.','Without it, selection has nothing to choose from.']],
+ ['mutacja','sel',['Mutacja','Mutation'],['Nagła, przypadkowa zmiana w materiale genetycznym.','A sudden, random change in the genetic material.'],['Ciemna forma krępaka nabrzozaka powstała przez mutację.','The dark form of the peppered moth arose through a mutation.'],['Może być korzystna, szkodliwa albo obojętna. Potomstwo dziedziczy tylko mutacje z komórek rozrodczych.','It can be helpful, harmful or neutral. Only mutations in reproductive cells are passed on to offspring.']],
+ ['walka','sel',['Walka o byt','Struggle for existence'],['Zmaganie się organizmów z ograniczonymi zasobami, drapieżnikami, chorobami i warunkami środowiska.','Organisms’ struggle with limited resources, predators, diseases and environmental conditions.'],['Żaba składa setki jaj, ale dorosłość osiąga tylko niewiele młodych.','A frog lays hundreds of eggs, but only a few young reach adulthood.'],['Nie musi oznaczać bójki. Roślina na suszy też „walczy o byt”.','It need not mean a fight. A plant in a drought also “struggles for existence”.']],
+ ['naturalny','sel',['Dobór naturalny','Natural selection'],['Osobniki z cechami korzystnymi w danym środowisku częściej przeżywają i zostawiają więcej potomstwa, więc te cechy stają się w populacji częstsze.','Individuals with traits that help in their environment survive more often and leave more offspring, so those traits become more common.'],['Na ciemnej korze ptaki łatwiej znajdują jasne ćmy, więc z pokolenia na pokolenie przybywa ciemnych.','On dark bark birds find pale moths more easily, so dark ones become more common each generation.'],['„Wybiera” środowisko, bez planu i celu.','The environment does the “choosing”, without a plan or goal.']],
+ ['sztuczny','sel',['Dobór sztuczny','Artificial selection'],['Człowiek wybiera do rozmnażania osobniki o cechach, które są dla niego korzystne.','People choose for breeding the individuals whose traits are useful to them.'],['Z dzikiej kapusty wyhodowano kalafior, brokuł, jarmuż i brukselkę.','Cauliflower, broccoli, kale and Brussels sprouts were all bred from wild cabbage.'],['Cechy ważne dla człowieka nie zawsze służą zwierzęciu, np. bardzo krótki pysk mopsa utrudnia oddychanie.','Traits people like do not always benefit the animal, e.g. a pug’s very short muzzle makes breathing harder.']],
+ ['plciowy','sel',['Dobór płciowy','Sexual selection'],['Rodzaj doboru naturalnego: częściej rozmnażają się osobniki, które wygrywają rywalizację o partnera albo są przez niego wybierane.','A type of natural selection: individuals that win the competition for mates, or are chosen by them, breed more often.'],['Ogon pawia i poroże jelenia.','The peacock’s tail and the stag’s antlers.'],['Taka cecha może nawet utrudniać przeżycie, jeśli zwiększa liczbę potomstwa.','Such a trait may even make survival harder, as long as it increases the number of offspring.']],
+ ['dryf','sel',['Dryf genetyczny','Genetic drift'],['Przypadkowa zmiana częstości cech w populacji, niezwiązana z ich przydatnością.','A random change in how common traits are in a population, unrelated to how useful they are.'],['Burza zabija część ciem bez względu na kolor i przypadkiem zostaje więcej jasnych.','A storm kills some moths regardless of colour and by chance more pale ones are left.'],['Najsilniej działa w małych populacjach.','Its effect is strongest in small populations.']],
+ ['ewolucja','evo',['Ewolucja biologiczna','Biological evolution'],['Stopniowe zmiany dziedzicznych cech populacji z pokolenia na pokolenie, które mogą prowadzić do powstania nowych gatunków.','Gradual change in the inherited traits of populations over generations, which can lead to new species.'],['Wieloryby pochodzą od ssaków lądowych.','Whales are descended from land mammals.'],['Dobór naturalny to jeden z mechanizmów ewolucji, a nie jej druga nazwa.','Natural selection is one of the mechanisms of evolution, not another name for it.']],
+ ['specjacja','evo',['Powstawanie gatunków (specjacja)','Speciation'],['Proces, w którym z jednego gatunku powstają nowe, np. gdy populacje zostaną rozdzielone i przestaną się krzyżować.','The process in which one species gives rise to new ones, e.g. when populations are separated and stop interbreeding.'],['Zięby Darwina: ze wspólnego przodka powstało na Galapagos kilkanaście gatunków o różnych dziobach.','Darwin’s finches: a common ancestor gave rise to over a dozen species with different beaks in the Galápagos.'],['Barierą rozdzielającą populacje może być morze, góry albo rzeka.','The sea, mountains or a river can be the barrier separating populations.']],
+ ['skamienialosci','evo',['Skamieniałości','Fossils'],['Zachowane w skałach szczątki dawnych organizmów albo ślady ich życia.','Remains of past organisms, or traces of their life, preserved in rock.'],['Amonity, trylobity, tropy dinozaurów.','Ammonites, trilobites, dinosaur footprints.'],['To bezpośrednie dowody ewolucji.','They are direct evidence of evolution.']],
+ ['przejsciowa','evo',['Forma przejściowa','Transitional form'],['Organizm, który łączy cechy dwóch grup systematycznych.','An organism that combines features of two taxonomic groups.'],['Archeopteryks miał pióra i skrzydła jak ptak, a zęby i długi ogon z kręgami jak gad.','Archaeopteryx had feathers and wings like a bird, and teeth and a long bony tail like a reptile.'],['Pokazuje, że te grupy są ze sobą spokrewnione. Nie musi być bezpośrednim przodkiem dzisiejszych gatunków.','It shows that the groups are related. It need not be a direct ancestor of living species.']],
+ ['homologiczne','evo',['Narządy homologiczne','Homologous organs'],['Mają wspólne pochodzenie i podobny plan budowy, ale mogą pełnić różne funkcje.','They share an origin and a similar basic structure but may have different functions.'],['Ręka człowieka, skrzydło nietoperza i płetwa piersiowa delfina.','A human arm, a bat’s wing and a dolphin’s flipper.'],['Świadczą o wspólnym przodku.','They point to a common ancestor.']],
+ ['analogiczne','evo',['Narządy analogiczne','Analogous organs'],['Pełnią podobną funkcję, ale mają różne pochodzenie i budowę.','They have a similar function but a different origin and structure.'],['Skrzydło motyla i skrzydło ptaka.','A butterfly’s wing and a bird’s wing.'],['Są skutkiem podobnego trybu życia, a nie bliskiego pokrewieństwa.','They result from a similar way of life, not from close kinship.']],
+ ['szczatkowe','evo',['Narządy szczątkowe','Vestigial organs'],['Narządy, które utraciły pierwotną funkcję i są silnie zredukowane.','Organs that have lost their original function and are greatly reduced.'],['Kość ogonowa człowieka, resztki kości miednicy u wieloryba.','The human tailbone and the remnants of a whale’s pelvis.'],['Świadczą o tym, że u przodków były rozwinięte. Czasem pełnią dziś inną, mniejszą rolę.','They show that the organs were developed in ancestors. Some still have a different, minor role today.']],
+];
+const tn=id=>T(TM.find(t=>t[0]===id)[2]);
+// zdania do rozróżniania: [odpowiedź, zdanie, wyjaśnienie]
+const SN=[
+ ['siedlisko',['Traszka grzebieniasta żyje w stawach i na wilgotnych łąkach.','The great crested newt lives in ponds and damp meadows.'],['Opis mówi, gdzie żyje.','The description says where it lives.']],
+ ['nisza',['Puszczyk poluje nocą na gryzonie i gniazduje w dziuplach.','The tawny owl hunts rodents at night and nests in tree hollows.'],['Opis mówi, jak żyje: czym się żywi, kiedy jest aktywny i gdzie się rozmnaża.','The description says how it lives: what it eats, when it is active and where it breeds.']],
+ ['siedlisko',['Sasanka rośnie na suchych, nasłonecznionych murawach.','The pasqueflower grows in dry, sunny grassland.'],['To miejsce i panujące w nim warunki.','This is a place and its conditions.']],
+ ['nisza',['Dżdżownica zjada martwe szczątki roślin, spulchnia glebę i jest pokarmem kretów.','The earthworm eats dead plant matter, loosens the soil and is eaten by moles.'],['To rola dżdżownicy w ekosystemie.','This is the earthworm’s role in the ecosystem.']],
+ ['nisza',['Jerzyk łapie owady w locie, a kowalik na tym samym osiedlu wydłubuje je z kory drzew.','The swift catches insects in flight, while the nuthatch on the same estate picks them out of tree bark.'],['Miejsce jest to samo, ale sposób zdobywania pokarmu inny, więc nisze się różnią.','The place is the same but the way of feeding differs, so the niches differ.']],
+ ['siedlisko',['Płoć zamieszkuje jeziora i wolno płynące rzeki.','The roach inhabits lakes and slow-flowing rivers.'],['Opis mówi, gdzie żyje.','The description says where it lives.']],
+];
+const SB=[
+ ['sztuczny',['Hodowca przez wiele pokoleń rozmnaża krowy, które dają najwięcej mleka.','For many generations a farmer breeds the cows that give the most milk.'],['Rodziców wybiera człowiek.','People choose the parents.']],
+ ['naturalny',['W polu często pryskanym tym samym środkiem przybywa stonki, na którą on nie działa.','In a field often sprayed with one product, Colorado beetles it does not affect become more common.'],['Człowiek nie wybiera tu odpornych owadów do rozmnażania. Oprysk jest czynnikiem środowiska, który przeżywają owady oporne.','People are not choosing resistant insects for breeding. The spray is an environmental factor that resistant insects survive.']],
+ ['plciowy',['Samice pawia częściej wybierają samce z okazałym ogonem.','Peahens more often choose males with an impressive tail.'],['O rozmnażaniu decyduje wybór partnera.','Mate choice decides who breeds.']],
+ ['naturalny',['Na wyspie po suszy częściej przeżywają ptaki z mocnym dziobem, bo potrafią zjeść twarde nasiona.','After a drought on an island, birds with strong beaks survive more often because they can eat hard seeds.'],['O przeżyciu decydują warunki środowiska.','Environmental conditions decide who survives.']],
+ ['sztuczny',['Ogrodnik co roku zbiera nasiona tylko z najsłodszych truskawek.','Every year a gardener keeps seeds only from the sweetest strawberries.'],['Rośliny do rozmnożenia wybiera człowiek.','A person chooses which plants reproduce.']],
+ ['plciowy',['Jelenie walczą na rykowisku, a zwycięzca kryje większość łań.','Stags fight during the rut and the winner mates with most of the hinds.'],['To rywalizacja o partnerki.','This is competition for mates.']],
+ ['naturalny',['Antybiotyk zabija bakterie wrażliwe, a oporne dzielą się dalej.','An antibiotic kills susceptible bacteria while resistant ones keep dividing.'],['Antybiotyk jest dla bakterii czynnikiem środowiska.','For the bacteria the antibiotic is an environmental factor.']],
+ ['sztuczny',['Z potomków wilka przez tysiące lat uzyskano jamniki, owczarki i pudle.','Over thousands of years dachshunds, shepherds and poodles were bred from the descendants of wolves.'],['Rasy psów powstały, bo człowiek dobierał zwierzęta do rozrodu.','Dog breeds arose because people chose which animals to breed.']],
+];
+const EX={any:['Rozpoznaj pojęcie','Name the term'],sn:['Siedlisko czy nisza?','Habitat or niche?'],sb:['Jaki to dobór?','Which type of selection?']};
+S.grp='eco';S.ex='any';
+let X={n:0,s:0,bag:[]};
+function newTask(){
+  if(X.kind!==S.ex||!X.bag.length){X.kind=S.ex;X.bag=shuffle(S.ex==='sn'?SN:S.ex==='sb'?SB:TM);if(X.bag[0]===X.cur)X.bag.push(X.bag.shift());}
+  const q=X.cur=X.bag.shift();X.a=null;X.ok=q[0];
+  if(S.ex==='any'){X.o=shuffle([q[0],...shuffle(TM.filter(t=>t[1]===q[1]&&t!==q)).slice(0,3).map(t=>t[0])]);X.ask=q[3];X.why=q[4];}
+  else{X.o=S.ex==='sn'?['siedlisko','nisza']:['naturalny','sztuczny','plciowy'];X.ask=q[1];X.why=q[2];}
+}
+function termsView(){
+  const done=X.a!==null;
+  return `<div class="bar"><div class="seg" role="group" aria-label="${tr('Dział','Topic')}">${Object.entries(GR).map(([k,v])=>`<button data-grp="${k}" aria-pressed="${S.grp===k}">${T(v)}</button>`).join('')}</div></div>
+  <ul class="terms">${TM.filter(t=>t[1]===S.grp).map(t=>`<li><h3>${T(t[2])}</h3><p>${T(t[3])}</p><p><b>${tr('Przykład:','Example:')}</b> ${T(t[4])}</p><p class="note">${T(t[5])}</p></li>`).join('')}</ul>
+  <div class="card"><h2>${tr('Ćwiczenia','Practice')}</h2><div class="bar" style="margin:8px 0 14px"><div class="seg" role="group" aria-label="${tr('Rodzaj ćwiczenia','Type of exercise')}">${Object.entries(EX).map(([k,v])=>`<button data-ex="${k}" aria-pressed="${S.ex===k}">${T(v)}</button>`).join('')}</div>${X.n?`<span class="note">${tr('Dobrze','Correct')}: ${X.s} / ${X.n}</span>`:''}</div>
+  <p class="q">${T(X.ask)}</p><div class="opts k">${X.o.map(o=>`<button data-xa="${o}" ${done?'disabled':''} class="${done?(o===X.ok?'ok':o===X.a?'no':''):''}">${tn(o)}</button>`).join('')}</div>
+  ${done?`<p class="fb ${X.a===X.ok?'ok':'no'}">${X.a===X.ok?tr('Dobrze!','Correct!'):tr('Poprawna odpowiedź: ','Correct answer: ')+tn(X.ok)}</p><p>${S.ex==='any'?`<b>${tr('Przykład:','Example:')}</b> `:''}${T(X.why)}</p><button class="btn primary" id="nextX">${tr('Następne','Next')}</button>`:''}</div>`;
+}
+
+// ================= quiz (poprawna odpowiedź zawsze pierwsza, kolejność losowana) =================
+const Q=[
+ [['Dlaczego w zadymionych okolicach przybyło ciemnych ciem?','Why did dark moths become more common in smoky areas?'],[['Ptaki rzadziej je zauważały, więc zostawiały więcej potomstwa.','Birds noticed them less often, so they left more offspring.'],['Jasne ćmy ściemniały od sadzy.','Pale moths were darkened by soot.'],['Ćmy zmieniły kolor, bo tego potrzebowały.','The moths changed colour because they needed to.']],['Ubarwienie jest dziedziczne i nie zależy od potrzeb owada. Zmienił się udział ciemnych ciem w populacji.','Colouring is inherited and does not depend on what the insect needs. The share of dark moths in the population changed.']],
+ [['Co podlega ewolucji?','What evolves?'],[['Populacja','A population'],['Pojedynczy osobnik','A single individual'],['Pojedynczy narząd','A single organ']],['Osobnik przez całe życie ma te same geny. W populacji zmienia się z pokolenia na pokolenie częstość ich odmian.','An individual keeps the same genes all its life. In a population the frequency of gene variants changes over the generations.']],
+ [['Wszystkie osobniki w populacji są genetycznie jednakowe i nie zachodzą mutacje. Co zrobi dobór naturalny?','All individuals in a population are genetically identical and there are no mutations. What will natural selection do?'],[['Nie zmieni dziedzicznych cech tej populacji.','It will not change the inherited traits of the population.'],['Szybko ulepszy populację.','It will quickly improve the population.'],['Wywoła potrzebne mutacje.','It will cause the necessary mutations.']],['Dobór działa tylko na istniejące różnice dziedziczne. Sam ich nie tworzy.','Selection acts only on existing inherited differences. It does not create them.']],
+ [['Skąd biorą się nowe odmiany genów (allele)?','Where do new gene variants (alleles) come from?'],[['Z przypadkowych mutacji','From random mutations'],['Z ćwiczenia narządów','From exercising organs'],['Z decyzji organizmu','From the organism’s choice']],['Mutacje są przypadkowe. Środowisko „ocenia” je dopiero później, przez przeżywalność i rozmnażanie.','Mutations are random. The environment “judges” them only later, through survival and reproduction.']],
+ [['Dlaczego częste stosowanie antybiotyków sprzyja oporności bakterii?','Why does frequent use of antibiotics promote resistance?'],[['Bakterie wrażliwe giną, a oporne przeżywają i się namnażają.','Susceptible bacteria die, while resistant ones survive and multiply.'],['Każda bakteria stopniowo przyzwyczaja się do leku.','Each bacterium gradually gets used to the drug.'],['Organizm człowieka uodparnia się na antybiotyk.','The human body becomes immune to the antibiotic.']],['To dobór naturalny. Oporne stają się bakterie, a nie człowiek.','This is natural selection. It is the bacteria that become resistant, not the person.']],
+ [['Kto jest „najlepiej dostosowany” w sensie biologicznym?','Who is the “fittest” in the biological sense?'],[['Ten, kto w danym środowisku zostawia najwięcej potomstwa zdolnego do rozrodu.','The one that leaves the most fertile offspring in a given environment.'],['Ten, kto jest najsilniejszy.','The one that is strongest.'],['Ten, kto żyje najdłużej.','The one that lives longest.']],['Siła i długie życie liczą się tylko wtedy, gdy przekładają się na potomstwo.','Strength and long life matter only if they result in offspring.']],
+ [['Kulturysta ma dzieci. Czy odziedziczą po nim mięśnie wyćwiczone na siłowni?','A bodybuilder has children. Will they inherit the muscles built at the gym?'],[['Nie, bo trening nie zmienia genów przekazywanych w gametach w taki sposób.','No, training does not change the genes passed on in gametes in that way.'],['Tak, w całości.','Yes, fully.'],['Tak, ale tylko synowie.','Yes, but only the sons.']],['Cechy nabyte w ciągu życia, jak wyćwiczone mięśnie, nie są dziedziczone.','Traits acquired during life, such as trained muscles, are not inherited.']],
+ [['Co odróżnia dobór sztuczny od naturalnego?','How does artificial selection differ from natural selection?'],[['O tym, które osobniki się rozmnażają, decyduje człowiek.','People decide which individuals breed.'],['Nie wymaga dziedziczenia cech.','It does not need traits to be inherited.'],['Dotyczy tylko roślin.','It applies only to plants.']],['Mechanizm jest taki sam: zmienność, dziedziczenie i nierówne rozmnażanie. Inny jest czynnik, który wybiera.','The mechanism is the same: variation, inheritance and unequal breeding. What differs is who or what does the selecting.']],
+ [['Pożar losowo zabił połowę ciem, niezależnie od koloru. Jasnych zostało przypadkiem mniej. Co to jest?','A fire killed half of the moths at random, whatever their colour. By chance fewer pale ones were left. What is this?'],[['Dryf genetyczny','Genetic drift'],['Dobór naturalny','Natural selection'],['Dobór sztuczny','Artificial selection']],['O przeżyciu zdecydował przypadek, a nie cecha. Taką losową zmianę składu populacji nazywamy dryfem genetycznym.','Survival depended on chance, not on a trait. Such a random change in a population is called genetic drift.']],
+ [['Powietrze się oczyściło i kora znów jest jasna. Co stanie się z udziałem ciemnych ciem?','The air is clean and the bark is pale again. What will happen to the share of dark moths?'],[['Zacznie maleć.','It will start to fall.'],['Zostanie duży, bo ewolucja się nie cofa.','It will stay high because evolution does not go back.'],['Ciemne ćmy od razu zjaśnieją.','Dark moths will turn pale at once.']],['Ta sama cecha w innym środowisku może być wadą. Tak właśnie stało się w Anglii.','The same trait can be a drawback in another environment. This is exactly what happened in England.']],
+ [['Które zdanie poprawnie opisuje powstanie białego futra zająca bielaka?','Which sentence correctly describes how the mountain hare’s white winter coat evolved?'],[['Na śniegu częściej przeżywały zające, które zimą były jaśniejsze, i przekazywały tę cechę.','On snow, hares that were paler in winter survived more often and passed the trait on.'],['Zające chciały być niewidoczne, więc zbielały.','Hares wanted to be invisible, so they turned white.'],['Śnieg zabarwił futro, a potomstwo to odziedziczyło.','Snow coloured the fur and the offspring inherited it.']],['Unikaj słów „chciały” i „żeby”. Opisz różnice, przeżywalność i dziedziczenie.','Avoid “wanted to” and “in order to”. Describe the differences, survival and inheritance.']],
+ [['Który warunek NIE jest potrzebny, aby zadziałał dobór naturalny?','Which condition is NOT needed for natural selection to work?'],[['Świadome dążenie osobników do zmiany','Individuals consciously trying to change'],['Dziedziczne różnice między osobnikami','Inherited differences between individuals'],['Różna liczba potomstwa','Different numbers of offspring']],['Dobór nie wymaga świadomości ani celu. Działa także na bakterie i rośliny.','Selection needs no awareness or goal. It also acts on bacteria and plants.']],
+];
+const QN=8;let Z;
+function newQuiz(){Z={l:shuffle(Q).slice(0,QN).map(q=>({q,o:shuffle([0,1,2])})),i:0,s:0,a:null};}
+function quizView(){
+  if(Z.i>=QN)return `<div class="card"><h2>${tr('Wynik','Score')}: ${Z.s} / ${QN}</h2><p>${Z.s===QN?tr('Wszystko dobrze.','All correct.'):Z.s>=QN*.6?tr('Dobrze. Do błędnych odpowiedzi wróć w zakładce „Jak to działa?”.','Good. Go back to “How does it work?” for the ones you missed.'):tr('Przeczytaj jeszcze raz „Jak to działa?” i spróbuj ponownie.','Read “How does it work?” again and have another go.')}</p><div class="bar"><button class="btn primary" id="reQ">${tr('Nowy quiz','New quiz')}</button><button class="btn" data-tab="how">${tr('Jak to działa?','How does it work?')}</button></div></div>`;
+  const{q,o}=Z.l[Z.i],d=Z.a!==null;
+  return `<div class="card"><p class="note">${tr('Pytanie','Question')} ${Z.i+1} / ${QN} · ${tr('punkty','points')}: ${Z.s}</p><p class="q">${T(q[0])}</p><div class="opts">${o.map(k=>`<button data-ans="${k}" ${d?'disabled':''} class="${d?(k===0?'ok':k===Z.a?'no':''):''}">${T(q[1][k])}</button>`).join('')}</div>
+  ${d?`<p class="fb ${Z.a===0?'ok':'no'}">${Z.a===0?tr('Dobrze!','Correct!'):tr('Nie tym razem.','Not this time.')}</p><p>${T(q[2])}</p><button class="btn primary" id="nextQ">${Z.i+1<QN?tr('Następne pytanie','Next question'):tr('Zobacz wynik','See the score')}</button>`:''}</div>`;
+}
+
+function render(){
+  document.documentElement.lang=L;document.title=T(UI.t1);
+  $('#t1').textContent=T(UI.t1);$('#t2').textContent=T(UI.t2);
+  $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
+  $('#tabs').innerHTML=Object.entries(UI.tabs).map(([k,v])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${T(v)}</button>`).join('');
+  $('#app').innerHTML=S.tab==='game'?gameView():S.tab==='how'?howView():S.tab==='terms'?termsView():quizView();
+  if(S.tab==='game'){draw();hud();}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.lang){abortHunt();L=d.lang;try{localStorage.setItem('doborLang',L);}catch(x){}render();}
+  else if(d.tab){abortHunt();S.tab=d.tab;render();scrollTo(0,0);}
+  else if(d.set){
+    abortHunt();const k=d.set,v=k==='time'||k==='env'?+d.v:k==='mut'?d.v==='true':d.v;
+    if(S[k]===v&&k!=='mode'&&k!=='env')return;
+    S[k]=v;
+    if(k==='mode'){if(v!=='free'&&S.pred==='blind')S.pred='bird';newGame();}
+    else if(k==='vari')newGame();
+    else if(k==='mut')G.mut=v;
+    else if(k==='env'){if(G.phase==='result')next();G.env=v;layout();}
+    render();$(`[data-set="${k}"][data-v="${d.v}"]`)?.focus({preventScroll:true});
+  }
+  else if(d.exp){const x=EXP[+d.exp].v;Object.assign(S,x,{mode:'free',env:0,tab:'game'});newGame();render();scrollTo(0,0);}
+  else if(d.guess){G.guess=d.guess;G.phase='ready';render();$('#go').focus({preventScroll:true});}
+  else if(d.ans!==undefined){if(Z.a!==null)return;Z.a=+d.ans;if(Z.a===0)Z.s++;render();$('#nextQ').focus({preventScroll:true});}
+  else if(d.grp){S.grp=d.grp;render();$(`[data-grp="${d.grp}"]`).focus({preventScroll:true});}
+  else if(d.ex){S.ex=d.ex;X.n=X.s=0;newTask();render();$(`[data-ex="${d.ex}"]`).focus({preventScroll:true});}
+  else if(d.xa){if(X.a!==null)return;X.a=d.xa;X.n++;if(X.a===X.ok)X.s++;render();$('#nextX').focus({preventScroll:true});}
+  else if(b.id==='nextX'){newTask();render();$('[data-xa]').focus({preventScroll:true});}
+  else if(b.id==='go')hunt();
+  else if(b.id==='nextG')next();
+  else if(b.id==='again'){newGame();render();scrollTo(0,0);}
+  else if(b.id==='nextQ'){Z.i++;Z.a=null;render();}
+  else if(b.id==='reQ'){newQuiz();render();}
+});
+let rw=innerWidth,rt;addEventListener('resize',()=>{if(innerWidth===rw)return;rw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{if(G.phase!=='hunt'&&S.tab==='game')render();},200);});
+newQuiz();newGame();newTask();render();
+</script>
+<!--o-narzedziu--><style>#o-narzedziu{max-width:1180px;margin:0 auto;padding:28px 16px 120px;font:16px/1.6 'Atkinson Hyperlegible',system-ui,sans-serif;color:inherit;position:relative;z-index:0}#o-narzedziu>div{border-top:1.5px solid rgba(128,128,128,.35);padding-top:18px}#o-narzedziu h2{font:800 1.3rem/1.2 'Bricolage Grotesque','Atkinson Hyperlegible',sans-serif;margin:0 0 8px}#o-narzedziu h3{font:700 1.02rem/1.3 'Atkinson Hyperlegible',sans-serif;margin:16px 0 6px}#o-narzedziu p,#o-narzedziu li,#o-narzedziu dd{opacity:.88}#o-narzedziu p{margin:0 0 8px}#o-narzedziu ul{margin:0;padding-left:20px}#o-narzedziu dl{margin:0}#o-narzedziu dt{font-weight:700;margin-top:10px}#o-narzedziu dd{margin:2px 0 0}#o-narzedziu a{color:inherit;font-weight:700}#o-narzedziu .m{font-size:.9rem;margin-top:16px}html[lang=en] #o-narzedziu [lang=pl],html:not([lang=en]) #o-narzedziu [lang=en]{display:none}@media print{#o-narzedziu{display:none}}html[data-seo="dobor"] #o-narzedziu [data-v]:not([data-v="dobor"]){display:none}</style><section id="o-narzedziu" aria-label="O narzędziu / About this tool"><div data-v="dobor" lang="pl"><h2>O narzędziu: Dobór naturalny – gra</h2><p>Jesteś ptakiem i polujesz na ćmy siedzące na korze. Ocalałe się rozmnażają, a Ty patrzysz, jak z pokolenia na pokolenie zmienia się populacja. Do tego pojęcia z ekologii i ewolucji z ćwiczeniami.</p><h3>Co tu znajdziesz</h3><ul><li>gra w dwóch scenariuszach: fabryki dymią albo powietrze się oczyszcza</li><li>wykres ubarwienia populacji w kolejnych pokoleniach</li><li>własne doświadczenia: bez mutacji, bez zmienności, ze śmiercią losową</li><li>pojęcia z przykładami: siedlisko, nisza ekologiczna, dobór naturalny, sztuczny i płciowy, dowody ewolucji</li><li>typowe błędy, historia krępaka nabrzozaka, ćwiczenia i quiz z wyjaśnieniami</li></ul><h3>Najczęstsze pytania</h3><dl><dt>Na czym polega dobór naturalny?</dt><dd>Osobniki z dziedzicznymi cechami korzystnymi w danym środowisku częściej przeżywają i zostawiają więcej potomstwa. Dlatego z pokolenia na pokolenie te cechy stają się w populacji coraz częstsze. Zmienia się populacja, a nie pojedynczy osobnik.</dd><dt>Czym różni się siedlisko od niszy ekologicznej?</dt><dd>Siedlisko to miejsce, w którym organizm żyje, np. brzeg rzeki. Nisza ekologiczna to jego wymagania i rola w ekosystemie: co je, kiedy jest aktywny, gdzie się rozmnaża i kto go zjada.</dd><dt>Czym różni się dobór naturalny od sztucznego?</dt><dd>W doborze naturalnym o tym, kto zostawi więcej potomstwa, decyduje środowisko. W doborze sztucznym osobniki do rozmnażania wybiera człowiek – tak powstały rasy psów i odmiany kapusty.</dd></dl><p class="m">Darmowe narzędzie do nauki dla szkoły podstawowej i liceum – bez logowania i bez reklam. Autor: Bartłomiej Wrona, nauczyciel geografii i biologii. <a href="../index.html?lang=pl">Wszystkie narzędzia</a>.</p></div><div data-v="dobor" lang="en"><h2>About this tool: Natural selection – the game</h2><p>You are a bird hunting moths on tree bark. The survivors breed and you watch the population change from generation to generation. Plus key terms in ecology and evolution with practice.</p><h3>What is inside</h3><ul><li>a game with two scenarios: smoking factories or clearing air</li><li>a chart of the population’s colouring over the generations</li><li>your own experiments: no mutations, no variation, random death</li><li>key terms with examples: habitat, ecological niche, natural, artificial and sexual selection, evidence of evolution</li><li>common mistakes, the story of the peppered moth, practice and a quiz with explanations</li></ul><h3>Common questions</h3><dl><dt>How does natural selection work?</dt><dd>Individuals with inherited traits that help in their environment survive more often and leave more offspring. Over the generations those traits become more common. It is the population that changes, not the individual.</dd><dt>What is the difference between a habitat and an ecological niche?</dt><dd>A habitat is the place where an organism lives, e.g. a river bank. An ecological niche is its requirements and role in the ecosystem: what it eats, when it is active, where it breeds and what eats it.</dd><dt>What is the difference between natural and artificial selection?</dt><dd>In natural selection the environment decides who leaves more offspring. In artificial selection people choose which individuals breed – this is how dog breeds and cabbage varieties came about.</dd></dl><p class="m">A free learning tool for primary and secondary school – no sign-up and no ads. Made by Bartłomiej Wrona, a geography and biology teacher. <a href="../index.html?lang=en">All tools</a>.</p></div></section><!--o-narzedziu--><style>#site-bar,#site-bar a,#site-bar button,#site-bar span,#report-link,#report-link span{all:unset;box-sizing:border-box}#site-bar{position:fixed;left:14px;bottom:14px;z-index:9999;display:flex;gap:0;align-items:center;padding:5px;background:rgba(253,252,248,.92);border:1px solid rgba(35,31,23,.14);border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}#site-bar a,#site-bar button,#report-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;cursor:pointer;font:700 15px/1 'Atkinson Hyperlegible',system-ui,sans-serif;color:#231f17;white-space:nowrap;transition:background .15s,transform .15s,box-shadow .15s}#site-bar svg{display:block;width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#site-bar #home-link{background:#231f17;color:#fdfcf8!important;padding:0 12px;gap:0;transition:padding .25s,gap .25s,background .15s,transform .15s}#site-bar #home-link .t,#site-bar #home-link .s{display:inline-block;max-width:0;overflow:hidden;opacity:0;transition:max-width .25s,opacity .2s}#site-bar button{max-width:0;padding:0;margin-left:0;opacity:0;overflow:hidden;transition:max-width .25s,opacity .2s,padding .25s,margin .25s,background .15s}@media (hover:hover){#site-bar:hover #home-link{padding:0 18px 0 14px;gap:8px}#site-bar:hover #home-link .t{max-width:320px;opacity:1}#site-bar:hover button{max-width:220px;padding:0 16px;margin-left:4px;opacity:1}}#site-bar:has(:focus-visible) #home-link,#site-bar.open #home-link{padding:0 18px 0 14px;gap:8px}#site-bar:has(:focus-visible) #home-link .t,#site-bar.open #home-link .t{max-width:320px;opacity:1}#site-bar:has(:focus-visible) button,#site-bar.open button{max-width:220px;padding:0 16px;margin-left:4px;opacity:1}#site-bar #home-link:hover{background:#3a3326;transform:translateY(-1px)}#site-bar button:hover{background:rgba(35,31,23,.08)}#site-bar button[aria-pressed=true]{background:#e2b27a}#site-bar a:focus-visible,#site-bar button:focus-visible,#report-link:focus-visible{outline:3px solid #2f6fbf;outline-offset:2px}#report-link{position:fixed;right:14px;bottom:14px;z-index:9999;font-size:14px;background:rgba(253,252,248,.92);border:1px solid rgba(35,31,23,.14);box-shadow:0 6px 24px rgba(0,0,0,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}#report-link:hover{transform:translateY(-1px)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #site-bar,:root:not([data-theme=light]) #report-link{background:rgba(30,27,21,.92);border-color:rgba(236,230,218,.18)}:root:not([data-theme=light]) #site-bar button,:root:not([data-theme=light]) #report-link{color:#ece6da}:root:not([data-theme=light]) #site-bar button:hover{background:rgba(236,230,218,.1)}:root:not([data-theme=light]) #site-bar #home-link{background:#e2b27a;color:#1a140c!important}:root:not([data-theme=light]) #site-bar #home-link:hover{background:#ecc391}:root:not([data-theme=light]) #site-bar button[aria-pressed=true]{background:#e2b27a;color:#1a140c}}:root[data-theme=dark] #site-bar,:root[data-theme=dark] #report-link{background:rgba(30,27,21,.92);border-color:rgba(236,230,218,.18)}:root[data-theme=dark] #site-bar button,:root[data-theme=dark] #report-link{color:#ece6da}:root[data-theme=dark] #site-bar button:hover{background:rgba(236,230,218,.1)}:root[data-theme=dark] #site-bar #home-link{background:#e2b27a;color:#1a140c!important}:root[data-theme=dark] #site-bar #home-link:hover{background:#ecc391}:root[data-theme=dark] #site-bar button[aria-pressed=true]{background:#e2b27a;color:#1a140c}html{scroll-padding-bottom:96px}html.rzutnik{scroll-padding-bottom:124px}@media (max-width:760px){#site-bar{padding:4px}#site-bar #home-link .t{max-width:0!important;opacity:0!important}#site-bar:has(:focus-visible) #home-link .s,#site-bar.open #home-link .s,#site-bar:hover #home-link .s{max-width:220px;opacity:1}#site-bar button:not(#theme-btn){max-width:0!important;padding:0!important;margin:0!important;opacity:0!important}#site-bar:has(:focus-visible) #theme-btn,#site-bar.open #theme-btn,#site-bar:hover #theme-btn{padding:0 12px}#site-bar #theme-btn .t{display:none}#report-link .t{display:none}#report-link{padding:0 14px}}@media (prefers-reduced-motion:reduce){#site-bar *{transition:none!important}}@media print{#site-bar,#report-link,#qr-dlg{display:none!important}}html.rzutnik body{zoom:1.3}#qr-dlg{position:fixed;inset:0;z-index:10000;background:rgba(15,18,14,.75);display:grid;place-items:center;padding:16px}#qr-dlg>div{background:#fff;color:#111;border-radius:20px;padding:24px;text-align:center;max-width:94vw;font:400 16px/1.4 'Atkinson Hyperlegible',system-ui,sans-serif}#qr-dlg h2{margin:0 0 4px;font:800 1.6rem/1.2 'Bricolage Grotesque','Atkinson Hyperlegible',sans-serif}#qr-dlg .qr{display:grid;place-items:center;margin:14px auto}#qr-dlg .qr img,#qr-dlg .qr canvas{width:min(62vh,80vw,560px)!important;height:auto!important;image-rendering:pixelated}#qr-dlg .u{word-break:break-all;color:#555;font-size:.9rem;margin:0 0 14px}#qr-dlg button{font:700 1rem 'Atkinson Hyperlegible',sans-serif;cursor:pointer;border:1.5px solid #dcd4c3;background:#fdfcf8;color:#231f17;border-radius:12px;padding:10px 18px}</style><div id="site-bar"><a id="home-link" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg><span class="t">Wróć do wszystkich narzędzi</span><span class="s">Wszystkie narzędzia</span></a><button type="button" id="qr-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM14 20.5h1.5M20.5 14v1.5"/></svg><span class="t">Kod QR</span></button><button type="button" id="proj-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><span class="t">Rzutnik</span></button><button type="button" id="theme-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="t">Tryb ciemny</span></button></div><a id="report-link" href="../index.html?zglos=biologia/dobor-naturalny"><span aria-hidden="true">🐞</span><span class="t">Zgłoś błąd</span></a><script>(function(){var a=document.getElementById('home-link'),r=document.getElementById('report-link'),qb=document.getElementById('qr-btn'),pb=document.getElementById('proj-btn'),tb=document.getElementById('theme-btn'),h=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),p=new URLSearchParams(location.search),l=p.get('lang'),X='pl';var q=(p.get('tryb')==='generator'?'&tryb=generator':'')+(p.get('czesc')==='czas'?'&czesc=czas':'')+(/^(geo|bio)$/.test(p.get('przedmiot'))?'&przedmiot='+p.get('przedmiot'):'');try{l=l||localStorage.getItem('siteLang')}catch(e){}function dk(){var t=h.getAttribute('data-theme');return t?t==='dark':mq.matches}function th(){if(!tb)return;var d=dk(),e=X==='en';tb.firstChild.outerHTML=d?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';tb.lastChild.textContent=d?(e?'Light mode':'Tryb jasny'):(e?'Dark mode':'Tryb ciemny');tb.title=d?(e?'Switch to light mode':'Przełącz na tryb jasny'):(e?'Switch to dark mode':'Przełącz na tryb ciemny');tb.setAttribute('aria-label',tb.title)}if(tb)tb.onclick=function(){var m=dk()?'light':'dark';h.setAttribute('data-theme',m);try{localStorage.setItem('zunMotyw',m)}catch(e){}th();dispatchEvent(new CustomEvent('zun-motyw',{detail:m}))};try{mq.addEventListener('change',th)}catch(e){}function s(x){X=x=x==='en'?'en':'pl';var e=x==='en';a.children[1].textContent=e?'Back to all tools':'Wróć do wszystkich narzędzi';a.lastChild.textContent=e?'All tools':'Wszystkie narzędzia';a.title=e?'Go back to the list of all tools':'Wróć do strony głównej z listą wszystkich narzędzi';a.href='../index.html?lang='+x;r.lastChild.textContent=e?'Report a bug':'Zgłoś błąd';r.href='../index.html?lang='+x+'&zglos=biologia/dobor-naturalny'+q;qb.lastChild.textContent=e?'QR code':'Kod QR';qb.title=e?'Show a QR code for this tool':'Pokaż kod QR do tego narzędzia';pb.lastChild.textContent=e?'Projector':'Rzutnik';pb.title=e?'Enlarge everything for the classroom screen':'Powiększ wszystko do wyświetlania na tablicy';th()}s(h.lang);new MutationObserver(function(){s(h.lang)}).observe(h,{attributes:true,attributeFilter:['lang']});function proj(on){h.classList.toggle('rzutnik',on);pb.setAttribute('aria-pressed',on);try{localStorage.setItem('zunRzutnik',on?'1':'')}catch(e){}}var on=false;try{on=localStorage.getItem('zunRzutnik')==='1'}catch(e){}proj(on);pb.onclick=function(){proj(!h.classList.contains('rzutnik'))};function qr(){var e=X==='en',u=new URL(location.href.split('#')[0]);u.searchParams.delete('tryb');u.searchParams.set('lang',X);var d=document.createElement('div');d.id='qr-dlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.innerHTML='<div><h2></h2><p>'+(e?'Scan with your phone camera':'Zeskanuj aparatem telefonu')+'</p><div class="qr"></div><p class="u"></p><button type="button">'+(e?'Close':'Zamknij')+'</button></div>';d.querySelector('h2').textContent=document.title;d.querySelector('.u').textContent=u.href;function close(){d.remove();document.removeEventListener('keydown',k)}function k(ev){if(ev.key==='Escape')close()}d.onclick=function(ev){if(ev.target===d||ev.target.tagName==='BUTTON')close()};document.addEventListener('keydown',k);document.body.append(d);d.querySelector('button').focus();function draw(){new QRCode(d.querySelector('.qr'),{text:u.href,width:560,height:560,correctLevel:QRCode.CorrectLevel.M})}if(window.QRCode)return draw();var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=draw;sc.onerror=function(){d.querySelector('.qr').textContent=e?'No internet connection – the QR code could not be loaded.':'Brak internetu – nie udało się wczytać kodu QR.'};document.head.append(sc)}qb.onclick=qr;var sb=document.getElementById('site-bar');if(matchMedia('(hover: none)').matches){a.addEventListener('click',function(ev){if(!sb.classList.contains('open')){ev.preventDefault();sb.classList.add('open')}});document.addEventListener('click',function(ev){if(!sb.contains(ev.target))sb.classList.remove('open')})}})();</script>
+<!--stats--><script>window.goatcounter={path:function(){return location.pathname.replace(/index\.html$/,"")}}</script><script data-goatcounter="https://zun.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!--stats-->
+</body>
+</html>
