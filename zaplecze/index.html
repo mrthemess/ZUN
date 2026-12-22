@@ -94,7 +94,7 @@ button,input{font:inherit;color:inherit}
 (function(){
   // HASLO i LISTA wpisuje skrypty/zaplecze.py – nie edytuj ręcznie
   var HASLO=/*haslo*/'4321a760da61c4a13b6ecd7e745211daecd075eb2b0f992aafa967babf5b8cdc'/*/haslo*/;
-  var LISTA=/*lista*/[{"id": "mapa-migracji", "nazwa": "Mapa migracji – karty postaci", "ikona": "🧳", "opis": "Postacie z kart migracji: wybierz osobę, kliknij cel na mapie i zbierz klasową mapę strzałek."}, {"id": "minutnik", "nazwa": "Minutnik", "ikona": "⏱️", "opis": "Duży licznik czasu na tablicę: kartkówka, praca w grupach, przerwa na oddech."}]/*/lista*/;
+  var LISTA=/*lista*/[{"id": "grupy", "nazwa": "Losowanie grup", "ikona": "🎲", "opis": "Dzieli klasę na grupy: losowo lub według zasad, z tematami, rolami i widokiem na rzutnik."}, {"id": "mapa-migracji", "nazwa": "Mapa migracji – karty postaci", "ikona": "🧳", "opis": "Postacie z kart migracji: wybierz osobę, kliknij cel na mapie i zbierz klasową mapę strzałek."}, {"id": "minutnik", "nazwa": "Minutnik", "ikona": "⏱️", "opis": "Duży licznik czasu na tablicę: kartkówka, praca w grupach, przerwa na oddech."}]/*/lista*/;
   var K='zunZaplecze', $=function(id){return document.getElementById(id)};
   var msg=function(t,bad){$('msg').textContent=t;$('msg').className=bad?'bad':''};
   function sha(s){
