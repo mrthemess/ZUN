@@ -35,6 +35,8 @@ Przycisk „Zgłoś błąd albo pomysł” na stronie albo zgłoszenie (Issue) w
 
 - **Kod:** MIT.
 - **Treści edukacyjne:** CC BY-NC-SA 4.0.
+- **Ikony** (`skrypty/ikony.woff2`): [Tabler Icons](https://tabler.io/icons), licencja MIT; ikony żaby i bakterii są własne.
+- **Zdjęcia:** Wikimedia Commons, autor i licencja przy każdym zdjęciu.
 - **Nie są objęte licencją:** zadania z Konkursu Geograficznego i Konkursu Biologicznego województwa mazowieckiego, nazwa strony i banery oraz materiały innych autorów.
 
 Szczegóły: [LICENSE](LICENSE).

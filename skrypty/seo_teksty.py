@@ -190,6 +190,15 @@ FAQ = {
    'Grupy krwi układu AB0 zależą od trzech alleli: Iᴬ, Iᴮ oraz i. Allele Iᴬ i Iᴮ są dominujące wobec i i współdominujące względem siebie, dlatego osoba o genotypie IᴬIᴮ ma grupę AB.',
    'How are blood groups inherited?',
    'AB0 blood groups depend on three alleles: Iᴬ, Iᴮ and i. Iᴬ and Iᴮ are dominant over i and codominant with each other, so a person with the IᴬIᴮ genotype has group AB.')],
+ 'krajobraz-gra': [
+  ('Po czym rozpoznać krajobraz na klimatogramie?',
+   'Najpierw sprawdź temperaturę. Gorąco przez cały rok wskazuje na las równikowy albo sawannę, a najcieplejszy miesiąc poniżej 10°C – na tundrę lub pustynię lodową. Potem spójrz na opady: ile ich jest i czy padają przez cały rok, czy tylko w jednej porze.',
+   'How do you recognise a landscape from a climate graph?',
+   'Check the temperature first. Heat all year points to rainforest or savanna, and a warmest month below 10°C to tundra or polar ice desert. Then look at rainfall: how much there is and whether it falls all year or only in one season.'),
+  ('Czym różni się step od sawanny?',
+   'Oba krajobrazy są trawiaste, ale sawanna leży w gorącej strefie, ma porę suchą i deszczową oraz pojedyncze drzewa, np. akacje i baobaby. Step leży w strefie umiarkowanej, ma mroźną zimę i prawie nie ma na nim drzew.',
+   'What is the difference between steppe and savanna?',
+   'Both are grassy, but savanna lies in the hot zone, has a dry and a rainy season, and scattered trees such as acacias and baobabs. Steppe lies in the temperate zone, has frosty winters and almost no trees.')],
  'dobor': [
   ('Na czym polega dobór naturalny?',
    'Osobniki z dziedzicznymi cechami korzystnymi w danym środowisku częściej przeżywają i zostawiają więcej potomstwa. Dlatego z pokolenia na pokolenie te cechy stają się w populacji coraz częstsze. Zmienia się populacja, a nie pojedynczy osobnik.',
