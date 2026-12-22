@@ -161,8 +161,8 @@ dialog::backdrop{background:rgba(15,18,14,.6)}
     <p data-l="en">Not sure where to start studying? Or looking for something that will finally help you make sense of contour lines, climographs or meiosis? You're in the right place! Here you'll find interactive tools for learning biology and geography, along with useful, carefully checked links to help you understand tricky topics, practise for tests and discover that learning doesn't have to hurt. Well, at least not all the time.</p>
   </div>
   <p class="langnote">
-    <span data-l="pl">Kliknij narzędzie, żeby zobaczyć jego opis. Wszystkie narzędzia (poza konkursami: geograficznym i biologicznym) mają też wersję angielską.</span>
-    <span data-l="en">Click a tool to read what it does. Every tool is available in English.</span>
+    <span data-l="pl">Kliknij narzędzie, żeby zobaczyć jego opis. Wszystkie narzędzia (poza konkursami i generatorem krzyżówek) mają też wersję angielską.</span>
+    <span data-l="en">Click a tool to read what it does. Every tool is available in English, except the crossword generator (Polish only).</span>
   </p>
   <div class="search" role="search">
     <span aria-hidden="true">🔍</span>
@@ -466,20 +466,26 @@ const TOOLS = [
   {id:'gen-genetyka', g:1, s:'bio', file:'biologia/krzyzowki-genetyczne.html', lang:'full',
    pl:['Krzyżówki genetyczne','Losowe zadania z genetyki: dziedziczenie jednej i dwóch cech, grupy krwi, cechy sprzężone z płcią.',['wybór rodzaju i liczby zadań','plik Word','klucz odpowiedzi']],
    en:['Genetic crosses','Random genetics problems: one and two traits, blood groups, sex-linked traits.',['choose the type and number of problems','Word file','answer key']]},
+  {id:'gen-krzyzowki-geo', g:1, s:'geo', file:'krzyzowka.html', q:'&przedmiot=geo', lang:'plonly',
+   pl:['Krzyżówki i wykreślanki','Krzyżówki i wykreślanki z geografii dla klas 5–8. Wybierasz działy i hasło, a wyrazy z opisami dobierają się same.',['krzyżówka pionowa, krzyżówka klasyczna albo wykreślanka, każda z hasłem','19 działów ułożonych klasami, własne wyrazy i poprawianie opisów','grupy A i B, plik Word, wydruk i klucz odpowiedzi']],
+   en:['Crosswords and word searches','Crosswords and word searches in Polish for geography, grades 5–8. You choose the topics and the hidden solution word.',['a crossword with a solution column, a classic crossword or a word search, each with a solution word','19 topics arranged by grade, your own words and editable clues','groups A and B, Word file, printout and answer key']]},
+  {id:'gen-krzyzowki-bio', g:1, s:'bio', file:'krzyzowka.html', q:'&przedmiot=bio', lang:'plonly',
+   pl:['Krzyżówki i wykreślanki','Krzyżówki i wykreślanki z biologii dla klas 5–8. Wybierasz działy i hasło, a wyrazy z opisami dobierają się same.',['krzyżówka pionowa, krzyżówka klasyczna albo wykreślanka, każda z hasłem','20 działów ułożonych klasami, własne wyrazy i poprawianie opisów','grupy A i B, plik Word, wydruk i klucz odpowiedzi']],
+   en:['Crosswords and word searches','Crosswords and word searches in Polish for biology, grades 5–8. You choose the topics and the hidden solution word.',['a crossword with a solution column, a classic crossword or a word search, each with a solution word','20 topics arranged by grade, your own words and editable clues','groups A and B, Word file, printout and answer key']]},
 ];
 const UI = {
   pl:{geo:'Geografia',bio:'Biologia',gen:'Generator',inside:'Co znajdziesz w środku',go:'Uruchom narzędzie →',close:'Wróć',
       report:'Coś nie działa? Zgłoś',general:'Ogólnie / strona główna',
       repPh:'Co się stało albo co warto dodać? Jeśli to błąd: co klikasz i co się wtedy dzieje.',
       sending:'Wysyłam…',thanks:'Dzięki! Zgłoszenie dotarło do autora.',fail:'Nie udało się wysłać. Sprawdź internet i spróbuj ponownie za chwilę.',
-      full:'🇵🇱 🇬🇧 Dostępne po polsku i po angielsku.',contest:'🇵🇱 Tylko po polsku – to zadania z polskiego konkursu.',
+      full:'🇵🇱 🇬🇧 Dostępne po polsku i po angielsku.',plonly:'🇵🇱 Tylko po polsku.',contest:'🇵🇱 Tylko po polsku – to zadania z polskiego konkursu.',
       title:'Zakład utylizacji niewiedzy – narzędzia do nauki geografii i biologii',
       searchPh:'Szukaj, np. mejoza, skala, klimat', found:n => 'znaleziono: ' + n, none:'Nic tu nie pasuje.'},
   en:{geo:'Geography',bio:'Biology',gen:'Generator',inside:"What's inside",go:'Open the tool →',close:'Back',
       report:'Something wrong? Report it',general:'General / home page',
       repPh:"What happened, or what would be worth adding? If it's a bug: what do you click and what happens then.",
       sending:'Sending…',thanks:'Thanks! Your message has reached the author.',fail:"Couldn't send it. Check your internet connection and try again in a moment.",
-      full:'🇬🇧 Opens in English (Polish also available).',contest:'🇵🇱 Polish only – these are tasks from a Polish-language contest, so there is no English version.',
+      full:'🇬🇧 Opens in English (Polish also available).',plonly:'🇵🇱 Polish only – the words and clues follow the Polish curriculum.',contest:'🇵🇱 Polish only – these are tasks from a Polish-language contest, so there is no English version.',
       title:'The ignorance disposal facility – geography and biology learning tools',
       searchPh:'Search, e.g. meiosis, scale, climate', found:n => n + ' found', none:'Nothing matches here.'},
 };
@@ -494,7 +500,7 @@ function renderLists(){
       const li = document.createElement('li'), b = document.createElement('button');
       b.type = 'button'; b.dataset.tool = t.id;
       b.textContent = t[L][0];
-      if (t.lang === 'contest') { const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = L === 'en' ? 'PL only' : 'tylko PL'; b.append(tag); }
+      if (t.lang !== 'full') { const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = L === 'en' ? 'PL only' : 'tylko PL'; b.append(tag); }
       li.append(b); ul.append(li);
     });
   });

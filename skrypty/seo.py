@@ -34,20 +34,30 @@ WYK = {'id': 'wykresy', 's': 'both', 'file': 'wykresy-i-tabele.html', 'lang': 'f
               ['wykres z dwiema osiami krok po kroku', 'ćwiczenia na trzech poziomach: odczyt, porównania, obliczenia', 'procenty a punkty procentowe, promile, amplitudy', 'zadania „prawda/fałsz” jak na konkursach']],
        'en': ['Charts and tables', 'A trainer for reading charts and tables in biology and geography: reading values from one and two axes, comparing, calculating and drawing conclusions.',
               ['dual-axis charts step by step', 'practice at three levels: reading, comparing, calculating', 'percent vs percentage points, per mille, ranges', 'true/false statements like in contests']]}
+# krzyzowka.html bez parametru: ten sam generator, wspólny opis dla obu przedmiotów
+KRZ = {'id': 'krzyzowki', 's': 'both', 'g': 1, 'base': 1, 'file': 'krzyzowka.html', 'lang': 'plonly',
+       'pl': ['Krzyżówki i wykreślanki', 'Generator krzyżówek i wykreślanek z geografii i biologii dla klas 5–8. Wybierasz działy i hasło, a wyrazy z opisami dobierają się same.',
+              ['krzyżówka pionowa, krzyżówka klasyczna albo wykreślanka, każda z hasłem', 'działy ułożone klasami, własne wyrazy i poprawianie opisów', 'grupy A i B, plik Word, wydruk i klucz odpowiedzi']],
+       'en': ['Crosswords and word searches', '', []]}
 FAQ['wykresy'] = FAQ['wykresy-geo'] + FAQ['wykresy-bio']
 
 
 def variants():
     """plik -> lista wariantów; pierwszy to wersja bez parametrów"""
     by = {}
-    for t in TOOLS + [WYK]:
+    for t in TOOLS + [WYK, KRZ]:
         q, match = '', None
-        if t.get('g'):
+        if t.get('base'):
+            pass
+        elif t.get('g') and t.get('q'):  # jeden generator dla kilku przedmiotów
+            q = t['q'].lstrip('&') + '&tryb=generator'
+            match = t['q'].lstrip('&').split('=')
+        elif t.get('g'):
             q, match = 'tryb=generator', ['tryb', 'generator']
         elif t.get('q'):
             q = t['q'].lstrip('&')
             match = q.split('=')
-        by.setdefault(t['file'], []).append({'t': t, 'q': q, 'm': match, 'k': t['id'], 'en': t['lang'] != 'contest'})
+        by.setdefault(t['file'], []).append({'t': t, 'q': q, 'm': match, 'k': t['id'], 'en': t['lang'] == 'full'})
     for f, vs in by.items():
         vs.sort(key=lambda v: v['m'] is not None)  # wersja podstawowa na początek
         assert vs[0]['m'] is None, f
@@ -61,7 +71,7 @@ def url(file, q, en):
 
 def ld(v, en):
     t = v['t']; L = 'en' if en else 'pl'; name, desc = t[L][0], t[L][1]
-    gen = v['q'] == 'tryb=generator'
+    gen = bool(t.get('g'))
     subj = {'geo': ['Geografia', 'Geography'], 'bio': ['Biologia', 'Biology'], 'both': ['Geografia i biologia', 'Geography and biology']}[t['s']][en]
     o = {'@context': 'https://schema.org', '@type': 'LearningResource',
          'name': (('Generator kart pracy: ' if not en else 'Worksheet generator: ') + name) if gen else name,
@@ -72,7 +82,7 @@ def ld(v, en):
          'about': {'@type': 'Thing', 'name': subj},
          'isAccessibleForFree': True, 'author': AUTHOR,
          'isPartOf': {'@type': 'WebSite', 'name': 'Zakład utylizacji niewiedzy', 'url': SITE}}
-    if v['en']:
+    if t['lang'] != 'contest':
         o['license'] = LICENSE  # zadania konkursowe nie są na licencji CC
     return o
 
@@ -108,7 +118,7 @@ def section(file, vs):
            + ''.join(f'html[data-seo="{v["k"]}"] #o-narzedziu [data-v]:not([data-v="{v["k"]}"]){{display:none}}' for v in vs))
     out = []
     for v in vs:
-        t = v['t']; gen = v['q'] == 'tryb=generator'
+        t = v['t']; gen = bool(t.get('g'))
         for L in (['pl', 'en'] if v['en'] else ['pl']):
             pl = L == 'pl'; name, desc, items = t[L]
             h2 = (('Generator kart pracy: ' if pl else 'Worksheet generator: ') + name) if gen else (('O narzędziu: ' if pl else 'About this tool: ') + name)
@@ -118,7 +128,7 @@ def section(file, vs):
             qa = [(a, b) if pl else (c, d) for a, b, c, d in qa if (a if pl else c)]
             if qa:
                 s += f'<h3>{"Najczęstsze pytania" if pl else "Common questions"}</h3><dl>' + ''.join(f'<dt>{e(q)}</dt><dd>{e(a)}</dd>' for q, a in qa) + '</dl>'
-            if gen:
+            if gen and file != KRZ['file']:  # krzyżówki nie mają osobnej wersji dla uczniów
                 lesson = file.rsplit('/', 1)[-1]
                 s += (f'<p class="m">{"Karta pracy do pobrania w Wordzie (.docx) albo do wydruku, z kluczem odpowiedzi na osobnej stronie. Wersja dla uczniów:" if pl else "A worksheet to download as a Word file (.docx) or print, with the answer key on a separate page. Student version:"} '
                       f'<a href="{lesson}{"" if pl else "?lang=en"}">{e(name)}</a>.</p>')
@@ -170,7 +180,7 @@ alts = [('pl', SITE), ('en', SITE + '?lang=en'), ('x-default', SITE)]
 rows += [entry(SITE, alts, '1.0'), entry(SITE + '?lang=en', alts, '0.9')]
 for file, vs in by.items():
     for v in vs:
-        pr = '0.6' if v['q'] == 'tryb=generator' else '0.8'
+        pr = '0.6' if v['t'].get('g') else '0.8'
         pl, en = url(file, v['q'], False), url(file, v['q'], True)
         if v['en']:
             a2 = [('pl', pl), ('en', en), ('x-default', pl)]
