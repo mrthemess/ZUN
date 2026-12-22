@@ -7,85 +7,100 @@
 <meta name="referrer" content="no-referrer">
 <title>Pokój nauczycielski – Zakład utylizacji niewiedzy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f1ea;--paper:#fdfcf8;--ink:#231f17;--muted:#6b6355;--line:#dcd4c3;--acc:#8a5a24;--acc-ink:#fff;--bad:#b3261e}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15130f;--paper:#1e1b15;--ink:#ece6da;--muted:#a99f8d;--line:#373126;--acc:#c48a45;--acc-ink:#1a140c;--bad:#f2b8b5}}
-:root[data-theme="dark"]{--bg:#15130f;--paper:#1e1b15;--ink:#ece6da;--muted:#a99f8d;--line:#373126;--acc:#c48a45;--acc-ink:#1a140c;--bad:#f2b8b5}
+:root{--wall:#101715;--chalk:#f3eee2;--mut:#aeb8a4;--lime:#c2cb68;--n-bg:#c2cb68;--n-ink:#131a10;--n-mut:#3a4420;--n-bad:#8a1420;--ik:.17;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--n-bg:#2f391b;--n-ink:#eaefc9;--n-mut:#b9c28e;--n-bad:#ff9d9d;color-scheme:dark}}
+:root[data-theme="dark"]{--n-bg:#2f391b;--n-ink:#eaefc9;--n-mut:#b9c28e;--n-bad:#ff9d9d;color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Atkinson Hyperlegible',ZunIk,system-ui,sans-serif}
-h1,h2{font-family:'Bricolage Grotesque',ZunIk,sans-serif;font-weight:800;line-height:1.15}
+body{margin:0;background:var(--wall);color:var(--chalk);font:17px/1.5 'Atkinson Hyperlegible',ZunIk,system-ui,sans-serif}
+h1{font:800 clamp(40px,7.2vw,104px)/1 'Bricolage Grotesque',ZunIk,sans-serif;font-stretch:80%;letter-spacing:-.008em;font-variant-ligatures:none;margin:0}
 button,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid #2f6fbf;outline-offset:2px}
-.btn{cursor:pointer;border:0;border-radius:12px;padding:12px 20px;font-weight:700;background:var(--acc);color:var(--acc-ink)}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn:disabled{opacity:.6;cursor:wait}
+button{cursor:pointer;border:0;background:none;border-radius:0}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.pow{font:800 19px/1.2 'Bricolage Grotesque',ZunIk,sans-serif;color:var(--chalk);text-decoration:none;min-height:40px;padding:0;display:inline-flex;align-items:center}
+.pow:hover,.lnk:hover{text-decoration:underline;text-underline-offset:4px}
+.lnk{min-height:40px;padding:0;color:var(--chalk)}
+.op{color:var(--mut);max-width:46ch;margin:14px 0 0}
+/* kartka: ten sam pocięty arkusz co na stronie głównej */
+.n{position:relative;isolation:isolate;color:var(--n-ink)}
+.n::before,.ik{content:'';position:absolute;inset:-6px;z-index:-1;clip-path:polygon(var(--cut))}
+.n::before{background:var(--n-bg)}
+.ik{overflow:hidden;pointer-events:none}
+.ik svg{position:absolute;right:-20px;bottom:-22px;width:176px;height:176px;opacity:var(--ik);transform:rotate(-7deg);transition:transform .35s cubic-bezier(.2,.7,.2,1);fill:currentColor}
+.ik .s{fill:none;stroke:currentColor;stroke-width:6}.ik .o{fill:var(--n-bg)}.ik .os{fill:none;stroke:var(--n-bg);stroke-width:6}
+.n:hover .ik svg{transform:rotate(0) scale(1.06)}
 /* logowanie */
-#login{min-height:100%;display:grid;place-items:center;padding:24px 16px}
-#login form{max-width:460px;width:100%;background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:32px 28px;text-align:center}
-.door{font-size:4rem;line-height:1;margin:0}
-#login h1{font-size:1.7rem;margin:10px 0 8px}
-#login p{margin:0 0 18px;color:var(--muted)}
-#login input[type=password]{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);margin-bottom:12px}
-#login label.rem{display:flex;gap:8px;align-items:center;justify-content:center;font-size:.92rem;color:var(--muted);margin:0 0 16px;cursor:pointer}
-#login .btn{width:100%}
-#msg{min-height:1.5em;margin:12px 0 0!important;font-weight:700}
-#msg.bad{color:var(--bad)}
-#login .back{display:inline-block;margin-top:14px;color:var(--muted);font-size:.9rem}
+#login{min-height:100%;padding:18px 36px 40px;display:flex;flex-direction:column}
+.dwa{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,440px);gap:40px 64px;align-items:center}
+#login h1{font-size:clamp(46px,8vw,124px);line-height:.92}
+#login form{padding:30px 28px 20px;--cut:0 1.2%,100% 0,99% 100%,.8% 98.6%}
+#login form .ik svg{width:270px;height:270px;right:-34px;bottom:-40px}
+#login label.h{font-weight:700;display:block}
+#login input[type=password]{width:100%;margin:4px 0 14px;padding:11px 12px;border:2px solid var(--n-ink);border-radius:0;background:var(--n-bg)}
+#login form :focus-visible{outline-color:var(--n-ink)}
+#login label.rem{display:flex;gap:10px;align-items:center;margin:0 0 18px;cursor:pointer}
+#login label.rem input{width:19px;height:19px;accent-color:var(--n-ink)}
+.go{background:var(--n-ink);color:var(--n-bg);font-weight:700;padding:13px 24px}
+.go:hover{text-decoration:underline;text-underline-offset:3px}
+#msg{min-height:1.5em;margin:14px 0 0;font-weight:700}
+#msg.bad{color:var(--n-bad)}
 .shake{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-@media (prefers-reduced-motion:reduce){.shake{animation:none}}
-/* panel */
-#panel{max-width:1100px;margin:0 auto;padding:28px 16px 60px}
-#panel header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:22px}
-#panel .acts{display:flex;gap:8px;flex-wrap:wrap}#panel .acts a{text-decoration:none}
-#panel h1{font-size:2rem;margin:0}
-#panel header p{margin:4px 0 0;color:var(--muted)}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:18px;transition:transform .15s,border-color .15s}
-.tile:hover{transform:translateY(-2px);border-color:var(--acc)}
-.tile:focus-visible{outline:3px solid #2f6fbf;outline-offset:2px}
-.tile .i{font-size:2rem;line-height:1}
-.tile b{font:800 1.15rem/1.2 'Bricolage Grotesque',ZunIk,sans-serif}
-.tile span{color:var(--muted);font-size:.93rem}
+/* lista narzędzi */
+#panel{padding:18px 36px 60px}
+.gora{display:flex;align-items:center;justify-content:space-between;gap:20px}
+#panel h1{margin-top:20px}#panel .op{max-width:64ch}
+#grid{display:flex;flex-wrap:wrap;gap:22px;margin-top:38px}
+.tile{flex:1 1 280px;min-width:0;min-height:236px;padding:22px 20px 18px;display:flex;flex-direction:column;text-align:left}
+.tile b{font:700 28px/1.08 'Bricolage Grotesque',ZunIk,sans-serif;font-stretch:92%;letter-spacing:-.012em}
+.tile:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.tile:focus-visible{outline-color:var(--n-ink);outline-offset:-8px}
+.tile span{margin-top:6px;font-size:16px;line-height:1.42;max-width:44ch}
+.tile .zn{position:absolute;right:22px;bottom:10px;font-size:110px;line-height:1}
 /* otwarte narzędzie */
-#tool{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);z-index:5}
-#tool .bar{display:flex;gap:10px;align-items:center;padding:8px 12px;border-bottom:1.5px solid var(--line);background:var(--paper)}
-#tool .bar b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#tool .bar .btn{padding:8px 14px}
-#tool iframe{flex:1;border:0;width:100%;background:#fff}
+#tool{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--wall);z-index:5}
+#tool .bar{display:flex;gap:22px;align-items:center;padding:6px 20px}
+#tool .bar b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut);font-weight:400}
+#tool iframe{flex:1;border:0;width:100%;background:#e7ecc9}
+@media (max-width:760px){#login,#panel{padding:10px 18px 32px}.dwa{grid-template-columns:minmax(0,1fr);align-content:center;gap:30px}#login h1,#panel h1{font-size:min(14vw,72px)}.tile{flex-basis:100%;min-height:172px}.tile .ik svg{width:150px;height:150px}#tool .bar{padding:4px 14px;gap:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <section id="login">
-  <form id="f" autocomplete="off">
-    <p class="door" aria-hidden="true"></p>
-    <h1>Pokój nauczycielski</h1>
-    <p>Uczniom wstęp wzbroniony. Jeśli tu trafiłeś przypadkiem, to gratuluję spostrzegawczości, ale dalej i tak nie wejdziesz.</p>
-    <input type="password" id="pw" placeholder="Hasło" aria-label="Hasło" autocomplete="current-password" required>
-    <label class="rem"><input type="checkbox" id="rem"> Zapamiętaj na tym urządzeniu</label>
-    <button class="btn" id="go">Wejdź</button>
-    <p id="msg" role="status"></p>
-    <a class="back" href="../index.html">← wracam do narzędzi dla uczniów</a>
-  </form>
+  <div><a class="pow" href="../index.html">Powrót</a></div>
+  <div class="dwa">
+    <div>
+      <h1>Pokój<br>nauczycielski</h1>
+      <p class="op">Uczniom wstęp wzbroniony. Jeśli tu trafiłeś przypadkiem, to gratuluję spostrzegawczości, ale dalej i tak nie wejdziesz.</p>
+    </div>
+    <form id="f" class="n" autocomplete="off">
+      <div class="ik" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M22 6h56v88H22z"/><path class="o" d="M31 15h38v27H31zM31 51h38v34H31z" opacity=".55"/><circle class="o" cx="71" cy="47" r="4.5"/><path d="M12 91h76v6H12z"/></svg></div>
+      <label class="h" for="pw">Hasło</label>
+      <input type="password" id="pw" autocomplete="current-password" required>
+      <label class="rem"><input type="checkbox" id="rem"> Zapamiętaj na tym urządzeniu</label>
+      <button class="go" id="go">Wejdź</button>
+      <p id="msg" role="status"></p>
+    </form>
+  </div>
 </section>
 
 <section id="panel" hidden>
-  <header>
-    <div><h1> Pokój nauczycielski</h1><p>Narzędzia tylko dla prowadzącego. Kawa jest w szafce, ale jej nie ma.</p></div>
-    <div class="acts"><a class="btn ghost" href="../index.html">← Strona główna</a><button class="btn ghost" id="out" type="button">Wyloguj</button></div>
-  </header>
+  <div class="gora"><a class="pow" href="../index.html">Powrót</a><button class="lnk" id="out" type="button">Wyloguj</button></div>
+  <h1>Pokój nauczycielski</h1>
+  <p class="op">Narzędzia tylko dla prowadzącego. Kawa jest w szafce, ale jej nie ma.</p>
   <div id="grid"></div>
 </section>
 
 <section id="tool" hidden>
   <div class="bar">
-    <button class="btn ghost" id="close" type="button">← Zaplecze</button>
+    <button class="pow" id="close" type="button">Powrót</button>
     <b id="toolName"></b>
-    <button class="btn ghost" id="full" type="button" title="Pełny ekran">⛶</button>
+    <button class="lnk" id="full" type="button">Pełny ekran</button>
   </div>
   <iframe id="frame" title="Narzędzie"></iframe>
 </section>
@@ -95,6 +110,14 @@ button,input{font:inherit;color:inherit}
   // HASLO i LISTA wpisuje skrypty/zaplecze.py – nie edytuj ręcznie
   var HASLO=/*haslo*/'4321a760da61c4a13b6ecd7e745211daecd075eb2b0f992aafa967babf5b8cdc'/*/haslo*/;
   var LISTA=/*lista*/[{"id": "grupy", "nazwa": "Losowanie grup", "ikona": "", "opis": "Dzieli klasę na grupy: losowo lub według zasad, z tematami, rolami i widokiem na rzutnik."}, {"id": "mapa-migracji", "nazwa": "Mapa migracji – karty postaci", "ikona": "", "opis": "Postacie z kart migracji: wybierz osobę, kliknij cel na mapie i zbierz klasową mapę strzałek."}, {"id": "minutnik", "nazwa": "Minutnik", "ikona": "", "opis": "Duży licznik czasu na tablicę: kartkówka, praca w grupach, przerwa na oddech."}]/*/lista*/;
+  // rysunki na kafelkach; narzędzie bez rysunku dostaje swój znak z LISTY
+  var RYS={
+    'grupy':'<circle cx="24" cy="22" r="10"/><path d="M8 52a16 16 0 0 1 32 0z"/><circle cx="76" cy="22" r="10"/><path d="M60 52a16 16 0 0 1 32 0z"/><circle cx="50" cy="60" r="10"/><path d="M34 90a16 16 0 0 1 32 0z"/><path class="s" d="M50 8v34M44 46L14 70M56 46l30 24" stroke-dasharray="7 6" style="stroke-width:3.5"/>',
+    'mapa-migracji':'<circle cx="17" cy="78" r="9"/><circle class="o" cx="17" cy="78" r="3.5"/><path class="s" d="M20 63C24 34 40 20 58 26"/><path d="M55 14l17 17-23 7z"/><path d="M78 40a16 16 0 0 1 16 16c0 12-16 32-16 32S62 68 62 56a16 16 0 0 1 16-16z"/><circle class="o" cx="78" cy="56" r="6"/><path class="s" d="M32 80h20" stroke-dasharray="6 5" style="stroke-width:4"/>',
+    'minutnik':'<path d="M41 3h18v8H41zM46 9h8v12h-8zM78 20l8 8-7 7-8-8z"/><circle cx="50" cy="57" r="38"/><circle class="o" cx="50" cy="57" r="29"/><path d="M50 57V32a25 25 0 0 1 21.7 37.5z"/><circle cx="50" cy="57" r="5"/>'
+  };
+  // brzegi kartek ucięte nożyczkami, każdy trochę inaczej
+  var CIECIE=['0 1.8%,100% 0,99.2% 98.4%,.6% 100%','.8% 0,99.4% 1.4%,100% 100%,0 98.2%','0 .6%,99.2% 0,100% 98.8%,.9% 100%'];
   var K='zunZaplecze', $=function(id){return document.getElementById(id)};
   var msg=function(t,bad){$('msg').textContent=t;$('msg').className=bad?'bad':''};
   function sha(s){
@@ -105,10 +128,12 @@ button,input{font:inherit;color:inherit}
   function zalogowany(){try{return (sessionStorage.getItem(K)||localStorage.getItem(K))===HASLO&&HASLO!==''}catch(e){return false}}
   function show(){
     var g=$('grid');g.textContent='';
-    LISTA.forEach(function(t){
+    LISTA.forEach(function(t,i){
       var b=document.createElement('button');b.type='button';b.className='tile';
-      b.innerHTML='<div class="i"></div><b></b><span></span>';
-      b.children[0].textContent=t.ikona;b.children[1].textContent=t.nazwa;b.children[2].textContent=t.opis||'';
+      b.classList.add('n');b.style.setProperty('--cut',CIECIE[i%CIECIE.length]);
+      b.innerHTML=(RYS[t.id]?'<div class="ik" aria-hidden="true"><svg viewBox="0 0 100 100">'+RYS[t.id]+'</svg></div>':'<div class="ik" aria-hidden="true"><i class="zn" style="opacity:var(--ik);font-style:normal"></i></div>')+'<b></b><span></span>';
+      if(!RYS[t.id])b.querySelector('.zn').textContent=t.ikona;
+      b.querySelector('b').textContent=t.nazwa;b.querySelector('span').textContent=t.opis||'';
       b.onclick=function(){openTool(t)};
       g.append(b);
     });
@@ -118,7 +143,7 @@ button,input{font:inherit;color:inherit}
     if(t)openTool(t);
   }
   function openTool(t){
-    $('toolName').textContent=t.ikona+' '+t.nazwa;
+    $('toolName').textContent=t.nazwa;
     $('frame').src=t.id+'.html';$('tool').hidden=false;
     history.replaceState(null,'','#'+encodeURIComponent(t.id));
   }

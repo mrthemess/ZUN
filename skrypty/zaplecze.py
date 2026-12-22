@@ -21,8 +21,8 @@ d = root / 'zaplecze'
 idx = d / 'index.html'
 
 GUARD = ('<!--straz--><meta name="robots" content="noindex, nofollow"><script>try{'
-         'if(!(sessionStorage.getItem("zunZaplecze")||localStorage.getItem("zunZaplecze")))'
-         'location.replace("./#"+location.pathname.split("/").pop().replace(/\\.html$/,""))}catch(e){}</script><!--/straz-->')
+         'if(location.protocol!=="file:"&&!(sessionStorage.getItem("zunZaplecze")||localStorage.getItem("zunZaplecze")))'
+         'location.replace("index.html#"+location.pathname.split("/").pop().replace(/\\.html$/,""))}catch(e){}</script><!--/straz-->')
 GUARD_RE = re.compile(r'<!--straz-->.*?<!--/straz-->', re.S)
 
 def meta(s, name):

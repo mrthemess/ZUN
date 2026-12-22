@@ -29,229 +29,201 @@
 <meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
 <script>
-// język wybieramy przed narysowaniem strony, żeby nie mrugała
 (function(){var l=new URLSearchParams(location.search).get('lang');try{l=l||localStorage.getItem('siteLang')}catch(e){}
 if(l==='en')document.documentElement.lang='en';})();
 </script>
 <style>
-:root{--bg:#f2efe8;--paper:#fdfcf8;--ink:#231f17;--muted:#62594a;--line:#dcd4c3;--soft:#ebe5d6;--acc:#8a5a1f;--acc-t:#8a5a1f;--acc-ink:#fff;--focus:#1f5fa8}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15130f;--paper:#1e1b15;--ink:#ece6da;--muted:#a99f8d;--line:#373126;--soft:#26221b;--acc:#c48a45;--acc-t:#e2b27a;--acc-ink:#1a140c;--focus:#86b4ec}}
-:root[data-theme="dark"]{--bg:#15130f;--paper:#1e1b15;--ink:#ece6da;--muted:#a99f8d;--line:#373126;--soft:#26221b;--acc:#c48a45;--acc-t:#e2b27a;--acc-ink:#1a140c;--focus:#86b4ec}
+:root{--wall:#101715;--chalk:#f3eee2;--lime:#c2cb68;--bg:#c2cb68;--ink:#131a10;--mut:#3a4420;--line:#98a245;--geo:#0a4263;--bio:#6b1f2a;--prz:#1f4a17;--btn:#131a10;--btn-t:#d3dc7c;--focus:#0a4263;--err:#8a1420;--n-bg:#c2cb68;--n-ink:#131a10;--n-mut:#3a4420;--n-line:#98a245;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#232a14;--ink:#eaefc9;--mut:#b9c28e;--line:#4a5529;--geo:#93c9ea;--bio:#f2aab2;--prz:#a5d88f;--btn:#c2cb68;--btn-t:#131a10;--focus:#93c9ea;--err:#ff9d9d;--n-bg:#2f391b;--n-ink:#eaefc9;--n-mut:#b9c28e;--n-line:#56632f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#232a14;--ink:#eaefc9;--mut:#b9c28e;--line:#4a5529;--geo:#93c9ea;--bio:#f2aab2;--prz:#a5d88f;--btn:#c2cb68;--btn-t:#131a10;--focus:#93c9ea;--err:#ff9d9d;--n-bg:#2f391b;--n-ink:#eaefc9;--n-mut:#b9c28e;--n-line:#56632f;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
-html[lang=pl] [data-l=en],html[lang=en] [data-l=pl]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Atkinson Hyperlegible',ZunIk,system-ui,sans-serif}
-h1,h2,h3{font-family:'Bricolage Grotesque',ZunIk,'Atkinson Hyperlegible',ZunIk,system-ui,sans-serif;letter-spacing:-.015em;line-height:1.15}
-a{color:var(--acc-t)}
-:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.topbar{background:#0f120e;color:#ece6da}
-.topbar .in{max-width:1160px;margin:0 auto;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.topbar b{font:800 1.05rem 'Bricolage Grotesque',ZunIk,sans-serif}
-.langsw{display:flex;border:1.5px solid #4a4436;border-radius:999px;padding:3px;gap:2px}
-.langsw button{font:700 .9rem 'Atkinson Hyperlegible',ZunIk,sans-serif;cursor:pointer;border:0;border-radius:999px;padding:6px 12px;background:transparent;color:#ece6da;display:flex;gap:6px;align-items:center}
-.langsw button{white-space:nowrap}.langsw .ls{display:none}
-.langsw button[aria-pressed=true]{background:#e2b27a;color:#1a140c}
-.tbr{display:flex;gap:8px;align-items:center}.themebtn{font:700 .9rem 'Atkinson Hyperlegible',ZunIk,sans-serif;cursor:pointer;border:1.5px solid #4a4436;border-radius:999px;padding:6px 12px;background:transparent;color:#ece6da;display:flex;gap:6px;align-items:center;white-space:nowrap;min-height:38px}.themebtn:hover{background:rgba(236,230,218,.1)}.themebtn:focus-visible,.langsw button:focus-visible{outline:3px solid #86b4ec;outline-offset:2px}.themebtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}@media (max-width:560px){.themebtn .tt{display:none}}
-.hero{background:#121713}
-/* na szerokich ekranach przycinamy górę i dół, napis zostaje w kadrze */
-.hero img{display:block;width:100%;max-width:1600px;height:auto;max-height:min(68vh,720px);object-fit:cover;object-position:50% 40%;margin:0 auto}
-.wrap{max-width:1160px;margin:0 auto;padding:28px 16px 70px}
-.intro{max-width:80ch;margin:0 auto;font-size:1.05rem}
-.intro p{margin:0}
-.langnote{text-align:center;font-size:.9rem;color:var(--muted);border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line);padding:10px;margin:28px 0}
-.search{max-width:560px;margin:0 auto 24px;display:flex;align-items:center;gap:10px;background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:6px 8px 6px 16px}
-.search:focus-within{border-color:var(--acc)}
-.search input{flex:1;min-width:0;font:400 1rem 'Atkinson Hyperlegible',ZunIk,system-ui,sans-serif;color:var(--ink);background:transparent;border:0;outline:0;padding:6px 0}
-#searchInfo{font-size:.85rem;color:var(--muted);white-space:nowrap;padding-right:8px}
-.tools li[hidden],.contest-btn[hidden],.prz .subj[hidden]{display:none}
-.tools .none{font-size:.9rem;color:var(--muted);padding:4px 2px}
-.subjects{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.subj{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:20px}
-.subj-head{display:flex;gap:16px;align-items:center;margin-bottom:12px}
-.subj-head img{width:84px;height:84px;border-radius:12px;flex:none}
-.subj-head h2{margin:0;font-size:2rem;font-weight:800}
-.subj>p{margin:0 0 8px;font-size:.95rem}
-.tools{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
-.tools button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;cursor:pointer;font:700 1rem 'Atkinson Hyperlegible',ZunIk,sans-serif;color:var(--ink);background:var(--soft);border:1.5px solid transparent;border-radius:12px;padding:11px 14px}
-.tools button:hover{border-color:var(--acc)}
-.tag{font-size:.72rem;font-weight:700;letter-spacing:.03em;border:1.5px solid var(--line);border-radius:999px;padding:1px 7px;color:var(--muted);margin-left:auto;white-space:nowrap}
-section.more,section.gens{margin-top:40px}
-section.contest{margin-top:40px}
-.contest-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.contest-btn{width:100%;height:100%;display:flex;align-items:center;gap:18px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-left:6px solid var(--acc);border-radius:18px;padding:20px 22px}
-.contest-btn:hover{border-color:var(--acc)}
-.contest-ic{font-size:2.2rem;flex:none}
-.contest-tx{display:flex;flex-direction:column;gap:4px}
-.contest-tx b{font:800 1.35rem/1.2 'Bricolage Grotesque',ZunIk,'Atkinson Hyperlegible',ZunIk,sans-serif}
-.contest-tx>span{font-size:.95rem;color:var(--muted)}
-/* zakładki Narzędzia / Gry; przy wyszukiwaniu widać wyniki z obu */
-.views{display:flex;justify-content:center;gap:8px;margin:0 0 24px}
-.views button{font:800 1.15rem 'Bricolage Grotesque',ZunIk,'Atkinson Hyperlegible',ZunIk,sans-serif;cursor:pointer;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:10px 24px;min-height:48px}
-.views button:hover{border-color:var(--acc)}
-.views button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
-.views[hidden]{display:none}
-.games{margin-bottom:40px}
-.games>h2{font-size:1.6rem;margin:0 0 6px}
-.games>p{margin:0 0 14px;color:var(--muted)}
-.contest-tx small{font-weight:700;font-size:.78rem;color:var(--acc-t)}
-/* przyroda: działy podstawy, pod nazwą narzędzia do czego się przyda */
-.prz{margin-bottom:40px}.prz .subj-head p{margin:4px 0 0;max-width:75ch;color:var(--muted)}
-.prz .subjects{align-items:start}.prz .subjects>div{display:grid;gap:24px}
-.prz .subj h3{margin:0;font-size:1.3rem}.prz .tools{margin-top:12px}
-.prz .tools button>span:first-child{min-width:0}.prz .tools small{display:block;font-weight:400;font-size:.9rem;line-height:1.4;color:var(--muted)}
-.prz .tag{white-space:normal;text-align:right;max-width:7.5em;flex:none;border:0;padding:0}
-.prznote{font-size:.88rem;color:var(--muted);margin:14px 0 0}
-section.gens>h2{font-size:1.6rem;margin:0 0 6px}
-section.gens>p{margin:0 0 14px;color:var(--muted)}
-.gens .subj h3{margin:0;font-size:1.3rem}
-.gens .tools{margin-top:10px}
-section.more>h2{font-size:1.6rem;margin:0 0 14px}
-.links{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.links>div{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px}
-.links h3{margin:0 0 8px;font-size:1.15rem}
-.links ul{margin:0;padding-left:18px}.links li{margin:5px 0}
-footer{margin-top:44px;border-top:2px solid var(--ink);padding-top:18px;font-size:.95rem;max-width:80ch;margin-left:auto;margin-right:auto}
-footer p{margin:0 0 10px}
-footer .staff{margin:18px 0 0;font-size:.72rem;text-align:right}footer .staff a{color:inherit;text-decoration:none;opacity:.35}footer .staff a:hover,footer .staff a:focus-visible{opacity:1;text-decoration:underline}
-.credit{font-size:.85rem;color:var(--muted);text-align:center;margin-top:18px}
-.about-link{text-align:center;margin-top:22px}
-.legal{text-align:center;font-size:.78rem;color:var(--muted);margin-top:14px}
-.legal a{color:inherit}
-.about-link button{font:inherit;font-size:.82rem;color:var(--muted);background:none;border:0;padding:4px 6px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
-.about-link button:hover{color:var(--acc-t);text-decoration-color:currentColor}
-#about .dlg p{line-height:1.6}
-#about .dlg p+p{margin-top:.85em}
-/* zgłoszenia */
-.report-cta{text-align:center;margin:26px 0 8px}
-.dlg-report{margin-right:auto;font:inherit;font-size:.88rem;color:var(--muted);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
-.dlg-report:hover{color:var(--acc-t)}
-form.dlg fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
-form.dlg legend{font-weight:700;padding:0;margin-bottom:8px;font-size:.95rem}
-.rep-kind label{display:flex;gap:6px;align-items:center;background:var(--soft);border:1.5px solid transparent;border-radius:999px;padding:7px 13px;cursor:pointer;font-size:.95rem}
-.rep-kind label:has(input:checked){border-color:var(--acc)}
-.rep-kind input{accent-color:var(--acc);margin:0}
-.fld{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:.95rem}
-.fld small{font-weight:400;color:var(--muted)}
-.fld select,.fld textarea,.fld input{font:400 1rem 'Atkinson Hyperlegible',ZunIk,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
-.fld textarea{resize:vertical;min-height:110px}
-.dlg .note{font-size:.85rem;color:var(--muted)}
-.rep-msg{border-radius:10px;padding:10px 12px;background:var(--soft);font-weight:700}
-.rep-msg:empty{display:none}
-.rep-msg.ok{border-left:4px solid #2e7d4f}
-.rep-msg.err{border-left:4px solid #b4432a}
-.btn:disabled{opacity:.55;cursor:wait}
-/* okno z opisem narzędzia */
-dialog{border:0;padding:0;border-radius:20px;background:var(--paper);color:var(--ink);width:min(640px,calc(100vw - 32px));max-height:calc(100dvh - 32px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(15,18,14,.6)}
-.dlg{padding:22px 24px 24px;display:flex;flex-direction:column;gap:14px}
-.dlg-top{display:flex;gap:14px;align-items:center}
-.dlg-top img{width:56px;height:56px;border-radius:10px;flex:none}
-.dlg-top small{display:block;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.75rem}
-.dlg h2{margin:2px 0 0;font-size:1.7rem;font-weight:800}
-.dlg p{margin:0}
-.dlg h3{margin:4px 0 -6px;font-size:1rem}
-.dlg ul{margin:0;padding-left:20px}.dlg li{margin:4px 0}
-.badge{align-self:flex-start;background:var(--soft);border-radius:10px;padding:8px 12px;font-size:.9rem}
-.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:4px}
-.btn{font:700 1rem 'Atkinson Hyperlegible',ZunIk,sans-serif;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:11px 18px;text-decoration:none}
-.btn:hover{border-color:var(--acc)}
-.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
-@media (max-width:760px){.views button{font-size:1rem;padding:10px 14px;white-space:nowrap}.prz .subjects>div{display:contents}.prz .subj-head{align-items:flex-start}.prz .subj-head img{width:60px;height:60px}.subjects,.links,.contest-grid{grid-template-columns:1fr}.topbar b{font-size:.95rem}.langsw .lf{display:none}.langsw .ls{display:inline}}
+html[lang=pl] [data-l=en],html[lang=en] [data-l=pl],[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Atkinson Hyperlegible',ZunIk,system-ui,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3{font-family:'Bricolage Grotesque',ZunIk,'Atkinson Hyperlegible',ZunIk,system-ui,sans-serif;margin:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+/* lewa strona: początek zdania */
+.l{z-index:5;position:fixed;inset:0 auto 0 0;width:44%;background:var(--wall);color:var(--chalk);overflow:hidden;container-type:size}
+.l :focus-visible{outline-color:var(--lime)}
+.lin{position:absolute;inset:0;--h:min(52cqw,40cqh)}
+.cat{position:absolute;inset:auto 0 0;height:var(--h);background:url(img/baner.jpg) no-repeat calc(100cqw - var(--h)*5.06) calc(var(--h)*-2.506)/auto calc(var(--h)*3.716);-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}
+.brand{position:fixed;z-index:6;left:36px;top:26px;color:var(--chalk);font:800 19px/1.2 'Bricolage Grotesque',ZunIk,sans-serif;text-decoration:none}
+.brand:focus-visible{outline-color:var(--lime)}
+body.notes .brand{position:absolute}
+.modes{position:absolute;left:36px;top:66px;display:grid;justify-items:start}
+.modes button{min-height:36px;text-decoration:underline;text-decoration-color:#55605a;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.modes button:hover{text-decoration-color:var(--chalk)}
+.modes button[aria-pressed=true]{font-weight:700;color:var(--lime);text-decoration-color:var(--lime)}
+.big{position:absolute;right:26px;bottom:calc(var(--h) + 1cqh);text-align:right;font-weight:800;font-size:min(var(--fw),var(--cap,20cqh));line-height:.88;font-stretch:80%;letter-spacing:-.022em;white-space:nowrap;font-variant-ligatures:none}
+
+@media (min-width:761px){.big.three{--cap:14cqh}}
+.big.three{letter-spacing:-.006em}
+.big.swap{animation:ink .4s ease-out both}
+@media (min-width:761px) and (max-height:680px){.lin{--h:min(52cqw,34cqh)}.big{--cap:15cqh}.big.three{--cap:10.5cqh}.modes{top:58px}.modes button{min-height:31px}}
+
+/* prawa strona: koniec zdania */
+.r{margin-left:44%;padding:18px 40px 40px 26px;min-height:100vh;position:relative;isolation:isolate}
+.top{display:flex;align-items:center;min-height:44px;padding-right:130px}
+.subj{display:flex;flex-wrap:wrap;gap:0 18px}
+.subj button{min-height:40px;border-bottom:3px solid transparent}
+.subj button:hover{border-color:var(--line)}
+.subj button[aria-pressed=true]{font-weight:700;border-color:var(--ink)}
+.sys{position:absolute;z-index:7;top:20px;right:36px;display:flex;align-items:center;gap:6px;transition:color .35s}
+.sys button{min-width:40px;min-height:40px;display:grid;place-items:center}
+.sys svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.q{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--ink);margin:4px 0 6px}
+.q:focus-within{border-color:var(--focus)}
+.q input{flex:1;min-width:0;font:400 20px 'Atkinson Hyperlegible',ZunIk,sans-serif;color:var(--ink);background:none;border:0;outline:0;padding:12px 0;border-radius:0;-webkit-appearance:none;appearance:none}
+.q input::placeholder{color:var(--mut);opacity:1}
+.q input::-webkit-search-cancel-button{display:none}
+#info{font-size:15px;color:var(--mut);white-space:nowrap}
+#clear{min-height:40px;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.hint{margin:12px 0 10px;max-width:62ch;color:var(--mut)}
+.gh{font:700 17px/1.2 'Atkinson Hyperlegible',ZunIk,sans-serif;padding:26px 0 8px;border-bottom:1px solid var(--line);color:var(--mut)}
+.i{border-bottom:1px solid var(--line);--c:var(--ink);scroll-margin-top:62px}
+.i.geo{--c:var(--geo)}.i.bio{--c:var(--bio)}.i.prz{--c:var(--prz)}
+.i h2{font-size:31px;line-height:1.08;font-weight:700;font-stretch:88%;letter-spacing:-.02em}
+.i h2 button{display:block;width:100%;padding:10px 0 11px;outline-offset:-1px;letter-spacing:inherit}
+.i h2 small{display:block;font:700 15px/1.4 'Atkinson Hyperlegible',ZunIk,sans-serif;letter-spacing:0;color:var(--c);margin-top:2px}
+.i h2 .use{font-weight:400;color:var(--ink)}
+.i h2 button:hover .s{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.d{padding:2px 0 24px;max-width:64ch}
+.d p{margin:0 0 10px}
+.d ul{margin:0 0 14px;padding-left:20px}
+.d li{margin:3px 0}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:16px}
+.go{display:inline-block;background:var(--btn);color:var(--btn-t);font-weight:700;padding:13px 21px;text-decoration:none}
+.go:hover{text-decoration:underline}
+.lnk{min-height:40px;font-size:16px;text-decoration:underline;text-underline-offset:3px}
+.none{padding:22px 0;font-size:19px}
+.none button{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* kafelki: limonkowy arkusz pocięty na ściągi, pod spodem widać tablicę */
+body.notes{background:var(--wall)}
+body.notes .r{--bg:var(--wall);--ink:var(--chalk);--mut:#aeb8a4;--line:#3b463f;--focus:var(--lime);--btn:var(--lime);--btn-t:#131a10;color:var(--ink)}
+body.notes .sys{color:var(--chalk)}body.notes .sys :focus-visible{outline-color:var(--lime)}
+.q:has(~#list:is(.cut,.in-list,.out)){background:transparent}
+.top,.q,.hint{transition:color .35s,border-color .35s}
+.sheet{position:absolute;top:0;left:0;width:100%;z-index:-1;background:var(--n-bg);pointer-events:none}
+body.moving{background:var(--wall)!important;overflow-x:clip}
+body.notes:not(.moving) .l{display:none}
+body.notes .r{margin-left:0;padding-left:36px;padding-right:36px}
+body.notes .top{padding-left:calc(44vw - 10px)}
+body.moving.notes .title,body.moving.notes .hint{animation:show .16s ease-out .28s both}
+@keyframes show{from{opacity:0}}
+.title{font-size:clamp(40px,7.2vw,118px);font-weight:800;font-stretch:80%;line-height:1.02;letter-spacing:-.008em;font-variant-ligatures:none;margin:22px 0 2px}
+body.notes .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));max-width:900px}
+.gr{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+.gh.on-wall{border:0;padding:38px 0 0;color:var(--chalk);font:700 28px/1.2 'Bricolage Grotesque',ZunIk,sans-serif}
+.gh.on-wall+.gr{margin-top:12px}
+body.notes .n{--bg:var(--n-bg);--ink:var(--n-ink);--mut:var(--n-mut);--line:var(--n-line);--focus:var(--n-ink);--c:var(--geo);
+ position:relative;isolation:isolate;flex:1 1 262px;min-width:0;display:flex;flex-direction:column;padding:22px 20px 12px;min-height:236px;color:var(--ink);scroll-margin-top:72px}
+body.notes .n.bio{--c:var(--bio)}body.notes .n.prz{--c:var(--prz)}
+body.notes .n.wide{flex-basis:320px}
+body.notes .n.on{flex-basis:100%}
+.n::before{content:'';position:absolute;inset:-6px;z-index:-1;background:var(--n-bg);clip-path:polygon(var(--cut))}
+/* ikona: wycięta tymi samymi nożyczkami co kafelek, więc wychodzi poza jego brzeg */
+.ik{position:absolute;inset:-6px;z-index:-1;overflow:hidden;clip-path:polygon(var(--cut));color:var(--c);pointer-events:none}
+.ik svg{position:absolute;right:-20px;bottom:-22px;width:176px;height:176px;overflow:visible;opacity:var(--ik,.17);transform:rotate(-7deg);transition:transform .35s cubic-bezier(.2,.7,.2,1);fill:currentColor;stroke:none}
+.n:nth-child(3n+1) .ik svg{transform:rotate(6deg)}.n:nth-child(4n+2) .ik svg{transform:rotate(-13deg)}
+.n:hover .ik svg{transform:rotate(0) scale(1.06)}
+.ik .s,.ik .s3,.ik .s4{fill:none;stroke:currentColor;stroke-width:6}.ik .s4{stroke-width:4.5}.ik .s3{stroke-width:3}
+.ik .o{fill:var(--n-bg)}.ik .ob{stroke:var(--n-bg);stroke-width:5}
+.ik .os,.ik .os3,.ik .os4,.ik .os9{fill:none;stroke:var(--n-bg);stroke-width:6}.ik .os4{stroke-width:4}.ik .os3{stroke-width:3}.ik .os9{stroke-width:10}
+.n.on .ik svg{width:250px;height:250px}
+.n h2{font-size:28px;line-height:1.08;font-weight:700;font-stretch:92%;letter-spacing:-.012em}
+.n h2 a{text-decoration:none}
+.n h2 a::after{content:'';position:absolute;inset:0}
+.n:hover h2 a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.n h2 a:focus-visible{outline:0}.n h2 a:focus-visible::after{outline:3px solid var(--focus);outline-offset:-8px}
+.n p{margin:6px 0 8px;font-size:16px;line-height:1.42;max-width:58ch}
+.n .in{position:relative;z-index:1;margin-top:auto;align-self:flex-start;min-height:40px;font-size:15px;text-decoration:underline;text-decoration-color:var(--mut);text-underline-offset:3px}
+.n .in:hover{text-decoration-color:currentColor}
+.n .d{position:relative;z-index:1;padding:4px 0 8px;font-size:16px}
+body.notes .n .go{background:var(--ink);color:var(--bg)}
+@keyframes cut{from{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+@keyframes join{to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+@keyframes ink{from{opacity:0;transform:translateY(8px)}}
+@keyframes gone{to{opacity:0}}
+.cut .n::before{animation:cut .42s cubic-bezier(.7,0,.2,1) var(--t,0ms) both}
+.cut .n>*,.cut .on-wall{animation:ink .38s ease-out calc(var(--t,0ms) + 90ms) both}
+.join .n::before{animation:join .2s ease-in both}
+.join .n>*,.join .on-wall,.out .i,.out .gh{animation:gone .14s ease-in both}
+.in-list .i{animation:ink .34s ease-out var(--t,0ms) both}
+@media (max-width:760px){body.notes .n,body.notes .n.wide{flex-basis:100%;padding:18px 18px 10px;min-height:178px}.ik svg{width:150px;height:150px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.more{margin-top:52px}
+.more h2{font-size:24px;font-weight:700;margin-bottom:6px}
+.more h3{font:700 17px 'Atkinson Hyperlegible',ZunIk,sans-serif;margin:14px 0 2px}
+.more ul{list-style:none;margin:0;padding:0}
+.more li a{display:inline-block;padding:6px 0}
+footer{margin-top:44px;border-top:3px solid var(--ink);padding-top:14px;font-size:16px;max-width:66ch}
+footer .lnk{margin-right:20px}
+footer .small{font-size:15px;color:var(--mut)}
+
+dialog{width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;padding:0;background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(8,12,10,.78)}
+.dlg{padding:26px 28px}
+.dlg-top small{color:var(--mut)}.dlg-top h2{font-size:32px;line-height:1.1;font-stretch:88%}
+.actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px;margin-top:20px}
+.btn{font-weight:700;padding:12px 18px;border:2px solid var(--ink)}
+.btn.primary{background:var(--btn);color:var(--btn-t);border-color:var(--btn)}
+.btn:disabled{opacity:.6}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:700;padding:0}
+.rep-kind label{display:inline-flex;align-items:center;gap:6px;margin-right:18px;min-height:40px}
+.rep-kind input{accent-color:var(--ink);width:18px;height:18px}
+.fld{display:block;margin-bottom:14px;font-weight:700}.fld small{font-weight:400}
+.fld select,.fld textarea,.fld input{display:block;width:100%;margin-top:4px;font:400 17px 'Atkinson Hyperlegible',ZunIk,sans-serif;color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:0;padding:10px}
+.fld select{background:var(--bg)}.fld textarea::placeholder{color:var(--mut);opacity:1}
+.note{font-size:15px;color:var(--mut)}.rep-msg{font-weight:700;margin:0}.rep-msg.err{color:var(--err)}
+
+@media (max-width:1260px) and (min-width:761px){.subj{gap:0 12px;font-size:16px}.top{padding-right:112px}}
+@media (max-width:1100px) and (min-width:761px){.brand,.modes{left:22px}.r{padding-right:24px}body.notes .r{padding-left:22px;padding-right:22px}.i h2{font-size:27px}}
+@media (max-width:760px){
+ .l{position:relative;width:100%;height:auto;container-type:inline-size}
+ .lin{position:relative;inset:auto;padding:50px 18px 92px}
+ .cat{height:225px;background-size:1100px auto;background-position:calc(100% - 65px) -392px;background-position:calc(100cqw - 855px) -392px}
+ .modes,.big{position:relative;left:auto;top:auto;right:auto;bottom:auto}
+ .brand,body.notes .brand{position:absolute;left:18px;top:14px;font-size:17px;max-width:calc(100% - 124px);min-height:36px;display:flex;align-items:center}
+ body.notes .r{padding:58px 18px 32px}
+ body.notes .top{padding-left:0}
+ .title{font-size:min(11.6vw,72px);margin-top:16px}
+ body.moving .modes{visibility:hidden}
+ body.moving.notes .l{position:absolute;top:0;left:0}
+ .modes{margin:6px 0 20px}
+ .modes button{min-height:38px}
+ .big{text-align:left;font-size:min(76px,var(--fm));text-shadow:0 0 18px rgba(16,23,21,.55)}
+ .r{margin:0;padding:8px 18px 32px}
+ .top{padding-right:0}
+ .sys{top:12px;right:14px;color:var(--chalk)}
+ .sys :focus-visible{outline-color:var(--lime)}
+ .subj{gap:0 16px;font-size:16px}
+ .q input{font-size:18px}
+ .i h2{font-size:26px}
+ .dlg{padding:20px 18px}
+}
+@media print{.l,.top,.q{display:none}.r{margin:0}}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="in">
-  <b><span data-l="pl">Zakład utylizacji niewiedzy</span><span data-l="en">The ignorance disposal facility</span></b>
-  <div class="tbr"><button type="button" class="themebtn" id="themeBtn"></button>
-  <div class="langsw" role="group" aria-label="Język / Language">
-    <button type="button" data-set="pl" aria-pressed="true"><span class="lf">Polski</span><span class="ls">PL</span></button>
-    <button type="button" data-set="en" aria-pressed="false"><span class="lf">English</span><span class="ls">EN</span></button>
-  </div></div>
-</div></div>
-<header class="hero"><!-- oba banery są „lazy”: przeglądarka pobiera tylko ten, który jest widoczny w danym języku --><img data-l="pl" src="img/baner.jpg" loading="lazy" alt="Zakład utylizacji niewiedzy – geografia, biologia i inne sposoby na mądrzejszy internet" width="1515" height="851"><img data-l="en" src="img/baner-en.jpg" loading="lazy" lang="en" alt="The ignorance disposal facility – geography, biology and other ways to put your brain to work" width="1511" height="848"></header>
-<main class="wrap">
-  <div class="intro">
-    <p data-l="pl">Nie wiesz, od czego zacząć naukę? A może szukasz czegoś, co wreszcie pomoże Ci ogarnąć poziomice, klimatogramy albo mejozę? Jesteś we właściwym miejscu! Znajdziesz tu interaktywne narzędzia do nauki geografii, biologii i przyrody oraz przydatne, sprawdzone linki, które pomogą Ci zrozumieć trudniejsze tematy, poćwiczyć przed sprawdzianem i odkryć, że nauka nie musi boleć. No dobra, przynajmniej nie zawsze.</p>
-    <p data-l="en">Not sure where to start studying? Or looking for something that will finally help you make sense of contour lines, climographs or meiosis? You're in the right place! Here you'll find interactive tools for learning geography, biology and science, along with useful, carefully checked links to help you understand tricky topics, practise for tests and discover that learning doesn't have to hurt. Well, at least not all the time.</p>
-  </div>
-  <p class="langnote">
-    <span data-l="pl">Kliknij narzędzie, żeby zobaczyć jego opis. Wszystkie narzędzia (poza konkursami i generatorem krzyżówek) mają też wersję angielską.</span>
-    <span data-l="en">Click a tool to read what it does. Every tool is available in English, except the crossword generator (Polish only).</span>
-  </p>
-  <div class="search" role="search">
-    <span aria-hidden="true"></span>
-    <input id="toolSearch" type="search" autocomplete="off" aria-label="Szukaj narzędzia">
-    <span id="searchInfo" aria-live="polite"></span>
-  </div>
-
-  <div class="views" role="tablist" id="views">
-    <button type="button" role="tab" id="tab-narzedzia" data-view="narzedzia" aria-controls="p-narzedzia" aria-selected="true"><span aria-hidden="true"></span> <span data-l="pl">Narzędzia</span><span data-l="en">Tools</span></button>
-    <button type="button" role="tab" id="tab-przyroda" data-view="przyroda" aria-controls="p-przyroda" aria-selected="false" tabindex="-1"><span aria-hidden="true"></span> <span data-l="pl">Przyroda</span><span data-l="en">Science 4–6</span></button>
-    <button type="button" role="tab" id="tab-gry" data-view="gry" aria-controls="p-gry" aria-selected="false" tabindex="-1"><span aria-hidden="true"></span> <span data-l="pl">Gry</span><span data-l="en">Games</span></button>
-  </div>
-
-  <section class="games" id="p-gry" role="tabpanel" aria-labelledby="tab-gry" hidden>
-    <h2><span data-l="pl">Gry</span><span data-l="en">Games</span></h2>
-    <p data-l="pl">Punkty, rekordy i polowanie na ćmy. Przy okazji czegoś się nauczysz.</p>
-    <p data-l="en">Points, records and moth hunting. You will learn something along the way.</p>
-    <div class="contest-grid" id="gameList"></div>
-  </section>
-
-  <section class="prz" id="p-przyroda" role="tabpanel" aria-labelledby="tab-przyroda" hidden>
-    <div class="subj-head"><img src="img/przyroda.svg" alt="" loading="lazy"><div><h2><span data-l="pl">Przyroda</span><span data-l="en">Science, grades 4–6</span></h2>
-    <p data-l="pl">Narzędzia dla klas 4–6 ułożone według działów podstawy programowej. Część pochodzi z geografii i biologii, więc ma też trudniejsze fragmenty. Pod nazwą jest napisane, co przyda się na przyrodzie.</p>
-    <p data-l="en">Tools for grades 4–6, arranged by topic in the Polish science curriculum. Some come from geography and biology, so they include harder parts too. Under each name you’ll see what to use it for.</p></div></div>
-    <div class="subjects" id="przList"></div>
-    <p class="prznote" data-l="pl">Liczby przy narzędziach to numery wymagań z podstawy programowej przyrody z 2026 roku (dział i punkt).</p>
-    <p class="prznote" data-l="en">The numbers are requirement numbers from the 2026 Polish science curriculum (section and point).</p>
-  </section>
-
-  <div id="p-narzedzia" role="tabpanel" aria-labelledby="tab-narzedzia">
-  <div class="subjects">
-    <section class="subj" id="geografia">
-      <div class="subj-head"><img src="img/geografia.jpg" alt=""><h2><span data-l="pl">Geografia</span><span data-l="en">Geography</span></h2></div>
-      <p data-l="pl">Mapy, państwa, kontynenty i inne rzeczy, które trzeba umieć, żeby nie pomylić Australii z Austrią. Narzędzia, które pomogą ci ogarnąć geografię bez płaczu nad atlasem. Wchodzisz, korzystasz, zdajesz. Taki jest plan.</p>
-      <p data-l="en">Maps, countries, continents, and other things you should probably know before accidentally booking a flight to Austria instead of Australia. Tools to help you get your geography together without crying over an atlas. Click, use, pass. That's the plan.</p>
-      <ul class="tools" data-subject="geo"></ul>
-    </section>
-    <section class="subj" id="biologia">
-      <div class="subj-head"><img src="img/biologia.jpg" alt=""><h2><span data-l="pl">Biologia</span><span data-l="en">Biology</span></h2></div>
-      <p data-l="pl">Życie na Ziemi to nie tylko ludzie, koty i dziwne rzeczy znalezione pod kamieniem. Odkrywaj organizmy, ogarniaj gatunki i poznawaj tajemnice życia bez udawania, że mitochondrium to twój ulubiony organellum. No dobra, może trochę.</p>
-      <p data-l="en">Life on Earth is more than humans, cats, and weird stuff you find under a rock. Explore organisms, identify species, and figure out how life works without pretending mitochondria is your favourite organelle. Okay, maybe just a little.</p>
-      <ul class="tools" data-subject="bio"></ul>
-    </section>
-  </div>
-
-  <section class="gens" id="generatory">
-    <h2><span data-l="pl">Generatory kart pracy</span><span data-l="en">Worksheet generators</span></h2>
-    <p data-l="pl">Dla nauczycieli: kartkówki i karty pracy do pobrania w Wordzie albo do wydruku, z grupami i kluczem odpowiedzi. Uczniowie korzystają z narzędzi powyżej, tutaj są tylko generatory.</p>
-    <p data-l="en">For teachers: quizzes and worksheets to download as Word files or print, with groups and answer keys. Students use the tools above; this section holds only the generators.</p>
-    <div class="subjects">
-      <div class="subj"><h3><span data-l="pl">Geografia</span><span data-l="en">Geography</span></h3><ul class="tools" data-subject="geo" data-gen="1"></ul></div>
-      <div class="subj"><h3><span data-l="pl">Biologia</span><span data-l="en">Biology</span></h3><ul class="tools" data-subject="bio" data-gen="1"></ul></div>
-    </div>
-  </section>
-
-  <section class="contest" id="konkurs-sekcja" data-l="pl">
-    <div class="contest-grid">
-      <button type="button" class="contest-btn" data-tool="konkurs">
-        <span class="contest-ic" aria-hidden="true"></span>
-        <span class="contest-tx">
-          <b><span data-l="pl">Przygotowanie do konkursu geograficznego</span></b>
-          <span data-l="pl">Zbiór zadań z Konkursu Geograficznego dla szkół podstawowych województwa mazowieckiego: etap szkolny, rejonowy i wojewódzki.</span>
-        </span>
-      </button>
-      <button type="button" class="contest-btn" data-tool="konkurs-bio">
-        <span class="contest-ic" aria-hidden="true"></span>
-        <span class="contest-tx">
-          <b><span data-l="pl">Przygotowanie do konkursu biologicznego</span></b>
-          <span data-l="pl">Zbiór zadań z Konkursu Biologicznego dla szkół podstawowych województwa mazowieckiego: etap szkolny, rejonowy i wojewódzki, z podziałem na klasy.</span>
-        </span>
-      </button>
-    </div>
-  </section>
-
+<a class="brand" href="index.html" id="brand"><span data-l="pl">Zakład utylizacji niewiedzy</span><span data-l="en">The ignorance disposal facility</span></a>
+<header class="l"><div class="lin">
+  <div class="cat" aria-hidden="true"></div>
+  <nav class="modes" id="modes" aria-label="Czego szukasz / What do you need"></nav>
+  <h1 class="big" id="big"></h1>
+</div></header>
+<div class="sys"><button type="button" id="langBtn"></button><button type="button" id="themeBtn"></button></div>
+<main class="r">
+  <div class="top"><div class="subj" id="subj" role="group" aria-label="Przedmiot / Subject"></div></div>
+  <div class="q" role="search"><input id="q" type="search" autocomplete="off" enterkeyhint="search"><span id="info" aria-live="polite"></span><button type="button" id="clear" hidden></button></div>
+  <h1 class="title" id="title" hidden></h1>
+  <p class="hint" id="hint" hidden></p>
+  <div id="list"></div>
   <section class="more" id="materialy">
     <h2><span data-l="pl">Materiały dodatkowe</span><span data-l="en">Extra resources</span></h2>
     <div class="links">
@@ -272,20 +244,19 @@ dialog::backdrop{background:rgba(15,18,14,.6)}
       </div>
     </div>
   </section>
-  </div>
-
   <footer>
+
     <p data-l="pl">Korzystajcie, uczcie się, zdajcie te sprawdziany i żyjcie długo i szczęśliwie. Pamiętajcie tylko, kto Wam to wszystko ogarnął. Autor tej strony nie oczekuje wiele. Wystarczy dozgonna wdzięczność, pomnik przed szkołą i ewentualnie Nobel. Kolejność dowolna.</p>
     <p data-l="en">Use the tools, learn some stuff, pass your tests, and live happily ever after. Just remember who made all this possible. The creator of this website doesn't ask for much. Eternal gratitude, a statue in front of the school, and maybe a Nobel Prize. In any order you like.</p>
-    <p class="report-cta"><button type="button" class="btn" data-report> <span data-l="pl">Zgłoś błąd albo pomysł</span><span data-l="en">Report a bug or share an idea</span></button></p>
-    <p class="credit" data-l="pl">Grafiki i kod? To sprawka Claude’a. Dostał materiały, instrukcje i najwyraźniej za dużo swobody.<br>Ja odpowiadam tylko za wdzięczność. Wszelkie reklamacje proszę kierować bezpośrednio do niego.</p>
-    <p class="credit" data-l="en">Graphics and code? Blame Claude. It got the materials, the instructions and apparently far too much freedom.<br>I'm only responsible for the gratitude. Please send all complaints directly to it.</p>
-    <p class="about-link"><button type="button" data-about><span data-l="pl">O autorze</span><span data-l="en">About the author</span></button></p>
-    <p class="legal"><span data-l="pl">Kod na licencji MIT, treści na licencji CC BY-NC-SA 4.0 (poza zadaniami konkursowymi).</span><span data-l="en">Code under the MIT licence, content under CC BY-NC-SA 4.0.</span> <a href="https://github.com/mrthemess/ZUN" target="_blank" rel="noopener"><span data-l="pl">Kod źródłowy</span><span data-l="en">Source code</span></a><br>This site is powered by <a href="https://www.netlify.com" target="_blank" rel="noopener">Netlify</a>.</p>
-    <p class="staff"><a href="zaplecze/" rel="nofollow"><span data-l="pl">pokój nauczycielski</span><span data-l="en">staff room</span></a></p>
+    <p class="report-cta"><button type="button" class="lnk" data-report><span data-l="pl">Zgłoś błąd albo pomysł</span><span data-l="en">Report a bug or share an idea</span></button></p>
+    <p class="small" data-l="pl">Grafiki i kod? To sprawka Claude’a. Dostał materiały, instrukcje i najwyraźniej za dużo swobody.<br>Ja odpowiadam tylko za wdzięczność. Wszelkie reklamacje proszę kierować bezpośrednio do niego.</p>
+    <p class="small" data-l="en">Graphics and code? Blame Claude. It got the materials, the instructions and apparently far too much freedom.<br>I'm only responsible for the gratitude. Please send all complaints directly to it.</p>
+    <p class="about-link"><button type="button" class="lnk" data-about><span data-l="pl">O autorze</span><span data-l="en">About the author</span></button></p>
+    <p class="small"><span data-l="pl">Kod na licencji MIT, treści na licencji CC BY-NC-SA 4.0 (poza zadaniami konkursowymi).</span><span data-l="en">Code under the MIT licence, content under CC BY-NC-SA 4.0.</span> <a href="https://github.com/mrthemess/ZUN" target="_blank" rel="noopener"><span data-l="pl">Kod źródłowy</span><span data-l="en">Source code</span></a><br>This site is powered by <a href="https://www.netlify.com" target="_blank" rel="noopener">Netlify</a>.</p>
+    <p class="small"><a href="zaplecze/index.html" rel="nofollow"><span data-l="pl">pokój nauczycielski</span><span data-l="en">staff room</span></a></p>
+  
   </footer>
 </main>
-
 <dialog id="about" aria-labelledby="aboutTitle">
   <div class="dlg">
     <div class="dlg-top"><div><small><span data-l="pl">O autorze</span><span data-l="en">About the author</span></small><h2 id="aboutTitle">Bartłomiej Wrona</h2></div></div>
@@ -315,9 +286,9 @@ dialog::backdrop{background:rgba(15,18,14,.6)}
     <p><span data-l="pl">Coś nie działa, w zadaniu jest błąd albo brakuje Ci jakiegoś narzędzia? Napisz – zgłoszenie trafi prosto do autora.</span><span data-l="en">Something not working, a mistake in a task, or a tool you'd like to see? Let me know – your message goes straight to the author.</span></p>
     <fieldset class="rep-kind">
       <legend><span data-l="pl">Czego dotyczy zgłoszenie?</span><span data-l="en">What is it about?</span></legend>
-      <label><input type="radio" name="rodzaj" value="błąd" checked>  <span data-l="pl">Coś nie działa</span><span data-l="en">Something's broken</span></label>
-      <label><input type="radio" name="rodzaj" value="pomysł">  <span data-l="pl">Mam pomysł</span><span data-l="en">I have an idea</span></label>
-      <label><input type="radio" name="rodzaj" value="inne">  <span data-l="pl">Inne</span><span data-l="en">Other</span></label>
+      <label><input type="radio" name="rodzaj" value="błąd" checked> <span data-l="pl">Coś nie działa</span><span data-l="en">Something's broken</span></label>
+      <label><input type="radio" name="rodzaj" value="pomysł"> <span data-l="pl">Mam pomysł</span><span data-l="en">I have an idea</span></label>
+      <label><input type="radio" name="rodzaj" value="inne"> <span data-l="pl">Inne</span><span data-l="en">Other</span></label>
     </fieldset>
     <label class="fld"><span><span data-l="pl">Którego narzędzia dotyczy?</span><span data-l="en">Which tool?</span></span>
       <select name="narzedzie" id="repTool"></select></label>
@@ -334,20 +305,6 @@ dialog::backdrop{background:rgba(15,18,14,.6)}
   </form>
 </dialog>
 
-<dialog id="dlg" aria-labelledby="dlgTitle">
-  <div class="dlg">
-    <div class="dlg-top"><img id="dlgImg" src="" alt=""><div><small id="dlgSubj"></small><h2 id="dlgTitle"></h2></div></div>
-    <p id="dlgDesc"></p>
-    <h3 id="dlgInside"></h3>
-    <ul id="dlgList"></ul>
-    <div class="badge" id="dlgLang"></div>
-    <div class="actions">
-      <button type="button" class="dlg-report" id="dlgReport"></button>
-      <button type="button" class="btn" id="dlgClose"></button>
-      <a class="btn primary" id="dlgGo" href="#" autofocus></a>
-    </div>
-  </div>
-</dialog>
 
 <script>
 // lang: full = przełącznik PL/EN w narzędziu, contest = tylko po polsku (polski konkurs)
@@ -482,7 +439,7 @@ const TOOLS = [
        ['najważniejsze pojęcia: gen, allel, genotyp, fenotyp','kreator krzyżówek z szachownicą Punnetta','zadania z rozwiązaniami, także dziedziczenie sprzężone z płcią i grupy krwi']],
    en:['Genetic crosses','Punnett squares, patterns of inheritance and practice problems with worked solutions.',
        ['key terms: gene, allele, genotype, phenotype','cross builder with a Punnett square','problems with solutions, including sex-linked traits and blood groups']]},
-  {id:'dobor', gra:1, ic:'', s:'bio', file:'biologia/dobor-naturalny.html', lang:'full',
+  {id:'dobor', gra:1, s:'bio', file:'biologia/dobor-naturalny.html', lang:'full',
    pl:['Dobór naturalny – gra','Jesteś ptakiem i polujesz na ćmy siedzące na korze. Ocalałe się rozmnażają, a Ty patrzysz, jak z pokolenia na pokolenie zmienia się populacja. Do tego pojęcia z ekologii i ewolucji z ćwiczeniami.',
        ['gra w dwóch scenariuszach: fabryki dymią albo powietrze się oczyszcza','wykres ubarwienia populacji w kolejnych pokoleniach','własne doświadczenia: bez mutacji, bez zmienności, ze śmiercią losową','pojęcia z przykładami: siedlisko, nisza ekologiczna, dobór naturalny, sztuczny i płciowy, dowody ewolucji','typowe błędy, historia krępaka nabrzozaka, ćwiczenia i quiz z wyjaśnieniami']],
    en:['Natural selection – the game','You are a bird hunting moths on tree bark. The survivors breed and you watch the population change from generation to generation. Plus key terms in ecology and evolution with practice.',
@@ -498,22 +455,22 @@ const TOOLS = [
    en:['Charts and tables','A trainer for reading charts and tables with biology data: heart rate, glucose and insulin, photosynthesis, enzymes, populations. Reading one and two axes, comparing and calculating.',
        ['dual-axis charts step by step – a slider shows the reading on both axes','practice at three levels: reading, comparing, calculating','after you answer, the chart shows how to read the value','percent vs percentage points, per mille, ranges – with a hint when you mix up units','true/false statements like in contests']]},
   // gry: osobna zakładka „Gry”; część to zakładka większego narzędzia otwierana przez ?tab=gra
-  {id:'krajobraz-gra', gra:1, ic:'', s:'geo', file:'geografia/jaki-to-krajobraz.html', lang:'full',
+  {id:'krajobraz-gra', gra:1, s:'geo', file:'geografia/jaki-to-krajobraz.html', lang:'full',
    pl:['Jaki to krajobraz?','Rozpoznajesz krajobrazy świata po zdjęciach, zwierzętach, roślinach albo klimatogramach. Sam wybierasz, jakie podpowiedzi dostajesz.',
        ['10 krajobrazów: od lasu równikowego po pustynię lodową i góry wysokie','ponad 170 zdjęć (potrzebny internet) i 50 klimatogramów z prawdziwych stacji','runda, gra na czas, trzy życia albo tryb detektywa, w którym podpowiedzi kosztują punkty','po każdej odpowiedzi wyjaśnienie, po czym poznać krajobraz','własne rekordy i powtórka błędów']],
    en:['Which landscape is it?','Recognise the world’s landscapes from photos, animals, plants or climate graphs. You choose what clues you get.',
        ['10 landscapes: from tropical rainforest to polar ice desert and high mountains','over 170 photos (internet needed) and 50 climate graphs from real stations','a round, a timed game, three lives or detective mode, where clues cost points','after each answer, an explanation of how to recognise the landscape','personal records and a chance to repeat your mistakes']]},
-  {id:'europa-gra', gra:1, ic:'', s:'geo', file:'geografia/europa-polityczna.html', q:'&tab=gra', lang:'full',
+  {id:'europa-gra', gra:1, s:'geo', file:'geografia/europa-polityczna.html', q:'&tab=gra', lang:'full',
    pl:['Państwa Europy – gra','Państwa, stolice i organizacje na mapie Europy. Wybierasz, co ćwiczysz, zbierasz punkty i bijesz własny rekord.',
        ['państwa, stolice, UE, NATO, Schengen i strefa euro w dowolnym zestawie','gra na czas, na trzy życia albo na całej mapie','powtórka samych błędów na koniec']],
    en:['Countries of Europe – the game','Countries, capitals and organisations on a map of Europe. Choose what to practise, collect points and beat your own record.',
        ['countries, capitals, the EU, NATO, Schengen and the euro area in any combination','play against the clock, with three lives or across the whole map','repeat just your mistakes at the end']]},
-  {id:'panstwa-gra', gra:1, ic:'', s:'geo', file:'geografia/dane-o-panstwach.html', q:'&tab=gra', lang:'full',
+  {id:'panstwa-gra', gra:1, s:'geo', file:'geografia/dane-o-panstwach.html', q:'&tab=gra', lang:'full',
    pl:['Zgadnij państwo','Dostajesz region i sześć liczb, m.in. ludność, PKB na osobę i powierzchnię. Które z czterech państw do nich pasuje?',
        ['losowe państwa z całego świata','prawdziwe dane Banku Światowego (potrzebny internet)','licznik dobrych odpowiedzi']],
    en:['Guess the country','You get a region and six numbers, including population, GDP per person and area. Which of the four countries do they match?',
        ['random countries from around the world','real World Bank data (internet needed)','a count of your correct answers']]},
-  {id:'taksonomia-gra', gra:1, ic:'', s:'bio', file:'biologia/taksonomia.html', q:'&tab=gra', lang:'full',
+  {id:'taksonomia-gra', gra:1, s:'bio', file:'biologia/taksonomia.html', q:'&tab=gra', lang:'full',
    pl:['Kto jest bliżej spokrewniony?','Z trzech gatunków wybierasz dwa najbliżej spokrewnione. Do tego zagadki o zaskakujących pokrewieństwach.',
        ['losowe trójki gatunków i licznik wyników','po odpowiedzi porównanie klasyfikacji wszystkich trzech gatunków','zagadki z wyjaśnieniami']],
    en:['Who is more closely related?','Pick the two most closely related species out of three. Plus puzzles about surprising relatives.',
@@ -615,134 +572,346 @@ const UI = {
       title:'The ignorance disposal facility – geography, biology and science learning tools',
       searchPh:'Search, e.g. meiosis, scale, climate', found:n => n + ' found', none:'Nothing matches here.'},
 };
-const IMG = {geo:'img/geografia.jpg', bio:'img/biologia.jpg', prz:'img/przyroda.svg'};
+
+// Końcówki zdań. Kolejność tutaj = kolejność na liście. m: w = Nie wiem, g = Nie chce mi się, k = Nie mam, c = Nie odpuszczę
+const ZDANIA = {
+  w:{
+    podzial:['czym się różni mitoza od mejozy','how mitosis differs from meiosis'],
+    poziomice:['co znaczą kręcone kreski na mapie','what the squiggly lines on a map mean'],
+    czas:['która jest teraz godzina w Tokio','what time it is in Tokyo right now'],
+    lancuchy:['kto tu kogo zje','who eats whom'],
+    klimat:['jak się czyta klimatogram','how to read a climograph'],
+    komorki:['co właściwie robi mitochondrium','what mitochondria actually do'],
+    mineraly:['co to za kamień','what kind of rock this is'],
+    ksiezyc:['dlaczego Księżyc raz jest, a raz go nie ma','why the Moon keeps changing shape'],
+    dna:['jak z DNA robi się białko','how DNA turns into protein'],
+    europa:['gdzie jest Słowenia, a gdzie Słowacja','which one is Slovenia and which is Slovakia'],
+    uklady:['gdzie jest trzustka','where the pancreas is'],
+    kosmos:['ile mam lat na Marsie','how old I am on Mars'],
+    ruchy:['dlaczego zimą tak szybko robi się ciemno','why it gets dark so early in winter'],
+    klucz:['co mi rośnie pod blokiem','what is growing outside my house'],
+    pogoda:['czy jutro będzie padać','whether it will rain tomorrow'],
+    genetyka:['jaką grupę krwi będzie miało dziecko','what blood group the child will have'],
+    materia:['dlaczego lód pływa','why ice floats'],
+    plyty:['skąd się biorą trzęsienia ziemi','where earthquakes come from'],
+    skala:['ile kilometrów ma 5 cm na mapie','how many kilometres 5 cm on a map is'],
+    taksonomia:['jak blisko mi do muchomora','how closely I am related to a toadstool'],
+    wspolrzedne:['gdzie jest 52°N 21°E','where 52°N 21°E is'],
+    laboratorium:['po co mi próba kontrolna','what a control group is for'],
+    rzezba:['po co rzeka tak zakręca','why rivers bend'],
+    panstwa:['gdzie żyje się najdłużej','where people live the longest'],
+    kontury:['gdzie leży moje województwo','where the Polish provinces are'],
+    demografia:['czy w Polsce nas ubywa','whether Poland is shrinking'],
+    'wykresy-geo':['z której osi to odczytać','which axis to read this from'],
+    'wykresy-bio':['co wynika z tego wykresu','what this graph is telling me']},
+  g:{
+    dobor:['wolę zapolować na ćmy','I’d rather hunt moths'],
+    'krajobraz-gra':['wolę pooglądać pustynie i dżungle','I’d rather look at deserts and jungles'],
+    'europa-gra':['wolę pobić rekord ze stolic','I’d rather beat my record on capitals'],
+    'panstwa-gra':['wolę zgadnąć państwo po liczbach','I’d rather guess a country from its numbers'],
+    'taksonomia-gra':['wolę sprawdzić, kto z kim jest spokrewniony','I’d rather find out who is related to whom']},
+  k:{
+    'gen-poziomice':['kartkówki z poziomic','a quiz on contour lines'],
+    'gen-podzial':['karty pracy o mitozie i mejozie','a worksheet on mitosis and meiosis'],
+    'gen-kontury':['mapy konturowej do podpisania','an outline map to label'],
+    'gen-krzyzowki-geo':['krzyżówki z geografii','a geography crossword'],
+    'gen-krzyzowki-bio':['krzyżówki z biologii','a biology crossword'],
+    'gen-genetyka':['zadań z genetyki','genetics problems'],
+    'gen-wspolrzedne':['zadań ze współrzędnych','tasks on coordinates'],
+    'gen-laboratorium':['protokołu doświadczenia','an experiment record sheet'],
+    'gen-demografia':['obliczeń z demografii','population calculations'],
+    'gen-komorki':['karty pracy o komórkach','a worksheet on cells'],
+    'gen-dna':['zadań z DNA','tasks on DNA']},
+  c:{
+    konkurs:['geograficznego',''],
+    'konkurs-bio':['biologicznego','']},
+};
+// Kafelki: [znak PL, znak EN, krótki opis PL, krótki opis EN]. Znak to coś, co zapisałoby się na ściądze.
+// Krótkie opisy na kafelki: polski, angielski. Bez wpisu kafelek pokaże pierwsze zdanie opisu.
+const SCIAGI = {
+  poziomice:['Czytanie mapy poziomicowej, wysokość względna i bezwzględna, zadania na losowej mapie.','Reading contour maps, relative and absolute height, tasks on a random map.'],
+  czas:['Strefy czasowe i czas słoneczny, zegary świata, przeliczanie godzin między miastami.','Time zones and solar time, world clocks, converting the time between cities.'],
+  klimat:['Jak czytać klimatogram, strefy klimatyczne i biomy na prawdziwych danych ze stacji.','How to read a climograph, climate zones and biomes, with real station data.'],
+  mineraly:['Zdjęcia i opisy 90 okazów oraz klucz, który pomaga nazwać znaleziony kamień.','Photos and descriptions of 90 specimens, and a key to name the rock you found.'],
+  europa:['Klikasz państwo i widzisz stolicę, ludność, flagę oraz to, czy jest w UE i NATO.','Click a country for its capital, population, flag and EU or NATO membership.'],
+  kosmos:['Planety z bliska, rozmiary w prawdziwej skali i Twoja waga na Jowiszu.','The planets up close, true-to-scale sizes and your weight on Jupiter.'],
+  ruchy:['Dzień i noc, pory roku, wysokość Słońca w wybranym mieście.','Day and night, the seasons, the height of the Sun in a chosen city.'],
+  pogoda:['Wyże, niże i fronty, aktualna prognoza dla Polski i kreator własnej mapy.','Highs, lows and fronts, the current forecast for Poland and a map creator.'],
+  plyty:['Trzęsienia ziemi z ostatnich 30 dni i animacje tego, co robią płyty.','Earthquakes from the last 30 days and animations of what plates do.'],
+  skala:['Odległość na mapie i w terenie, zamiana skal, zadania na kilku poziomach.','Map and real distances, converting scales, tasks at several levels.'],
+  wspolrzedne:['Równoleżniki i południki krok po kroku, odczytywanie położenia z mapy.','Parallels and meridians step by step, reading a position from a map.'],
+  rzezba:['Piętnaście animacji: meandry, klify, delty, moreny i wydmy etap po etapie.','Fifteen animations: meanders, cliffs, deltas, moraines and dunes, stage by stage.'],
+  panstwa:['Porównanie do 5 państw: ludność, gospodarka, środowisko i poziom życia.','Compare up to 5 countries: population, economy, environment, living standards.'],
+  kontury:['Mapa Polski z warstwami: województwa, powiaty, krainy, rzeki i jeziora.','A map of Poland with layers: provinces, counties, regions, rivers and lakes.'],
+  demografia:['Przyrost naturalny, migracje i piramidy wieku na danych ONZ, z obliczeniami.','Natural increase, migration and age pyramids on UN data, with calculations.'],
+  'wykresy-geo':['Trening czytania wykresów i tabel: klimat, ludność, turystyka, stany wody.','Practice reading charts and tables: climate, population, tourism, river levels.'],
+  podzial:['Animacje obu podziałów z licznikami chromosomów i DNA, cykl komórkowy, quiz.','Animations of both divisions with chromosome and DNA counters, plus a quiz.'],
+  lancuchy:['Producenci, konsumenci, destruenci i to, ile energii dociera do kolejnego.','Producers, consumers, decomposers and how much energy reaches the next one.'],
+  komorki:['Klikalne modele komórek i wirusów z opisem każdego organellum.','Clickable models of cells and viruses with a card for every organelle.'],
+  dna:['Podwójna helisa, replikacja, kod genetyczny i laboratorium sekwencji.','The double helix, replication, the genetic code and a sequence lab.'],
+  uklady:['Atlas ciała: 10 układów i narządy, które można kliknąć na schemacie.','A body atlas: 10 systems with organs you can click on the diagram.'],
+  klucz:['Odpowiadasz na pytania i dochodzisz do nazwy rośliny lub zwierzęcia.','Answer the questions until you reach the name of the plant or animal.'],
+  genetyka:['Szachownica Punnetta, grupy krwi i zadania z rozwiązaniami krok po kroku.','Punnett squares, blood groups and problems with worked solutions.'],
+  taksonomia:['Od królestwa do gatunku, wyszukiwarka gatunków i zagadki o krewnych.','From kingdom to species, a species search and puzzles about relatives.'],
+  laboratorium:['Doświadczenia z fotosyntezą, enzymami i drożdżami, od hipotezy do wykresu.','Experiments on photosynthesis, enzymes and yeast, from hypothesis to graph.'],
+  'wykresy-bio':['Trening czytania wykresów i tabel: tętno, glukoza, enzymy, populacje.','Practice reading charts and tables: heart rate, glucose, enzymes, populations.'],
+  materia:['Co robią drobiny, gdy lód się topi, oraz co pływa, a co tonie.','What particles do when ice melts, and what floats or sinks.'],
+  ksiezyc:['Przesuwasz Księżyc po orbicie i widzisz jego fazy oraz zaćmienia.','Move the Moon along its orbit and see its phases and eclipses.'],
+  'panstwa-gra':['Region i sześć liczb. Które z czterech państw do nich pasuje?','A region and six numbers. Which of the four countries do they match?'],
+};
+// Ikona w tle kafelka, rysowana w polu 100 × 100. Klasa s = sama linia, o = wycięcie w kolorze kafelka.
+// Generator bierze ikonę od swojego narzędzia. Bez wpisu kafelek jest bez ikony.
+const IKONY = {
+  'poziomice':'<path class=s4 d="M50 4C74 2 96 20 95 46C95 74 80 97 50 95C22 95 3 78 5 50C7 26 24 6 50 4Z"/><path class=s4 d="M52 17C70 16 83 30 82 48C82 68 68 82 48 81C29 80 17 68 18 50C19 31 34 18 52 17Z"/><path class=s4 d="M54 31C64 31 71 39 69 50C67 62 59 68 47 67C37 66 31 58 32 48C34 38 43 31 54 31Z"/><path d="M53 41L62 56L43 56Z"/>',
+  'czas':'<circle cx="50" cy="50" r="45"/><path class=os d="M50 21L50 50L70 63"/><path class=os4 d="M50.0 11.0L50.0 17.0"/><path class=os4 d="M69.5 16.2L66.5 21.4"/><path class=os4 d="M83.8 30.5L78.6 33.5"/><path class=os4 d="M89.0 50.0L83.0 50.0"/><path class=os4 d="M83.8 69.5L78.6 66.5"/><path class=os4 d="M69.5 83.8L66.5 78.6"/><path class=os4 d="M50.0 89.0L50.0 83.0"/><path class=os4 d="M30.5 83.8L33.5 78.6"/><path class=os4 d="M16.2 69.5L21.4 66.5"/><path class=os4 d="M11.0 50.0L17.0 50.0"/><path class=os4 d="M16.2 30.5L21.4 33.5"/><path class=os4 d="M30.5 16.2L33.5 21.4"/>',
+  'klimat':'<rect x="6" y="73" width="11" height="22"/><rect x="21" y="67" width="11" height="28"/><rect x="36" y="53" width="11" height="42"/><rect x="51" y="41" width="11" height="54"/><rect x="66" y="57" width="11" height="38"/><rect x="81" y="71" width="11" height="24"/><path class=s d="M8 62L24 48L40 27L55 14L71 28L92 56"/>',
+  'mineraly':'<path d="M36 95L20 62L31 22L47 6L60 26L62 95Z"/><path d="M66 95L62 52L76 38L91 54L86 95Z"/><path d="M4 95L6 72L15 62L27 78L32 95Z"/><path class=os3 d="M31 22L42 34L47 6M42 34L40 95M42 34L60 26M76 38L75 95"/>',
+  'europa':'<path d="M50.0 1.0L52.5 7.6L59.5 7.9L54.0 12.3L55.9 19.1L50.0 15.2L44.1 19.1L46.0 12.3L40.5 7.9L47.5 7.6Z"/><path d="M69.5 6.2L72.0 12.8L79.0 13.1L73.5 17.5L75.4 24.3L69.5 20.4L63.6 24.3L65.5 17.5L60.0 13.1L67.0 12.8Z"/><path d="M83.8 20.5L86.2 27.1L93.3 27.4L87.8 31.8L89.7 38.6L83.8 34.7L77.9 38.6L79.8 31.8L74.3 27.4L81.3 27.1Z"/><path d="M89.0 40.0L91.5 46.6L98.5 46.9L93.0 51.3L94.9 58.1L89.0 54.2L83.1 58.1L85.0 51.3L79.5 46.9L86.5 46.6Z"/><path d="M83.8 59.5L86.2 66.1L93.3 66.4L87.8 70.8L89.7 77.6L83.8 73.7L77.9 77.6L79.8 70.8L74.3 66.4L81.3 66.1Z"/><path d="M69.5 73.8L72.0 80.4L79.0 80.7L73.5 85.1L75.4 91.9L69.5 88.0L63.6 91.9L65.5 85.1L60.0 80.7L67.0 80.4Z"/><path d="M50.0 79.0L52.5 85.6L59.5 85.9L54.0 90.3L55.9 97.1L50.0 93.2L44.1 97.1L46.0 90.3L40.5 85.9L47.5 85.6Z"/><path d="M30.5 73.8L33.0 80.4L40.0 80.7L34.5 85.1L36.4 91.9L30.5 88.0L24.6 91.9L26.5 85.1L21.0 80.7L28.0 80.4Z"/><path d="M16.2 59.5L18.7 66.1L25.7 66.4L20.2 70.8L22.1 77.6L16.2 73.7L10.3 77.6L12.2 70.8L6.7 66.4L13.8 66.1Z"/><path d="M11.0 40.0L13.5 46.6L20.5 46.9L15.0 51.3L16.9 58.1L11.0 54.2L5.1 58.1L7.0 51.3L1.5 46.9L8.5 46.6Z"/><path d="M16.2 20.5L18.7 27.1L25.7 27.4L20.2 31.8L22.1 38.6L16.2 34.7L10.3 38.6L12.2 31.8L6.7 27.4L13.8 27.1Z"/><path d="M30.5 6.2L33.0 12.8L40.0 13.1L34.5 17.5L36.4 24.3L30.5 20.4L24.6 24.3L26.5 17.5L21.0 13.1L28.0 12.8Z"/>',
+  'kosmos':'<circle cx="50" cy="50" r="27"/><path class=os9 d="M20 66C-6 88 6 88 50 60C96 30 100 16 74 30"/><path class=s d="M23 61C-2 82 8 86 51 58C95 29 98 17 76 30"/>',
+  'ruchy':'<circle cx="50" cy="50" r="34"/><path class=o d="M36.7 18.7A34 34 0 0 0 63.3 81.3C48 68 38 40 36.7 18.7Z"/><path class=s3 d="M36.7 18.7A34 34 0 0 0 63.3 81.3"/><path class=s d="M31 5L69 95"/><path class=s4 d="M78 13C88 20 94 30 95 42M95 42L86 36M95 42L99 32"/>',
+  'pogoda':'<circle cx="68" cy="30" r="17"/><path class=s d="M68.0 7.0L68.0 0.0"/><path class=s d="M84.3 13.7L89.2 8.8"/><path class=s d="M91.0 30.0L98.0 30.0"/><path class=s d="M84.3 46.3L89.2 51.2"/><path class=s d="M68.0 53.0L68.0 60.0"/><path class=s d="M51.7 46.3L46.8 51.2"/><path class=s d="M45.0 30.0L38.0 30.0"/><path class=s d="M51.7 13.7L46.8 8.8"/><path class=ob d="M24 75C2 75 1 49 20 47C22 25 54 24 58 44C80 40 86 75 64 75Z"/><path class=s d="M26 82L20 96M43 82L37 96M60 82L54 96"/>',
+  'plyty':'<path d="M3 95L33 45L41 49L50 44L58 49L67 45L97 95Z"/><path class=os d="M50 48L46 62L55 70L48 86"/><path class=s d="M50 37L50 18M37 36L29 21M63 36L71 21"/><circle cx="50" cy="7" r="4"/><circle cx="23" cy="11" r="4"/><circle cx="77" cy="11" r="4"/>',
+  'skala':'<g transform="rotate(-38 50 50)"><rect x="-6" y="34" width="112" height="32"/><path class=os4 d="M3.0 34L3.0 50"/><path class=os4 d="M12.4 34L12.4 43"/><path class=os4 d="M21.8 34L21.8 43"/><path class=os4 d="M31.2 34L31.2 43"/><path class=os4 d="M40.6 34L40.6 43"/><path class=os4 d="M50.0 34L50.0 50"/><path class=os4 d="M59.4 34L59.4 43"/><path class=os4 d="M68.8 34L68.8 43"/><path class=os4 d="M78.2 34L78.2 43"/><path class=os4 d="M87.6 34L87.6 43"/><path class=os4 d="M97.0 34L97.0 50"/><path class=os4 d="M106.4 34L106.4 43"/></g>',
+  'wspolrzedne':'<circle cx="50" cy="50" r="46"/><path class=os3 d="M4 50L96 50M11 27L89 27M11 73L89 73M50 4L50 96M50 4C18 26 18 74 50 96M50 4C82 26 82 74 50 96"/>',
+  'rzezba':'<path d="M1 95L30 28L43 50L60 12L99 95Z"/><path class=os9 d="M53 46C42 56 74 62 58 72C44 80 32 82 44 97"/>',
+  'panstwa':'<path class=s d="M14 97L10 8"/><path d="M11 10C26 1 38 20 56 9L59 45C42 55 30 36 14 46Z"/><path class=s d="M55 97L52 40"/><path class=ob d="M53 42C66 33 78 51 95 41L97 73C82 82 70 65 56 74Z"/>',
+  'kontury':'<path d="M4.5 19.6L15.6 16.2L23.9 14.0L31.3 7.9L42.3 6.0L45.1 10.9L51.6 13.2L56.2 11.7L83.9 13.0L90.4 19.2L94.1 31.9L94.1 37.9L87.6 44.0L91.8 47.7L90.9 55.9L95.9 65.7L91.3 72.4L82.5 85.2L84.4 92.7L75.6 88.2L67.3 87.4L60.8 88.2L57.1 90.4L52.5 84.4L47.4 85.9L40.5 77.7L36.8 76.2L29.4 72.4L27.6 76.7L22.9 69.4L13.7 65.7L10.5 64.9L11.9 56.7L8.2 50.7L9.1 40.9L4.0 35.7L6.3 29.0Z"/><path class=os3 d="M56 5C60 22 52 28 63 42C68 52 74 62 48 86"/>',
+  'demografia':'<rect x="39" y="8.0" width="8" height="9.5"/><rect x="53" y="8.0" width="13" height="9.5"/><rect x="28" y="20.4" width="19" height="9.5"/><rect x="53" y="20.4" width="24" height="9.5"/><rect x="14" y="32.8" width="33" height="9.5"/><rect x="53" y="32.8" width="34" height="9.5"/><rect x="17" y="45.2" width="30" height="9.5"/><rect x="53" y="45.2" width="29" height="9.5"/><rect x="5" y="57.6" width="42" height="9.5"/><rect x="53" y="57.6" width="40" height="9.5"/><rect x="12" y="70.0" width="35" height="9.5"/><rect x="53" y="70.0" width="33" height="9.5"/><rect x="20" y="82.4" width="27" height="9.5"/><rect x="53" y="82.4" width="25" height="9.5"/>',
+  'podzial':'<path d="M50 27C60 6 97 14 97 50C97 86 60 94 50 73C40 94 3 86 3 50C3 14 40 6 50 27Z"/><path class=os d="M21 37L33 63M33 37L21 63M67 37L79 63M79 37L67 63"/>',
+  'lancuchy':'<path d="M2 50C16 18 54 14 76 45L98 26L93 50L98 74L76 55C54 86 16 82 2 60L22 55Z"/><circle class=o cx="27" cy="40" r="4.5"/><path class=os4 d="M45 34C52 44 52 57 45 67"/>',
+  'komorki':'<path d="M46 4C74 1 97 20 96 50C96 78 78 97 48 96C20 95 3 77 4 47C5 22 20 6 46 4Z"/><circle class=o cx="42" cy="46" r="19"/><circle cx="45" cy="44" r="9"/><ellipse class=o cx="74" cy="32" rx="12" ry="6" transform="rotate(35 74 32)"/><ellipse class=o cx="70" cy="72" rx="13" ry="6" transform="rotate(-30 70 72)"/><circle class=o cx="38" cy="80" r="4"/><circle class=o cx="52" cy="83" r="3"/><circle class=o cx="17" cy="62" r="3.5"/>',
+  'dna':'<path class=s4 d="M61.8 10L38.2 10"/><path class=s4 d="M68.1 18L31.9 18"/><path class=s4 d="M70.0 26L30.0 26"/><path class=s4 d="M66.9 34L33.1 34"/><path class=s4 d="M59.6 42L40.4 42"/><path class=s4 d="M40.4 58L59.6 58"/><path class=s4 d="M33.1 66L66.9 66"/><path class=s4 d="M30.0 74L70.0 74"/><path class=s4 d="M31.9 82L68.1 82"/><path class=s4 d="M38.2 90L61.8 90"/><path class=s d="M52.8 2L58.1 6L62.9 10L67.0 14L69.9 18L71.6 22L72.0 26L70.9 30L68.6 34L65.1 38L60.6 42L55.5 46L50.0 50L44.5 54L39.4 58L34.9 62L31.4 66L29.1 70L28.0 74L28.4 78L30.1 82L33.0 86L37.1 90L41.9 94L47.2 98"/><path class=s d="M47.2 2L41.9 6L37.1 10L33.0 14L30.1 18L28.4 22L28.0 26L29.1 30L31.4 34L34.9 38L39.4 42L44.5 46L50.0 50L55.5 54L60.6 58L65.1 62L68.6 66L70.9 70L72.0 74L71.6 78L69.9 82L67.0 86L62.9 90L58.1 94L52.8 98"/>',
+  'uklady':'<path d="M46 3L54 3L54 36L70 46L66 51L50 42L34 51L30 46L46 36Z"/><path d="M38 24C16 26 3 58 4 88C5 97 16 95 26 90C38 85 41 82 41 70L41 55L28 58L24 45L40 36Z"/><path d="M62 24C84 26 97 58 96 88C95 97 84 95 74 90C62 85 59 82 59 70L59 55L72 58L76 45L60 36Z"/>',
+  'klucz':'<path d="M3 5C38 0 66 14 62 56C28 60 4 42 3 5Z"/><path class=os3 d="M12 14L50 48M25 26L25 41M25 26L42 26M37 37L37 51M37 37L54 38"/><path d="M56 50L96 90L89 97L79 87L72 94L65 87L72 80L66 74L59 81L52 74L58 66L49 57Z"/>',
+  'genetyka':'<rect x="4" y="4" width="43" height="43"/><rect x="53" y="4" width="43" height="43"/><rect x="4" y="53" width="43" height="43"/><rect class=s x="56" y="56" width="37" height="37"/><circle class=o cx="25.5" cy="25.5" r="11"/><circle class=o cx="74.5" cy="25.5" r="11"/><circle class=o cx="25.5" cy="74.5" r="11"/><circle cx="74.5" cy="74.5" r="10"/>',
+  'taksonomia':'<path class=s d="M50 98L50 74M20 48L20 74L80 74L80 34M20 48L6 48L6 20M20 48L36 48L36 20M80 34L64 34L64 18M80 34L94 34L94 18"/><circle cx="8" cy="13" r="7.5"/><circle cx="36" cy="13" r="7.5"/><circle cx="64" cy="11" r="7.5"/><circle cx="92" cy="11" r="7.5"/>',
+  'laboratorium':'<path d="M35 3L65 3L65 11L61 11L61 38L92 88C95 94 92 97 87 97L13 97C8 97 5 94 8 88L39 38L39 11L35 11Z"/><path class=o d="M31 63C42 56 54 70 69 62L85 90L15 90Z"/><circle cx="45" cy="79" r="6"/><circle cx="62" cy="76" r="4"/><circle class=o cx="57" cy="51" r="3.5"/>',
+  'materia':'<path d="M50 6L86 24L86 62L50 82L14 62L14 24Z"/><path class=os4 d="M14 24L50 43L86 24M50 43L50 82"/><path class=os4 d="M24 38L24 50"/><path class=ob d="M-4 76C8 66 16 66 28 76C40 86 48 86 60 76C72 66 80 66 92 76L104 84L104 104L-4 104Z"/><path class=os4 d="M2 93C14 85 22 85 34 93C46 100 54 100 66 93C78 86 86 86 98 93"/>',
+  'ksiezyc':'<path d="M62 4C30 4 6 26 6 54C6 82 30 98 56 96C72 95 85 87 92 76C62 82 42 66 42 42C42 26 50 12 62 4Z"/><circle class=o cx="24" cy="52" r="6"/><circle class=o cx="38" cy="78" r="5"/><circle class=o cx="29" cy="33" r="3.5"/><path d="M76.0 26.0L79.0 35.0L88.0 38.0L79.0 41.0L76.0 50.0L73.0 41.0L64.0 38.0L73.0 35.0Z"/><path d="M90.0 6.0L92.0 12.0L98.0 14.0L92.0 16.0L90.0 22.0L88.0 16.0L82.0 14.0L88.0 12.0Z"/>',
+  'konkurs':'<path d="M24 5L76 5C77 36 70 54 55 59L55 76L72 82L74 96L26 96L28 82L45 76L45 59C30 54 23 36 24 5Z"/><path class=s d="M24 14L6 14C6 34 14 44 30 46M76 14L94 14C94 34 86 44 70 46"/><path class=o d="M50.0 14.0L53.5 23.2L63.3 23.7L55.6 29.8L58.2 39.3L50.0 33.9L41.8 39.3L44.4 29.8L36.7 23.7L46.5 23.2Z"/>',
+  'dobor':'<path class=s4 d="M50 30L42 18M50 30L58 18"/><path d="M46 34C34 18 14 14 2 22C4 42 14 56 34 56C22 62 20 76 30 88C40 84 46 72 47 60L50 84L53 60C54 72 60 84 70 88C80 76 78 62 66 56C86 56 96 42 98 22C86 14 66 18 54 34L50 28Z"/><circle class=o cx="22" cy="34" r="6"/><circle class=o cx="78" cy="34" r="6"/><circle class=o cx="33" cy="72" r="4"/><circle class=o cx="67" cy="72" r="4"/>',
+  'wykresy-geo':'<path class=s d="M7 3L7 93L98 93"/><path class=s d="M20 74L38 48L56 60L88 18"/><circle cx="20" cy="74" r="7"/><circle cx="38" cy="48" r="7"/><circle cx="56" cy="60" r="7"/><circle cx="88" cy="18" r="7"/>',
+  'wykresy-bio':'<path d="M50 94C10 66 -4 40 8 20C20 2 42 6 50 24C58 6 80 2 92 20C104 40 90 66 50 94Z"/><path class=os d="M2 50L30 50L38 32L50 68L59 44L64 50L98 50"/>',
+  'konkurs-bio':'<path d="M26 2L44 2L56 40L42 46ZM74 2L56 2L44 40L58 46Z"/><circle class=ob cx="50" cy="67" r="29"/><path class=o d="M36 80C34 60 44 52 66 53C67 73 57 83 36 80Z"/><path class=s3 d="M33 84L56 62"/>',
+  'krajobraz-gra':'<path d="M2 40C6 24 22 26 28 18C40 8 60 8 68 18C78 20 96 26 98 40C82 46 66 40 50 44C34 40 18 46 2 40Z"/><path class=s d="M46 92C48 74 46 66 24 42M50 92C52 72 54 62 74 42M48 70L49 42"/><path d="M4 94C30 88 70 88 96 94L96 98L4 98Z"/>',
+  'europa-gra':'<path d="M50 98C36 74 14 62 14 38C14 16 30 2 50 2C70 2 86 16 86 38C86 62 64 74 50 98Z"/><g transform="translate(50 36) scale(1.25)"><path class=os d="M-9 -8C-8 -20 11 -19 10 -7C9 1 0 1 0 10"/><circle class=o cx=0 cy=19 r=4 /></g>',
+  'panstwa-gra':'<path class=s d="M12 98L8 6"/><path d="M9 8C32 -4 60 22 95 8L98 62C66 76 38 48 13 62Z"/><g transform="translate(53 31) scale(1.15)"><path class=os d="M-9 -8C-8 -20 11 -19 10 -7C9 1 0 1 0 10"/><circle class=o cx=0 cy=19 r=4 /></g>',
+  'taksonomia-gra':'<path d="M50 50C64 50 78 68 76 81C74 93 60 88 50 88C40 88 26 93 24 81C22 68 36 50 50 50Z"/><ellipse cx="18" cy="47" rx="9" ry="13" transform="rotate(-24 18 47)"/><ellipse cx="38" cy="27" rx="9" ry="13" transform="rotate(-8 38 27)"/><ellipse cx="62" cy="27" rx="9" ry="13" transform="rotate(8 62 27)"/><ellipse cx="82" cy="47" rx="9" ry="13" transform="rotate(24 82 47)"/>',
+  'gen-krzyzowki-geo':'<rect x="4.0" y="41.6" width="16" height="16"/><rect x="22.8" y="41.6" width="16" height="16"/><rect x="41.6" y="41.6" width="16" height="16"/><rect x="60.400000000000006" y="41.6" width="16" height="16"/><rect x="79.2" y="41.6" width="16" height="16"/><rect class=s4 x="22.8" y="4.0" width="16" height="16"/><rect class=s4 x="22.8" y="22.8" width="16" height="16"/><rect class=s4 x="22.8" y="60.400000000000006" width="16" height="16"/><rect class=s4 x="60.400000000000006" y="22.8" width="16" height="16"/><rect class=s4 x="60.400000000000006" y="60.400000000000006" width="16" height="16"/><rect class=s4 x="60.400000000000006" y="79.2" width="16" height="16"/>',
+  'gen-krzyzowki-bio':'<rect x="41.6" y="4.0" width="16" height="16"/><rect x="41.6" y="22.8" width="16" height="16"/><rect x="41.6" y="41.6" width="16" height="16"/><rect x="41.6" y="60.400000000000006" width="16" height="16"/><rect x="41.6" y="79.2" width="16" height="16"/><rect class=s4 x="4.0" y="22.8" width="16" height="16"/><rect class=s4 x="22.8" y="22.8" width="16" height="16"/><rect class=s4 x="60.400000000000006" y="22.8" width="16" height="16"/><rect class=s4 x="22.8" y="60.400000000000006" width="16" height="16"/><rect class=s4 x="60.400000000000006" y="60.400000000000006" width="16" height="16"/><rect class=s4 x="79.2" y="60.400000000000006" width="16" height="16"/>',
+};
+// Nowe narzędzie bez końcówki zdania i tak trafi na listę: pod swoją zwykłą nazwą
+TOOLS.forEach(t => { const m = t.g ? 'k' : t.solo ? 'c' : t.gra ? 'g' : 'w'; t.m = m; if (!ZDANIA[m][t.id]) ZDANIA[m][t.id] = [t.pl[0], t.en[0]]; });
+const BY = Object.fromEntries(TOOLS.map(t => [t.id, t]));
+const PRZ = new Map(PRZYRODA.flatMap(g => g.items.map(i => [i[0], i])));
+// fw/fm: rozmiar wielkiego napisu na komputerze (część szerokości panelu) i na telefonie
+const MODES = {
+  w:{hash:'', pl:['Nie wiem','Nie<br>wiem,'], en:['I don’t know','I don’t<br>know'], fw:'23.5cqw', fm:'20cqw'},
+  g:{hash:'nie-chce-mi-sie', pl:['Nie chce mi się uczyć','Nie chce<br>mi się,'], en:['I can’t be bothered','I can’t be<br>bothered,'], fw:'20cqw', fm:'17cqw'},
+  k:{hash:'nie-mam-kartkowki', pl:['Nie mam kartkówki','Nie<br>mam'], en:['I don’t have a worksheet','I don’t<br>have'], fw:'23.5cqw', fm:'20cqw'},
+  c:{hash:'konkursy', pl:['Nie odpuszczę konkursu','Nie<br>odpuszczę<br>konkursu'], en:null, fw:'17.5cqw', fm:'16cqw'},
+};
+const SUBJ = {all:['Wszystko','All'], geo:['Geografia','Geography'], bio:['Biologia','Biology'], prz:['Przyroda','Science'], gry:['Gry','Games'], gen:['Generatory','Worksheets']};
+// zakładki zbierające jeden rodzaj narzędzi ze wszystkich przedmiotów: zakładka → tryb
+const RODZAJ = {gry:'g', gen:'k'};
+// Tytuł strony przedmiotu: „Nie ogarniam …”
+const CO = {geo:['geografii','geography'], bio:['biologii','biology'], prz:['przyrody','science']};
+const DZIAL = {w:['Narzędzia','Tools'], g:['Gry','Games'], k:['Generatory kart pracy','Worksheet generators'], c:['Konkurs','Contest']};
+const HINT = {
+  w:{geo:['Mapy, państwa, kontynenty i inne rzeczy, które trzeba umieć, żeby nie pomylić Australii z Austrią.','Maps, countries, continents, and other things you should probably know before accidentally booking a flight to Austria instead of Australia.'],
+     bio:['Życie na Ziemi to nie tylko ludzie, koty i dziwne rzeczy znalezione pod kamieniem.','Life on Earth is more than humans, cats, and weird stuff you find under a rock.'],
+     prz:['Narzędzia dla klas 4–6 ułożone według działów podstawy programowej. Część pochodzi z geografii i biologii, więc ma też trudniejsze fragmenty. Liczby to numery wymagań z podstawy z 2026 roku.','Tools for grades 4–6, arranged by topic in the Polish science curriculum. Some come from geography and biology, so they include harder parts too. The numbers are requirement numbers from the 2026 curriculum.']},
+  g:['Punkty, rekordy i polowanie na ćmy. Przy okazji czegoś się nauczysz.','Points, records and moth hunting. You will learn something along the way.'],
+  k:['Dla nauczycieli: kartkówki i karty pracy do pobrania w Wordzie albo do wydruku, z kluczem odpowiedzi.','For teachers: quizzes and worksheets to download as Word files or print, with answer keys.'],
+  c:['Zadania z konkursów przedmiotowych dla szkół podstawowych województwa mazowieckiego.',''],
+};
+const T = {
+  pl:{gen:'generator',game:'gra',geo:'geografia',bio:'biologia',prz:'przyroda',go:'Uruchom narzędzie',goK:'Ułóż kartę pracy',goC:'Losuj zadania',clear:'Wyczyść',none:'Nic tu nie pasuje.',ask:'Napisz, czego brakuje',only:'tylko po polsku',inside:'Co w środku',hide:'Zwiń'},
+  en:{gen:'generator',game:'game',geo:'geography',bio:'biology',prz:'science',go:'Open the tool',goK:'Make a worksheet',goC:'',clear:'Clear',none:'Nothing matches here.',ask:'Tell me what’s missing',only:'Polish only',inside:'What’s inside',hide:'Hide'},
+};
 const $ = s => document.querySelector(s);
-let L = document.documentElement.lang === 'en' ? 'en' : 'pl';
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const save = (k, v) => { try { sessionStorage.setItem(k, v); } catch(e) {} };
+const load = k => { try { return sessionStorage.getItem(k); } catch(e) { return null; } };
+let L = document.documentElement.lang === 'en' ? 'en' : 'pl', mode = 'w', subj = 'all', open = null;
+const li = () => L === 'en' ? 1 : 0;
+const modesNow = () => Object.keys(MODES).filter(m => MODES[m][L]);
 
-function renderLists(){
-  document.querySelectorAll('.tools[data-subject]').forEach(ul => {
-    ul.innerHTML = '';
-    TOOLS.filter(t => t.s === ul.dataset.subject && !t.g === !ul.dataset.gen && !t.solo && !t.gra).forEach(t => {
-      const li = document.createElement('li'), b = document.createElement('button');
-      b.type = 'button'; b.dataset.tool = t.id;
-      b.textContent = t[L][0];
-      if (t.lang !== 'full') { const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = L === 'en' ? 'PL only' : 'tylko PL'; b.append(tag); }
-      li.append(b); ul.append(li);
-    });
-  });
-}
-
-function renderPrzyroda(){
-  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
-  const cols = [el('div'), el('div')];
-  PRZYRODA.forEach((g, i) => {
-    const box = el('section', 'subj'), ul = el('ul', 'tools');
-    g.items.forEach(([id, nr, pl, en]) => {
-      const t = TOOLS.find(x => x.id === id), li = el('li'), b = el('button'), n = el('span', '', t[L][0]);
-      b.type = 'button'; b.dataset.tool = id; n.append(el('small', '', L === 'pl' ? pl : en)); b.append(n, el('span', 'tag', nr)); li.append(b); ul.append(li);
-    });
-    box.append(el('h3', '', g[L]), ul); box.style.order = i; cols[g.pl === 'Planeta Ziemia' ? 1 : 0].append(box);
-  });
-  $('#przList').replaceChildren(...cols);
-}
-
-function renderGames(){
-  $('#gameList').replaceChildren(...TOOLS.filter(t => t.gra).map(t => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'contest-btn'; b.dataset.tool = t.id;
-    const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = txt; return e; };
-    const ic = el('span', 'contest-ic', t.ic), tx = el('span', 'contest-tx', ''); ic.setAttribute('aria-hidden', 'true');
-    tx.append(el('small', '', UI[L][t.s]), el('b', '', t[L][0]), el('span', '', t[L][1]));
-    b.append(ic, tx); return b;
-  }));
-}
-
-// Zakładki Narzędzia / Przyroda / Gry: adresy #przyroda i #gry prowadzą prosto do nich, a wybór pamiętamy do zamknięcia karty (powrót z gry)
-let view = 'narzedzia';
-const viewHash = () => view === 'narzedzia' ? '' : '#' + view;
-const homeUrl = () => location.pathname + location.search + viewHash();
-function showPanels(){
-  const s = !!$('#toolSearch').value.trim();
-  $('#views').hidden = s;
-  $('#p-narzedzia').hidden = !s && view !== 'narzedzia';
-  $('#p-przyroda').hidden = s ? !$('#przList li:not([hidden])') : view !== 'przyroda';
-  $('#p-gry').hidden = s ? !$('#gameList .contest-btn:not([hidden])') : view !== 'gry';
-}
-function setView(v){
-  view = v;
-  document.querySelectorAll('[data-view]').forEach(b => { const on = b.dataset.view === v; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
-  try { sessionStorage.setItem('zunZakladka', v); } catch(e) {}
-  showPanels();
-}
-$('#views').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) { setView(b.dataset.view); history.replaceState(null, '', homeUrl()); } });
-$('#views').addEventListener('keydown', e => {
-  if (!/^Arrow(Left|Right)$/.test(e.key)) return;
-  const all = [...document.querySelectorAll('[data-view]')], i = all.findIndex(b => b.dataset.view === view);
-  const b = all[(i + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length]; b.click(); b.focus();
-});
-addEventListener('hashchange', () => { if (/^#(gry|przyroda)$/.test(location.hash)) setView(location.hash.slice(1)); });
-
-// Wyszukiwarka: dopasowuje nazwę, opis i listę „co w środku” w obu językach, bez polskich znaków
 const norm = x => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
-const tokens = t => norm([t.pl, t.en].flatMap(([n, d, it]) => [n, d, ...it]).join(' ')).split(/[^a-z0-9]+/);
-function applySearch(){
-  // końcówki odcięte, żeby odmiana nie przeszkadzała: „pogoda” znajdzie „Mapę pogody”
-  const words = norm($('#toolSearch').value).split(/[^a-z0-9]+/).filter(Boolean).map(w => w.length > 5 ? w.slice(0, -2) : w.length === 5 ? w.slice(0, -1) : w);
-  // każde wpisane słowo musi zaczynać jakieś słowo w opisie: „dna” znajdzie DNA, ale nie „jedna”
-  const hit = t => { const tk = tokens(t); return words.every(w => tk.some(x => x.startsWith(w))); };
-  let n = 0;
-  document.querySelectorAll('.tools[data-subject]').forEach(ul => {
-    ul.querySelector('.none')?.remove();
-    let shown = 0;
-    ul.querySelectorAll('li').forEach(li => { const ok = hit(TOOLS.find(t => t.id === li.firstChild.dataset.tool)); li.hidden = !ok; shown += ok; });
-    n += shown;
-    if (!shown && words.length) { const p = document.createElement('li'); p.className = 'none'; p.textContent = UI[L].none; ul.append(p); }
-  });
-  // w zakładce Przyroda narzędzia z geografii i biologii są powtórzone, więc w wynikach zostają tylko te, których nie ma wyżej
-  document.querySelectorAll('#przList .subj').forEach(box => {
-    let shown = 0;
-    box.querySelectorAll('li').forEach(li => { const t = TOOLS.find(t => t.id === li.firstChild.dataset.tool), ok = !words.length || (t.s === 'prz' && hit(t)); li.hidden = !ok; shown += ok; });
-    box.hidden = !shown; if (words.length) n += shown;
-  });
-  document.querySelectorAll('.contest-btn').forEach(b => { const t = TOOLS.find(t => t.id === b.dataset.tool), ok = hit(t); b.hidden = !ok; if (ok && (t.gra || L === 'pl')) n++; });
-  showPanels();
-  $('#searchInfo').textContent = words.length ? UI[L].found(n) : '';
+const TOK = {};
+TOOLS.forEach(t => TOK[t.id] = norm([...[t.pl, t.en].flatMap(([n, d, it]) => [n, d, ...it]), ...ZDANIA[t.m][t.id]].join(' ')).split(/[^a-z0-9]+/));
+// końcówki odcięte, żeby odmiana nie przeszkadzała: „pogoda” znajdzie „Mapę pogody”
+const words = () => norm($('#q').value).split(/[^a-z0-9]+/).filter(Boolean).map(w => w.length > 5 ? w.slice(0, -2) : w.length === 5 ? w.slice(0, -1) : w);
+const inSubj = t => subj === 'all' || (RODZAJ[subj] ? t.m === RODZAJ[subj] : subj === 'prz' ? PRZ.has(t.id) : t.s === subj);
+const href = t => t.file + '?lang=' + L + (t.q || '') + (t.g ? '&tryb=generator' : '');
+
+function row(t){
+  const box = el('article', 'i ' + t.s), h = el('h2'), b = el('button'), on = open === t.id;
+  box.id = 'n-' + t.id; b.type = 'button'; b.dataset.id = t.id; b.setAttribute('aria-expanded', on);
+  b.append(el('span', 's', ZDANIA[t.m][t.id][li()]), ' ');
+  const p = PRZ.get(t.id), u = T[L];
+  const sm = el('small', '', t[L][0] + ', ' + u[t.s] + (t.lang !== 'full' && L === 'en' ? ' (' + u.only + ')' : ''));
+  b.append(sm);
+  if (subj === 'prz' && p) b.append(el('small', 'use', (L === 'en' ? p[3] : p[2]) + ' (' + p[1] + ')'));
+  h.append(b); box.append(h);
+  if (on) {
+    const d = el('div', 'd'), ul = el('ul'), a = el('a', 'go', goLabel(t)), acts = el('div', 'acts'), rep = el('button', 'lnk', UI[L].report);
+    t[L][2].forEach(x => ul.append(el('li', '', x)));
+    a.href = href(t); rep.type = 'button'; rep.dataset.reportTool = t.id;
+    acts.append(a, rep); d.append(el('p', '', t[L][1]), ul, acts); box.append(d);
+  }
+  return box;
 }
-$('#toolSearch').addEventListener('input', applySearch);
+
+// ten sam kafelek jest zawsze przycięty tak samo: odchyłka nożyczek zależy od id
+function scissors(id){
+  let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const k = () => { h = (h * 1103515245 + 12345) >>> 0; return 6 + (h >>> 16) % 5; };
+  return `${k()}px ${k()}px,calc(100% - ${k()}px) ${k()}px,calc(100% - ${k()}px) calc(100% - ${k()}px),${k()}px calc(100% - ${k()}px)`;
+}
+function note(t){
+  const u = T[L], on = open === t.id, p = subj === 'prz' && PRZ.get(t.id), own = SCIAGI[t.id] || [], ico = IKONY[t.id] || IKONY[t.id.replace('gen-', '')];
+  const box = el('article', 'n ' + t.s + (t[L][0].length > 26 ? ' wide' : '') + (on ? ' on' : '')), sign = el('div', 'ik'), h = el('h2'), a = el('a', '', t[L][0]), b = el('button', 'in', on ? u.hide : u.inside);
+  box.id = 'n-' + t.id; box.style.setProperty('--cut', scissors(t.id)); sign.setAttribute('aria-hidden', 'true');
+  if (ico) sign.innerHTML = '<svg viewBox="0 0 100 100">' + ico + '</svg>';
+  a.href = href(t); h.append(a);
+  const txt = p ? (L === 'en' ? p[3] : p[2]) + ' (' + p[1] + ')' : own[li()] || t[L][1].match(/^.*?[.?!](?= |$)/)[0];
+  b.type = 'button'; b.dataset.id = t.id; b.setAttribute('aria-expanded', on); b.setAttribute('aria-label', b.textContent + ': ' + t[L][0]);
+  box.append(sign, h, el('p', '', txt[0].toUpperCase() + txt.slice(1)));
+  if (on) {
+    const d = el('div', 'd'), ul = el('ul'), acts = el('div', 'acts'), go = el('a', 'go', goLabel(t)), rep = el('button', 'lnk', UI[L].report);
+    t[L][2].forEach(x => ul.append(el('li', '', x)));
+    go.href = href(t); rep.type = 'button'; rep.dataset.reportTool = t.id;
+    acts.append(go, rep); d.append(ul, acts); box.append(d);
+  }
+  box.append(b); return box;
+}
+const goLabel = t => t.m === 'g' ? (L === 'en' ? 'Play' : 'Zagraj') : t.m === 'k' ? T[L].goK : t.m === 'c' ? T[L].goC : T[L].go;
+
+function render(){
+  const ws = words(), s = ws.length > 0, out = [];
+  $('#modes').replaceChildren(...modesNow().map(m => { const b = el('button', '', MODES[m][L][0]); b.type = 'button'; b.dataset.mode = m; b.setAttribute('aria-pressed', m === mode); return b; }));
+  const M = MODES[mode], B = $('#big'), html = M[L][1].replace(/<br>/g, ' <br>');
+  if (B.dataset.t !== html) { B.innerHTML = html; if (B.dataset.t) { B.classList.remove('swap'); void B.offsetWidth; B.classList.add('swap'); } B.dataset.t = html; }
+  B.classList.toggle('three', mode === 'c'); B.style.setProperty('--fw', M.fw); B.style.setProperty('--fm', M.fm);
+  const tiles = subj !== 'all'; document.body.classList.toggle('notes', tiles);
+  $('#title').hidden = !tiles; $('#title').textContent = RODZAJ[subj] ? MODES[RODZAJ[subj]][L][0] : tiles ? (L === 'en' ? 'I don’t get ' : 'Nie ogarniam ') + CO[subj][li()] : '';
+  const put = ts => { if (tiles) { const g = el('div', 'gr'); g.append(...ts.map(note)); out.push(g); } else out.push(...ts.map(row)); };
+  const head = x => out.push(el('h2', 'gh' + (tiles ? ' on-wall' : ''), x));
+  $('#subj').replaceChildren(...Object.keys(SUBJ).filter(() => mode !== 'c').map(k => { const b = el('button', '', SUBJ[k][li()]); b.type = 'button'; b.dataset.subj = k; b.setAttribute('aria-pressed', k === subj); return b; }));
+  const hv = HINT[subj === 'all' ? mode : RODZAJ[subj] || 'w'], ht = Array.isArray(hv) ? hv : hv[subj];
+  $('#hint').hidden = s || !ht; $('#hint').textContent = ht ? ht[li()] : '';
+  let n = 0;
+  if (s) {
+    // szukamy we wszystkich działach; wyniki z innych działów mają nagłówek, żeby zdanie nadal miało sens
+    [mode, ...modesNow().filter(m => m !== mode)].forEach(m => {
+      const hits = Object.keys(ZDANIA[m]).map(id => BY[id]).filter(t => t && inSubj(t) && ws.every(w => TOK[t.id].some(x => x.startsWith(w))));
+      if (hits.length && (tiles || m !== mode)) head(tiles ? DZIAL[m][li()] : MODES[m][L][1].replace(/<br>/g, ' ').replace(/,$/, '') + '…');
+      if (hits.length) put(hits); n += hits.length;
+    });
+    if (!n) { const p = el('p', 'none', T[L].none + ' '), b = el('button', '', T[L].ask); b.type = 'button'; b.dataset.report = ''; p.append(b); out.push(p); }
+  } else if (subj === 'prz') {
+    // nauczyciel, który przyszedł z „Nie mam kartkówki”, widzi karty pracy na początku
+    const gs = [...PRZYRODA], hasGen = g => g.items.some(i => BY[i[0]]?.g);
+    if (mode === 'k') gs.sort((a, b) => hasGen(b) - hasGen(a));
+    gs.forEach(g => { const ts = g.items.map(i => BY[i[0]]).filter(Boolean); if (ts.length) { head(g[L]); put(ts); } });
+  } else if (RODZAJ[subj]) {
+    ['geo', 'bio', 'prz'].forEach(k => { const ts = TOOLS.filter(t => t.m === RODZAJ[subj] && t.s === k); if (ts.length) { head(SUBJ[k][li()]); put(ts); } });
+  } else if (tiles) {
+    // strona przedmiotu ma wszystko: narzędzia, gry, generatory i konkurs; zaczyna od działu, z którego ktoś przyszedł
+    [mode, ...modesNow().filter(m => m !== mode)].forEach((m, i) => {
+      const ts = Object.keys(ZDANIA[m]).map(id => BY[id]).filter(t => t && inSubj(t));
+      if (ts.length) { if (i || m !== 'w') head(DZIAL[m][li()]); put(ts); }
+    });
+  } else put(Object.keys(ZDANIA[mode]).map(id => BY[id]).filter(t => t && inSubj(t)));
+  $('#list').replaceChildren(...out);
+  $('#info').textContent = s ? UI[L].found(n) : ''; $('#clear').hidden = !$('#q').value;
+  $('#clear').textContent = T[L].clear;
+  save('zunTryb', mode); save('zunPrzedmiot', subj);
+}
+const PH = {geo:'geografia', bio:'biologia', prz:'przyroda', gry:'gry', gen:'generatory'};
+const home = () => location.pathname + (open ? '#' + open : PH[subj] ? '#' + PH[subj] : MODES[mode].hash ? '#' + MODES[mode].hash : '');
+const url = () => history.replaceState(null, '', home());
+
+function toggle(id, focus){
+  const y0 = $('#n-' + CSS.escape(id))?.getBoundingClientRect().top;
+  open = open === id ? null : id;
+  render(); url();
+  const r = $('#n-' + CSS.escape(id)); if (!r) return;
+  if (focus) r.querySelector('button').focus({preventScroll:true});
+  // zamknięcie opisu wyżej nie może przesunąć klikniętego wiersza spod palca
+  if (y0 != null) scrollBy(0, r.getBoundingClientRect().top - y0);
+}
+function toList(){ const t = $('.r').getBoundingClientRect().top + scrollY; if (matchMedia('(min-width:761px)').matches) scrollTo(0, 0); else if (scrollY > t) scrollTo(0, t); }
+// Przejście: arkusz spycha lewy panel poza ekran, kurczy się do siatki i pęka na kafelki; z powrotem odwrotnie
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), wait = ms => new Promise(ok => setTimeout(ok, ms));
+const EASE = {duration:440, easing:'cubic-bezier(.7,0,.2,1)', fill:'both'};
+let turn = 0, running = [];
+function box(sel, pad = 0){
+  const g = [...document.querySelectorAll(sel)].map(x => x.getBoundingClientRect());
+  return g.length ? {t:g[0].top - pad, l:g[0].left - pad, r:g[0].right + pad, b:g.at(-1).bottom + pad} : null;
+}
+function stop(){
+  turn++; running.forEach(a => a.cancel()); running = [];
+  document.querySelectorAll('.sheet').forEach(x => x.remove()); document.body.classList.remove('moving'); $('#list').className = '';
+  return turn;
+}
+function stagger(sel, from, step, max){ const x0 = innerWidth * (subj === 'all' ? .44 : 0); document.querySelectorAll(sel).forEach(n => { const r = n.getBoundingClientRect(); n.style.setProperty('--t', Math.round(from + Math.min(max, Math.max(0, r.top) * step + Math.max(0, r.left - x0) * step)) + 'ms'); }); }
+async function switchSubj(k){
+  const was = subj !== 'all', now = k !== 'all', list = $('#list'), me = stop();
+  const go = () => { subj = k; open = null; render(); url(); if (was !== now) scrollTo(0, 0); else toList(); $(`[data-subj=${k}]`)?.focus({preventScroll:true}); };
+  if (k === subj || calm.matches) return go();
+  document.querySelectorAll('[data-subj]').forEach(b => b.setAttribute('aria-pressed', b.dataset.subj === k));
+  list.className = was ? 'join' : 'out';
+  await wait(was ? 200 : 140); if (me !== turn) return;
+  list.className = '';
+  if (was && now) { go(); stagger('.n,.on-wall', 0, .22, 380); list.className = 'cut'; await wait(1000); if (me === turn) list.className = ''; return; }
+
+  const wide = matchMedia('(min-width:761px)').matches, L0 = $('.l'), R = $('.r'), run = (n, a, b) => { const an = n.animate([a, b], EASE); running.push(an); return an; };
+  const from = now ? box('.r') : box('.gr', 6), oldTop = R.getBoundingClientRect().top;
+  document.body.classList.add('moving'); go();
+  const to = now ? box('.gr', 6) : box('.r'), sheet = el('div', 'sheet'), H = document.documentElement.scrollHeight, W = document.documentElement.clientWidth;
+  const clip = b => ({clipPath:`inset(${b.t}px ${W - b.r}px ${H - b.b}px ${b.l}px)`});
+  sheet.style.height = H + 'px'; document.body.append(sheet);
+  if (from && to) run(sheet, clip(from), clip(to));
+  if (wide) run(L0, {transform:now ? 'none' : 'translateX(-100%)'}, {transform:now ? 'translateX(-100%)' : 'none'});
+  else {
+    // na telefonie panel jest nad listą, więc oba kawałki jadą razem w górę albo w dół
+    const h = L0.offsetHeight, y = now ? oldTop - h : -h, z = now ? -h : 0;
+    run(L0, {transform:`translateY(${y}px)`}, {transform:`translateY(${z}px)`});
+    ['.top', '.q', '#title', '#hint'].forEach(s => run($(s), {transform:`translateY(${now ? oldTop : -h}px)`}, {transform:'none'}));
+  }
+  if (now) { stagger('.n,.on-wall', 390, .22, 380); list.className = 'cut'; } else { stagger('.i', 260, .22, 260); list.className = 'in-list'; }
+  await wait(EASE.duration); if (me !== turn) return;
+  if (now) { const f = sheet.animate([{opacity:1}, {opacity:0}], {duration:90, fill:'both'}); running.push(f); await wait(90); if (me !== turn) return; }
+  sheet.remove(); document.body.classList.remove('moving'); running.forEach(a => a.cancel()); running = [];
+  await wait(900); if (me === turn) list.className = '';
+}
+function setMode(m, f){ if (!MODES[m][L]) m = 'w'; mode = m; open = null; if (m === 'c') subj = 'all'; stop(); $('#q').value = ''; render(); url(); toList(); if (f) $(`[data-mode=${m}]`).focus({preventScroll:true}); }
+function show(id){
+  const t = BY[id]; if (!t || !MODES[t.m][L]) return false;
+  mode = t.m; $('#q').value = ''; if (!inSubj(t)) subj = 'all'; open = id; render();
+  requestAnimationFrame(() => $('#n-' + CSS.escape(id)).scrollIntoView({block:'start'}));
+  return true;
+}
 
 function setLang(l){
-  L = l;
-  document.documentElement.lang = l;
-  document.title = UI[l].title;
-  document.querySelectorAll('.langsw button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l));
+  L = l; document.documentElement.lang = l; document.title = UI[l].title;
   try { localStorage.setItem('siteLang', l); } catch(e) {}
-  renderLists();
-  renderGames();
-  renderPrzyroda();
-  $('#toolSearch').placeholder = UI[l].searchPh;
-  applySearch();
-  renderReportTools();
-  $('#repText').placeholder = UI[l].repPh;
-  $('#repLang').value = l;
+  if (!MODES[mode][L]) { mode = 'w'; open = null; }
+  $('#q').placeholder = UI[l].searchPh; $('#q').setAttribute('aria-label', l === 'en' ? 'Search tools' : 'Szukaj narzędzia');
+  $('#langBtn').textContent = l === 'en' ? 'Polski' : 'English'; $('#langBtn').lang = l === 'en' ? 'pl' : 'en';
+  render(); reportTools(); $('#repText').placeholder = UI[l].repPh; $('#repLang').value = l; theme();
 }
-
-// Lista narzędzi w formularzu: wartość zawsze po polsku (dla autora), napis w bieżącym języku.
-function renderReportTools(){
-  const sel = $('#repTool'), keep = sel.value;
-  const opt = (v, txt) => { const o = document.createElement('option'); o.value = v; o.textContent = txt; return o; };
+function reportTools(){
+  const sel = $('#repTool'), keep = sel.value, opt = (v, txt) => { const o = el('option', '', txt); o.value = v; return o; };
   sel.replaceChildren(opt('ogólnie', UI[L].general), ...TOOLS.filter((t, i, a) => !(t.solo && L === 'en') && a.findIndex(u => u.pl[0] === t.pl[0] && !u.g === !t.g) === i).map(t => t.g ? opt('Generator: ' + t.pl[0], UI[L].gen + ': ' + t[L][0]) : opt(t.pl[0], t[L][0])));
   if (keep) sel.value = keep;
 }
-
-function openReport(toolId){
-  const t = TOOLS.find(x => x.id === toolId);
-  $('#repTool').value = t ? (t.g ? 'Generator: ' : '') + t.pl[0] : 'ogólnie';
-  const m = $('#repMsg'); m.textContent = ''; m.className = 'rep-msg';
-  if ($('#dlg').open) $('#dlg').close();
-  history.replaceState(null, '', '#zglos');
-  $('#report').showModal();
-  $('#repText').focus();
+function openReport(id){
+  const t = BY[id]; $('#repTool').value = t ? (t.g ? 'Generator: ' : '') + t.pl[0] : 'ogólnie';
+  $('#repMsg').textContent = ''; $('#repMsg').className = 'rep-msg'; $('#report').showModal(); $('#repText').focus();
 }
-
 $('#repForm').addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.currentTarget, m = $('#repMsg'), send = $('#repSend');
@@ -759,57 +928,52 @@ $('#repForm').addEventListener('submit', async e => {
   send.disabled = false;
 });
 
-function openTool(id){
-  const t = TOOLS.find(x => x.id === id); if (!t) return;
-  if (!$('#toolSearch').value.trim()) setView(t.s === 'prz' || (view === 'przyroda' && PRZ_IDS.has(id)) ? 'przyroda' : t.gra ? 'gry' : 'narzedzia');
-  const [name, desc, items] = t[L], u = UI[L];
-  $('#dlgImg').src = IMG[t.s];
-  $('#dlgSubj').textContent = (t.g ? u.gen + ' · ' : t.gra ? u.game + ' · ' : '') + u[t.s];
-  $('#dlgTitle').textContent = name;
-  $('#dlgDesc').textContent = desc;
-  $('#dlgInside').textContent = u.inside;
-  $('#dlgList').replaceChildren(...items.map(x => { const li = document.createElement('li'); li.textContent = x; return li; }));
-  $('#dlgLang').textContent = u[t.lang];
-  $('#dlgClose').textContent = u.close;
-  $('#dlgReport').textContent = u.report;
-  $('#dlgReport').dataset.reportTool = id;
-  $('#dlgGo').textContent = t.gra ? u.play : u.go;
-  $('#dlgGo').href = t.file + '?lang=' + L + (t.q || '') + (t.g ? '&tryb=generator' : '');
-  history.replaceState(null, '', '#' + id);
-  $('#dlg').showModal();
-}
-
 document.addEventListener('click', e => {
-  const sw = e.target.closest('[data-set]'); if (sw) return setLang(sw.dataset.set);
-  const tb = e.target.closest('[data-tool]'); if (tb) return openTool(tb.dataset.tool);
-  if (e.target.closest('[data-about]')) { history.replaceState(null, '', '#o-autorze'); return $('#about').showModal(); }
-  if (e.target.closest('[data-close-about]')) return $('#about').close();
-  const rb = e.target.closest('[data-report],[data-report-tool]'); if (rb) return openReport(rb.dataset.reportTool);
-  if (e.target.closest('[data-close-report]')) return $('#report').close();
+  const c = s => e.target.closest(s); let x;
+  if (x = c('[data-id]')) return toggle(x.dataset.id, true);
+  if (x = c('[data-mode]')) return setMode(x.dataset.mode, true);
+  if (x = c('[data-subj]')) return switchSubj(x.dataset.subj);
+  if (c('[data-about]')) return $('#about').showModal();
+  if (c('[data-close-about]')) return $('#about').close();
+  if (c('[data-close-report]')) return $('#report').close();
+  if (x = c('[data-report],[data-report-tool]')) return openReport(x.dataset.reportTool);
 });
-$('#report').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
-$('#report').addEventListener('close', () => history.replaceState(null, '', location.pathname + viewHash()));
-$('#about').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
-$('#about').addEventListener('close', () => history.replaceState(null, '', homeUrl()));
-$('#dlgClose').onclick = () => $('#dlg').close();
-$('#dlg').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
-$('#dlg').addEventListener('close', () => history.replaceState(null, '', homeUrl()));
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+$('#brand').addEventListener('click', e => { e.preventDefault(); $('#q').value = ''; if (subj !== 'all') { mode = 'w'; return switchSubj('all'); } setMode('w'); scrollTo(0, 0); });
+$('#q').addEventListener('input', () => { open = null; if (words().length === 0) $('#q').value = $('#q').value.trimStart(); render(); url(); if ($('.q').getBoundingClientRect().top <= 0) scrollTo(0, $('.top').getBoundingClientRect().bottom + scrollY); });
+$('#q').addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); $('#clear').click(); } });
+$('#clear').addEventListener('click', () => { $('#q').value = ''; render(); $('#q').focus(); });
+$('#langBtn').addEventListener('click', () => setLang(L === 'en' ? 'pl' : 'en'));
 
+const mq = matchMedia('(prefers-color-scheme: dark)'), dark = () => { const t = document.documentElement.getAttribute('data-theme'); return t ? t === 'dark' : mq.matches; };
+function theme(){
+  const d = dark(), b = $('#themeBtn');
+  b.innerHTML = d ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+  b.title = L === 'en' ? (d ? 'Light mode' : 'Dark mode') : (d ? 'Tryb jasny' : 'Tryb ciemny'); b.setAttribute('aria-label', b.title);
+}
+$('#themeBtn').addEventListener('click', () => { const m = dark() ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', m); try { localStorage.setItem('zunMotyw', m); } catch(e) {} theme(); });
+mq.addEventListener('change', theme);
+
+// powrót z narzędzia: ten sam dział i przedmiot co przed wyjściem
+if (MODES[load('zunTryb')]) mode = load('zunTryb');
+if (SUBJ[load('zunPrzedmiot')]) subj = load('zunPrzedmiot');
+function fromHash(){
+  const h = decodeURIComponent(location.hash.slice(1)); if (!h) return;
+  const ph = Object.keys(PH).find(k => PH[k] === h); if (ph) { mode = 'w'; subj = ph; open = null; return render(); }
+  const m = Object.keys(MODES).find(k => MODES[k].hash === h);
+  if (m) return setMode(m);
+  if (h === 'zglos') return openReport();
+  if (h === 'o-autorze') return $('#about').showModal();
+  show(h);
+}
 setLang(L);
-let lastView = null; try { lastView = sessionStorage.getItem('zunZakladka'); } catch(e) {}
-const wanted = [location.hash.slice(1), lastView].find(v => v === 'gry' || v === 'przyroda');
-if (wanted) setView(wanted);
-// ?zglos=geografia/poziomice – link „Zgłoś błąd” z wnętrza narzędzia
-const fromTool = new URLSearchParams(location.search).get('zglos');
-// tryb generatora i część pliku (?czesc=, ?przedmiot=, ?tab=gra) wskazują właściwą pozycję, gdy kilka narzędzi dzieli jeden plik
-const rp = new URLSearchParams(location.search), rq = ['czesc','przedmiot','tab'].filter(k => rp.get(k)).map(k => '&' + k + '=' + rp.get(k)).join('');
-const fromList = TOOLS.filter(t => t.file === fromTool + '.html');
-if (fromTool !== null) openReport((fromList.find(t => !t.g === (rp.get('tryb') !== 'generator') && (t.q || '') === rq) || fromList.find(t => !t.g) || {}).id);
-else if (location.hash === '#zglos') openReport();
-else if (location.hash === '#o-autorze') $('#about').showModal();
-else if (location.hash) openTool(location.hash.slice(1));
+const rp = new URLSearchParams(location.search), from = rp.get('zglos');
+if (from !== null) {
+  const rq = ['czesc','przedmiot','tab'].filter(k => rp.get(k)).map(k => '&' + k + '=' + rp.get(k)).join(''), fl = TOOLS.filter(t => t.file === from + '.html');
+  openReport((fl.find(t => !t.g === (rp.get('tryb') !== 'generator') && (t.q || '') === rq) || fl.find(t => !t.g) || {}).id);
+} else fromHash();
+addEventListener('hashchange', fromHash);
 </script>
 <!--stats--><script>window.goatcounter={path:function(){return location.pathname.replace(/index\.html$/,"")}}</script><script data-goatcounter="https://zun.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!--stats-->
-<script>/* przełącznik jasny/ciemny – ten sam klucz zunMotyw co w pasku narzędzi */(function(){var b=document.getElementById('themeBtn'),h=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');function dk(){var t=h.getAttribute('data-theme');return t?t==='dark':mq.matches}function th(){var d=dk(),e=h.lang==='en',l=d?(e?'Light mode':'Tryb jasny'):(e?'Dark mode':'Tryb ciemny');b.innerHTML=(d?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>')+'<span class="tt"></span>';b.lastChild.textContent=l;b.title=d?(e?'Switch to light mode':'Przełącz na tryb jasny'):(e?'Switch to dark mode':'Przełącz na tryb ciemny');b.setAttribute('aria-label',b.title)}b.onclick=function(){var m=dk()?'light':'dark';h.setAttribute('data-theme',m);try{localStorage.setItem('zunMotyw',m)}catch(e){}th()};try{mq.addEventListener('change',th)}catch(e){}new MutationObserver(th).observe(h,{attributes:true,attributeFilter:['lang']});th()})();</script>
 </body>
 </html>
