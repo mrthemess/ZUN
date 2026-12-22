@@ -162,42 +162,42 @@ body.notes .n .go{background:var(--ink);color:var(--bg)}
 .more ul{list-style:none;margin:0;padding:0}
 .more li a{display:inline-block;padding:6px 0}
 /* stopka: te same dwie połowy zdania co na górze strony */
-footer{position:relative;z-index:8;background:linear-gradient(90deg,var(--wall) 44%,var(--bg) 44%);padding:38px 0 44px}
-footer::before{content:'';position:absolute;left:0;bottom:100%;width:44%;height:40px;background:linear-gradient(transparent,var(--wall));pointer-events:none}
+footer{position:relative;z-index:8;background:linear-gradient(90deg,var(--wall) 44%,var(--bg) 44%);padding:26px 0 28px}
 .row{display:grid;grid-template-columns:44% 1fr;align-items:baseline;width:100%}
-.row .b,.row .k{font:800 34px/1 'Bricolage Grotesque',ZunIk,sans-serif;font-stretch:80%;letter-spacing:-.015em;white-space:nowrap;font-variant-ligatures:none}
+.row .b,.row .k{font:800 20px/1.1 'Bricolage Grotesque',ZunIk,sans-serif;font-stretch:80%;letter-spacing:-.015em;white-space:nowrap;font-variant-ligatures:none}
 .row .b{justify-self:end;padding-right:26px;color:var(--chalk)}
 .row p,.row .k{justify-self:start;margin:0 40px 0 26px;max-width:704px}
-.r1 .b{font-size:min(9.8vw - 13px,176px)}
-.r1 p{font-size:clamp(18px,1.74vw,28px);line-height:1.38;max-width:29em}
+.r1 .b{font-size:clamp(38px,4.4vw,72px)}
+.r1 p{font-size:18px;line-height:1.45;max-width:37em}
 button.row{pointer-events:none}button.row>*{pointer-events:auto}
 button.row .b{color:var(--lime)}
 .row .k{text-decoration:underline;text-decoration-thickness:.055em;text-underline-offset:.11em}
 button.row:hover .k{text-decoration-thickness:.09em}
-.ra{margin-top:30px}.ra .b,.ra .k{font-size:clamp(56px,6.95vw,132px);line-height:1.05}
-.rz{margin-top:20px}.rz .b,.rz .k{font-size:clamp(32px,3.2vw,60px);line-height:1.15}
-.r4{margin-top:22px}.rz+.r4{margin-top:48px}.r4 p{font-size:16px;line-height:1.6}
-.drzwi{position:absolute;left:27px;bottom:34px;width:44px;height:44px;display:grid;place-items:center;color:#6f7b73}
+.ra{margin-top:18px}.ra .b,.ra .k{font-size:clamp(32px,3.05vw,50px);line-height:1.1}
+.rz{margin-top:8px}.rz .b,.rz .k{font-size:clamp(22px,1.8vw,30px);line-height:1.2}
+.r4{margin-top:10px}.rz+.r4{margin-top:24px}.r4 p{font-size:15px;line-height:1.5}
+.drzwi{position:absolute;left:27px;bottom:18px;width:44px;height:44px;display:grid;place-items:center;color:#6f7b73}
 .drzwi:hover{color:var(--lime)}.drzwi:focus-visible{outline-color:var(--lime)}
 .drzwi svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (min-width:761px) and (max-width:900px){.drzwi{left:14px;bottom:4px}}
+/* stopka wypycha przypięty lewy panel w górę, zamiast go zasłaniać */
+@media (min-width:761px){body:not(.notes) :is(.l,.brand){translate:0 var(--up,0px)}}
 @media (max-width:760px){
  footer{background:var(--wall);padding:0 0 10px}
- footer::before{display:none}
  .row{display:block}
  .row .b,.row p{justify-self:auto}
- .row .b{padding:22px 18px 12px}
- .r1 .b{font-size:min(16.4vw,92px)}
+ .row .b{padding:18px 18px 10px}
+ .r1 .b{font-size:40px}
  .row p,.r1 p{margin:0;max-width:none}
- .r1 p{background:var(--bg);padding:16px 18px 26px;font-size:19px}
+ .r1 p{background:var(--bg);padding:14px 18px 20px;font-size:17px}
  button.row{display:flex;gap:.24em;align-items:baseline;padding:0 18px;color:var(--lime)}
  button.row .b,button.row .k{padding:0;margin:0;font-size:inherit}
  button.row:focus-visible,.row a:focus-visible{outline-color:var(--lime);outline-offset:-2px}
- .ra{margin-top:24px;font-size:min(16.4vw,92px)}html[lang=en] .ra{font-size:min(13.2vw,76px)}
- .rz{margin-top:8px;min-height:48px;font-size:min(8.9vw,52px)}html[lang=en] .rz{font-size:min(7.3vw,43px)}
- .rz+.r4{margin-top:22px}.r4{margin-top:0}
- .r4 .b{font-size:32px;padding:14px 18px 4px}.r4 p{color:var(--chalk);padding:0 18px 8px}
+ .ra{margin-top:16px;min-height:44px;font-size:36px}
+ .rz{margin-top:2px;min-height:44px;font-size:24px}html[lang=en] .rz{font-size:min(7.3vw,24px)}
+ .rz+.r4{margin-top:10px}.r4{margin-top:0}
+ .r4 .b{font-size:20px;padding:10px 18px 3px}.r4 p{color:var(--chalk);padding:0 18px 8px}
  .drzwi{position:relative;left:auto;bottom:auto;margin:2px 0 0 9px}
 }
 
@@ -931,6 +931,9 @@ function toggle(id, focus){
   // zamknięcie opisu wyżej nie może przesunąć klikniętego wiersza spod palca
   if (y0 != null) scrollBy(0, r.getBoundingClientRect().top - y0);
 }
+// Lewy panel jest przypięty do ekranu; gdy wjeżdża stopka, odsuwa się przed nią w górę
+function lift(){ document.body.style.setProperty('--up', Math.min(0, $('footer').getBoundingClientRect().top - document.documentElement.clientHeight) + 'px'); }
+addEventListener('scroll', lift, {passive:true}); addEventListener('resize', lift); new ResizeObserver(lift).observe(document.body);
 function toList(){ const t = $('.r').getBoundingClientRect().top + scrollY; if (matchMedia('(min-width:761px)').matches) scrollTo(0, 0); else if (scrollY > t) scrollTo(0, t); }
 // Przejście: arkusz spycha lewy panel poza ekran, kurczy się do siatki i pęka na kafelki; z powrotem odwrotnie
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), wait = ms => new Promise(ok => setTimeout(ok, ms));
