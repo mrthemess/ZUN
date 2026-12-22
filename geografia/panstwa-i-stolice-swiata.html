@@ -337,7 +337,7 @@ function rama(t){
   if(rama.t&&t-rama.t<200&&(lot||kreci())){czasy.push(t-rama.t);if(czasy.length>40){const m=czasy.sort((a,b)=>a-b)[20];czasy=[];if(m>30&&jakosc>.55){jakosc*=.75;const w=cam;rozmiar();cam=w;}}}
   rama.t=t;
   if(lot){const u=clamp((t-(lot.t0??=t))/lot.ms,0,1),e=u<.5?4*u**3:1-(-2*u+2)**3/2,a=lot.a,b=lot.b;cam={lon:a.lon+lot.dl*e,lat:a.lat+(b.lat-a.lat)*e,r:Math.exp(Math.log(a.r)+(Math.log(b.r)-Math.log(a.r))*e-lot.g*Math.sin(Math.PI*e)),ins:a.ins+(b.ins-a.ins)*e};ruch=true;if(u>=1){cam={...b};const f=lot.f;lot=null;ruch=false;brudne=true;f&&f();}}
-  else if(kreci()){cam.lon+=dt*5;ruch=true;}
+  else if(kreci()){cam.lon-=dt*5;ruch=true;}
   if(cam.lon>180)cam.lon-=360;if(cam.lon<-180)cam.lon+=360;
   const pal=PT.size>0||t-ostRuch<140;rysuj(ruch||pal);brudne=false;
   if(ruch||lot||pal||FX.length||kreci()||znaki().some(m=>m.puls||(m.t0&&t-m.t0<320)))tick();else rama.t=0;

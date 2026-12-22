@@ -892,7 +892,7 @@ SCN.plyty={zoom:true,stan:st,opis:['Globus z granicami płyt litosfery i trzęsi
      if(g.k==='c'&&g.s){let ost=null,l=0;cx.fillStyle=BK.c;for(const v of g.o){const p=ekran(v);if(p.z<=.05){ost=null;continue;}if(ost){const dx=p.x-ost.x,dy=p.y-ost.y,L=Math.hypot(dx,dy);l+=L;if(l>26&&L>1){l=0;const a=dx/L,b=dy/L,X=(p.x+ost.x)/2,Y=(p.y+ost.y)/2;cx.beginPath();cx.moveTo(X-a*6,Y-b*6);cx.lineTo(X+a*6,Y+b*6);cx.lineTo(X-b*g.s*10*-1*-1,Y+a*g.s*10*-1*-1);cx.closePath();cx.fill();}}ost=p;}}}},
    przod:st.u?null:przod};
   if(st.u<.5&&!(GL&&GL.ok())||st.u<=.1)kula(wa);if(st.u>0){rozwin();przod();gora();}
-  if(!r&&!ciag&&!st.stop&&!PRZEJ&&!st.fl)cam.lon+=dt*1.5;},
+  if(!r&&!ciag&&!st.stop&&!PRZEJ&&!st.fl)cam.lon-=dt*1.5;},
  traf(x,y,palec){let n=null,b=1;const pl=palec?17:11,pr=(q,r)=>{const p=gdz(q.v);if(p.z<.04)return;const d=Math.hypot(p.x-x,p.y-y)/(r+pl);if(d<b){b=d;n=q;}};if(st.big)HI.forEach(w=>pr(w,11));if(st.w)WU.forEach(w=>pr(w,9));if(st.q)lista.forEach(q=>pr(q,prom(q)));if(n)return n;
   let m=palec?16:9;for(const g of G2){if(g.k!=='u'&&!st[g.k])continue;let a=null;for(const v of g.o){const p=gdz(v);if(p.z<.05){a=null;continue;}if(a&&Math.abs(p.x-a.x)<200){const dx=p.x-a.x,dy=p.y-a.y,t=clamp(((x-a.x)*dx+(y-a.y)*dy)/(dx*dx+dy*dy||1),0,1),d=Math.hypot(a.x+dx*t-x,a.y+dy*t-y);if(d<m){m=d;n=g;}}a=p;}}return n;},
  najedz(x,y){st.h=this.traf(x,y);return !!st.h;},wyjdz(){st.h=null;},
@@ -915,7 +915,7 @@ SCN.plyty._test={gdz,G2,WU,lista:()=>lista,GL};}
 const sciany=()=>{const lo=[cam.lon-62,cam.lon+34];return lo.map((l,i)=>{const d=vec(l,0),ax=dot3(d,P.e)*P.R,ay=-dot3(d,P.u)*P.R,bx=0,by=-P.u[2]*P.R;return{l,ax,ay,bx,by,s:i?1:-1};});};
 SCN.wnetrze={zoom:false,stan:st,opis:['Przekrój Ziemi','Cross-section of the Earth'],hint:()=>tr('Kliknij warstwę. Przeciągnij, żeby obrócić.','Click a layer. Drag to rotate.'),
  wroc(){CEL={lon:20,lat:24,r:.44};},drag(dx,dy){obrot(dx,dy);cam.lat=clamp(cam.lat,-10,45);cam.r=.44;},
- rys(dt){const r=lot2(dt);if(!r&&!ciag&&!PRZEJ)cam.lon+=dt*2.5;const ins=cam.ins;if(W>=600)cam.ins+=155;
+ rys(dt){const r=lot2(dt);if(!r&&!ciag&&!PRZEJ)cam.lon-=dt*2.5;const ins=cam.ins;if(W>=600)cam.ins+=155;
   kula({ruch:true,bezGranic:true,kol:s=>s.iso==='AQ'||s.iso==='-Greenland'?'#e6ecea':'#7f9a66',przod(){const F=sciany();cx.lineJoin='round';
    for(const f of F){for(const l of LY){const q=RO[l.id],on=l.id===IL||l.id===st.h;cx.save();cx.transform(f.ax,f.ay,f.bx,f.by,P.x,P.y);cx.beginPath();cx.moveTo(0,-q);cx.arc(0,0,q,-Math.PI/2,Math.PI/2);cx.closePath();cx.restore();
       const g=cx.createRadialGradient(P.x,P.y,0,P.x,P.y,P.R*q);const k=KO[l.id];g.addColorStop(0,mix(k,'#fff6c8',l.id==='ic'?.5:.22));g.addColorStop(1,mix(k,'#101715',.12));cx.fillStyle=g;cx.fill();if(f.s>0){cx.fillStyle='rgba(16,23,21,.13)';cx.fill();}cx.strokeStyle='rgba(16,23,21,.4)';cx.lineWidth=1;cx.stroke();}
