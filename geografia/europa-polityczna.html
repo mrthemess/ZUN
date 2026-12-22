@@ -90,13 +90,89 @@ dl.facts dd small{font-weight:400;color:var(--muted)}
 .mlist p{margin:0}
 .yes{color:var(--sch);font-weight:700}.no{color:var(--muted)}
 @media (max-width:900px){.grid{grid-template-columns:1fr}aside.panel{position:static}.hr{align-items:flex-start}}
+/* ---------- gra ---------- */
+:root{--g-hud:#14204a;--g-hud2:#24336b;--g-y:#f2b705;--g-ok:#1f9d5b;--g-bad:#d43d2f;--g-dirt:#c6c8c6;--g-dirt2:#9b9e9c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g-hud:#1a2654;--g-hud2:#2d3d7c;--g-ok:#35b873;--g-bad:#e8594b;--g-dirt:#3a3f47;--g-dirt2:#565c66}}
+:root[data-theme="dark"]{--g-hud:#1a2654;--g-hud2:#2d3d7c;--g-ok:#35b873;--g-bad:#e8594b;--g-dirt:#3a3f47;--g-dirt2:#565c66}
+.gend-on #ghud{margin-top:18px}.gplay header{display:none}.gplay .wrap{padding-top:12px}
+#ghud{background:var(--g-hud);color:#fff;border-radius:16px;overflow:hidden}
+.gh-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;align-items:center;padding:14px 22px 14px}
+.gq{min-width:0}.gq p{margin:0;font-size:1.08rem;color:#cdd6f4}
+.gq h2{margin:2px 0 0;font-size:clamp(1.7rem,4vw,3rem);font-weight:800;line-height:1.05;overflow-wrap:break-word;text-wrap:balance}
+.gq h2 em{font-style:normal;color:var(--g-y)}
+.gst{display:flex;gap:22px;align-items:flex-end;text-align:right}
+.gst div{line-height:1}.gst small{display:block;font-size:.82rem;color:#cdd6f4;margin-bottom:5px}
+.gst b{font:800 2rem/1 'Bricolage Grotesque',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.gst .hot b{color:var(--g-y)}.gst .low b{color:#ff9d92}
+.gst .bump b{display:inline-block;animation:gbump .35s}
+@keyframes gbump{40%{transform:scale(1.28)}}
+.gtrack{height:10px;background:var(--g-hud2);display:flex;gap:3px}
+.gtrack i{flex:1;background:transparent}.gtrack i.o{background:var(--g-ok)}.gtrack i.x{background:var(--g-bad)}.gtrack i.c{background:var(--g-y)}
+.gtrack u{display:block;height:100%;width:100%;background:var(--g-y);transform-origin:left}
+header>div:first-child{flex:1 1 440px}
+.gtab .grid{grid-template-columns:minmax(0,1fr) 500px}
+.gplay .grid{margin-top:12px;grid-template-columns:min(62%,max(440px,calc((100dvh - 165px)*.976))) minmax(0,1fr)}
+.gplay{--sea:#9fc4e6;--land:#fdfdfa;--ctx:#d5dbe0;--border:#5d6f88;--nato:#3566b8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gplay{--sea:#0f2647;--land:#3a475d;--ctx:#222b3a;--border:#8b9ab3;--nato:#6a9bea}}
+:root[data-theme="dark"] .gplay{--sea:#0f2647;--land:#3a475d;--ctx:#222b3a;--border:#8b9ab3;--nato:#6a9bea}
+.gplay .ct,.gplay .dot{transition:none}
+.gtab .mapbox svg{touch-action:pan-y}.gtab .mapbox.z svg{touch-action:none;cursor:grab}
+.gtab .hitdot{fill:transparent;cursor:pointer}
+#gzoom{position:absolute;right:12px;top:12px;display:grid;gap:6px}
+#gzoom button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:700 1.4rem/1 'Atkinson Hyperlegible',system-ui,sans-serif;cursor:pointer}
+#gzoom button:disabled{opacity:.45;cursor:default}
+.glab{font:700 19px 'Atkinson Hyperlegible',system-ui,sans-serif;text-anchor:middle;fill:var(--ink);stroke:var(--paper);stroke-width:5px;stroke-linejoin:round;paint-order:stroke}
+.gpts{font:800 34px 'Bricolage Grotesque',system-ui,sans-serif;text-anchor:middle;fill:var(--g-ok);stroke:var(--paper);stroke-width:7px;paint-order:stroke;animation:gup 1s ease-out both}
+@keyframes gup{from{transform:translateY(14px);opacity:0}25%{opacity:1}to{transform:translateY(-34px);opacity:0}}
+.gring{fill:none;stroke:var(--g-bad);stroke-width:3.5;transform-box:fill-box;transform-origin:center;animation:gring 1.1s ease-in-out infinite alternate}
+@keyframes gring{from{transform:scale(.88)}to{transform:scale(1.14)}}
+.gnew{animation:gnew .6s ease-out both}
+@keyframes gnew{from{fill-opacity:0}60%{fill-opacity:1}}
+/* odpowiedzi */
+.gopts{display:grid;gap:10px}
+.gopts button{font:700 1.12rem/1.2 'Atkinson Hyperlegible',system-ui,sans-serif;text-align:left;display:flex;gap:12px;align-items:center;min-height:58px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.gopts button kbd{font:700 .85rem/1 inherit;font-family:inherit;color:var(--muted);min-width:1em}
+.gopts button:not(:disabled):hover{border-color:var(--acc-t);background:var(--soft)}
+.gopts button:disabled{cursor:default;color:var(--ink)}
+.gopts button.o{background:var(--g-ok);border-color:var(--g-ok);color:#fff}.gopts button.x{background:var(--g-bad);border-color:var(--g-bad);color:#fff}
+.gopts button.o kbd,.gopts button.x kbd{color:#fff}
+:root .gopts button.o{background:#19794a;border-color:#19794a}:root .gopts button.x{background:#b8322a;border-color:#b8322a}
+.gfb{margin-top:14px;min-height:1px}.gfb h3{margin:0 0 4px;font-size:1.35rem}.gfb p{margin:0 0 6px}
+.gfb.ok h3{color:var(--sch)}.gfb.bad h3{color:var(--cand)}
+.ghint{margin:0;color:var(--muted)}
+.gbtn{font:700 1rem/1.2 'Atkinson Hyperlegible',system-ui,sans-serif;min-height:46px;padding:10px 18px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.gbtn:hover{border-color:var(--acc-t)}
+.gbtn.big{width:100%;min-height:60px;font:800 1.35rem/1 'Bricolage Grotesque',system-ui,sans-serif;background:var(--g-y);border-color:var(--g-y);color:#1b1500}
+.gbtn.big:hover{filter:brightness(1.06)}.gbtn.big:disabled{opacity:.45;cursor:default}
+.gfoot{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:14px;border-top:1.5px solid var(--line)}
+/* ustawienia */
+.gset h2{margin:0 0 4px;font-size:1.5rem}.gset h3{margin:18px 0 8px;font-size:1.05rem;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.gset h3 button{font:inherit;font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:.88rem;letter-spacing:0;border:0;background:none;color:var(--acc-t);text-decoration:underline;cursor:pointer;padding:4px}
+.gset>p{margin:0;color:var(--muted);font-size:.95rem}
+.gcats,.gseg{display:flex;flex-wrap:wrap;gap:7px}
+.gcats button,.gseg button{font:inherit;font-size:.97rem;min-height:42px;padding:6px 13px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.gcats button[aria-pressed=true],.gseg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+:root[data-theme="dark"] .gset button[aria-pressed=true]{background:#3f5cb0;border-color:#5f7fd6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gset button[aria-pressed=true]{background:#3f5cb0;border-color:#5f7fd6}}
+.gseg+.gseg{margin-top:7px}.gset .gdesc{margin-top:8px}
+.gchk{display:flex;gap:10px;align-items:center;padding:5px 0;cursor:pointer}.gchk input{width:20px;height:20px;accent-color:var(--acc);flex:none}
+.gchks{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:10px}.gset .gbtn.big{margin-top:12px}.gset .grec{margin-top:10px;text-align:center;color:var(--ink)}
+/* wynik */
+.gres{padding:20px 24px 22px}.gres p{margin:0;font-size:1.1rem;color:#cdd6f4}
+.gres h2{margin:0;font-size:clamp(2rem,6vw,4.4rem);font-weight:800;line-height:1.02}.gres h2 em{font-style:normal;color:var(--g-y)}
+.gend dl{display:grid;grid-template-columns:1fr auto;gap:6px 14px;margin:0 0 16px}.gend dt{color:var(--muted)}.gend dd{margin:0;font-weight:700}
+.gend .acts{display:grid;gap:8px}.gend h3{margin:20px 0 6px}.gend ul{margin:0;padding:0;list-style:none;max-height:300px;overflow:auto}.gend li{padding:7px 0;border-top:1.5px solid var(--line);font-size:.96rem;line-height:1.35}
+@media (max-width:900px){.gtab .grid,.gplay .grid{grid-template-columns:minmax(0,1fr)}.gplay .grid{gap:10px}.gplay .mapbox svg{height:min(56dvh,110vw)}.gplay aside.panel{padding:14px}.gplay aside.panel .gopts{grid-template-columns:1fr 1fr}
+ .gtab:not(.gplay) .grid aside{order:-1}.gplay.gpickq .mapbox svg{height:min(44dvh,110vw)}}
+@media (max-width:620px){.gh-in{grid-template-columns:1fr;padding:12px 14px}.gst{justify-content:space-between;text-align:left;order:-1}.gst b{font-size:1.35rem}.gst small{font-size:.78rem;margin-bottom:3px}.gq p{font-size:1rem}.gopts button{min-height:52px;padding:8px 10px;font-size:1rem}}
+@media (prefers-reduced-motion:reduce){.gring,.gnew,.gst .bump b{animation:none}.gpts{animation-duration:.01s;opacity:0}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header><div><h1 id="t1"></h1><p id="t2"></p></div>
 <div class="hr"><div class="lang" role="group" aria-label="Język / Language"><button data-lang="pl">PL</button><button data-lang="en">EN</button></div>
-<div class="tabs" role="tablist"><button role="tab" data-tab="info"></button><button role="tab" data-tab="mem"></button></div></div></header>
+<div class="tabs" role="tablist"><button role="tab" data-tab="info"></button><button role="tab" data-tab="mem"></button><button role="tab" data-tab="gra"></button></div></div></header>
 <div class="grid"><div class="mapbox" id="mapbox"><div id="map"></div><div class="tip" id="tip" hidden></div></div><aside class="panel" id="panel"></aside></div>
 </div>
 <script>
@@ -165,11 +241,11 @@ const DATA_DATE={pl:'lipiec 2026',en:'July 2026'};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let L='pl';try{const s=localStorage.getItem('euLang');if(s==='pl'||s==='en')L=s;}catch(e){}
-const T={pl:{t1:'Państwa Europy',t2:'Kliknij państwo na mapie, żeby poznać jego podstawowe dane, albo sprawdź, kto należy do NATO, UE, Schengen i strefy euro.',info:'Państwa',mem:'NATO, UE, Schengen, euro',
+const T={pl:{t1:'Państwa Europy',t2:'Kliknij państwo na mapie, żeby poznać jego podstawowe dane, sprawdź, kto należy do NATO, UE, Schengen i strefy euro, a potem zagraj i zobacz, ile pamiętasz.',info:'Państwa',mem:'NATO, UE, Schengen, euro',
   pick:'Wybierz państwo z listy…',hint:'Kliknij państwo na mapie albo wybierz je z listy.',full:'Pełna nazwa',cap:'Stolica',pop:'Ludność',cur:'Waluta',gov:'Ustrój',hos:'Głowa państwa',hog:'Szef rządu',
   live:'Dane aktualne: Wikidata, pobrane teraz.',off:'Dane wbudowane. Przywódców i liczbę ludności strona pobiera na żywo, gdy ma dostęp do internetu (np. po osadzeniu w Google Sites).',loading:'Pobieram najświeższe dane…',na:'dostępne online',wiki:'Wikipedia',
   what:'Co to jest?',expl:'Wyjaśnienie',more:'Więcej',less:'Mniej',mode1:'Nakładaj warstwy',mode2:'Tylko część wspólna',members:'Należą',inter:'Należą do wszystkich zaznaczonych',none:'Brak państw spełniających warunek.',memOf:'Członkostwo',state:'Stan na',click:'Kliknij państwo, żeby zobaczyć jego członkostwo.',cnt:n=>n===1?'1 państwo':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?n+' państwa':n+' państw',onmap:'na mapie'},
- en:{t1:'Countries of Europe',t2:'Click a country on the map to see its key facts, or check who belongs to NATO, the EU, Schengen and the euro area.',info:'Countries',mem:'NATO, EU, Schengen, euro',
+ en:{t1:'Countries of Europe',t2:'Click a country on the map to see its key facts, check who belongs to NATO, the EU, Schengen and the euro area, then play and see how much you remember.',info:'Countries',mem:'NATO, EU, Schengen, euro',
   pick:'Choose a country from the list…',hint:'Click a country on the map or choose it from the list.',full:'Official name',cap:'Capital',pop:'Population',cur:'Currency',gov:'Government',hos:'Head of state',hog:'Head of government',
   live:'Up-to-date data: Wikidata, loaded just now.',off:'Built-in data. Leaders and population are loaded live when the page is online (e.g. embedded in Google Sites).',loading:'Loading the latest data…',na:'available online',wiki:'Wikipedia',
   what:'What is it?',expl:'Explanation',more:'More',less:'Less',mode1:'Overlay layers',mode2:'Overlap only',members:'Members',inter:'Members of all selected',none:'No countries match.',memOf:'Membership',state:'As of',click:'Click a country to see its memberships.',cnt:n=>n===1?'1 country':n+' countries',onmap:'on the map'}};
@@ -195,7 +271,7 @@ function drawMap(){
 }
 function paint(){
   $$('#map [data-iso]').forEach(el=>el.classList.toggle('on',S.tab==='info'&&el.dataset.iso===S.sel));
-  const ov=$('#ov');if(!ov)return;let g='';
+  const ov=$('#ov');if(!ov)return;if(S.tab==='gra')return paintGame(ov);let g='';
   if(S.tab==='mem'){
     const on=Object.keys(S.lay).filter(k=>S.lay[k]);
     if(S.mode==='inter'){if(on.length){const inter=MAIN.filter(c=>on.every(k=>SETS[k].has(c.iso)));g+=inter.map(c=>`<path d="${c.d}" fill="var(--acc)" fill-opacity=".75" stroke="var(--ink)" stroke-width=".8"/>`).join('');}}
@@ -304,7 +380,7 @@ function refineLeaders(iso){
   }).catch(()=>{}).finally(()=>{delete EXACT[key];});
 }
 // ---------- panele ----------
-function header(){document.documentElement.lang=L;$('#t1').textContent=t('t1');$('#t2').textContent=t('t2');$$('[data-tab]').forEach(b=>{b.textContent=t(b.dataset.tab);b.setAttribute('aria-selected',b.dataset.tab===S.tab);});$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));$$('#map title').forEach(ti=>{const iso=ti.parentNode.dataset.iso;if(iso)ti.textContent=nameOf(iso);});}
+function header(){document.documentElement.lang=L;$('#t1').textContent=t('t1');$('#t2').textContent=t('t2');$$('[data-tab]').forEach(b=>{b.textContent=t(b.dataset.tab);b.setAttribute('aria-selected',b.dataset.tab===S.tab);});$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));$$('#map title').forEach(ti=>{const iso=ti.parentNode.dataset.iso;if(iso)ti.textContent=gPlaying()?"":nameOf(iso);});}
 function countrySelect(){const opts=MAIN.slice().sort((a,b)=>a[L].localeCompare(b[L],L));return `<select id="csel"><option value="">${t('pick')}</option>${opts.map(c=>`<option value="${c.iso}" ${c.iso===S.sel?'selected':''}>${esc(c[L])}</option>`).join('')}</select>`;}
 function memChips(iso){return `<div class="chips">${['ue','nato','schengen','euro'].concat(SETS.cand.has(iso)?['cand']:[]).map(k=>{const y=SETS[k].has(iso);return `<span class="chip ${y?'y':''}" style="${y?'background:'+(k==='nato'?'#3d6db3':LCOL[k]):''}">${y?'✓':'✕'} ${esc(k==='cand'?(L==='pl'?'Kandydat do UE':'EU candidate'):LAYERS[k][L])}</span>`;}).join('')}</div>`;}
 async function infoPanel(){
@@ -343,7 +419,7 @@ function memPanel(){
   h+=`<p class="src">${t('state')}: ${DATA_DATE[L]}</p></div>`;
   $('#panel').innerHTML=h;
 }
-function render(){header();paint();S.tab==='info'?infoPanel():memPanel();}
+function render(){header();gameFrame();paint();S.tab==='info'?infoPanel():S.tab==='gra'?gamePanel():memPanel();}
 // ---------- okno „Wyjaśnienie” dla wybranych warstw (INFO[k]) ----------
 const INFO={};
 INFO.euroout={
@@ -416,9 +492,9 @@ function openInfo(k){
 }
 // ---------- zdarzenia ----------
 const mb=$('#mapbox'),tip=$('#tip');
-mb.addEventListener('mousemove',e=>{const el=e.target.closest('[data-iso]');if(!el){tip.hidden=true;return;}const r=mb.getBoundingClientRect();tip.hidden=false;tip.textContent=nameOf(el.dataset.iso);tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px';});
+mb.addEventListener('mousemove',e=>{const el=e.target.closest('[data-iso]');if(!el||gPlaying()){tip.hidden=true;return;}const r=mb.getBoundingClientRect();tip.hidden=false;tip.textContent=nameOf(el.dataset.iso);tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px';});
 mb.addEventListener('mouseleave',()=>tip.hidden=true);
-mb.addEventListener('click',e=>{const el=e.target.closest('[data-iso]');if(!el)return;S.sel=S.sel===el.dataset.iso?null:el.dataset.iso;render();});
+mb.addEventListener('click',e=>{const el=e.target.closest('[data-iso]');if(!el)return;if(S.tab==='gra'){if(!gDrag)gClick(el.dataset.iso);return;}S.sel=S.sel===el.dataset.iso?null:el.dataset.iso;render();});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.lang){L=b.dataset.lang;try{localStorage.setItem('euLang',L);}catch(_){}fetchAll(L).catch(()=>{});render();}
   else if(b.dataset.tab){S.tab=b.dataset.tab;render();}
@@ -427,6 +503,257 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(b.dataset.def){const k=b.dataset.def;S.def[k]=S.def[k]?0:1;memPanel();}
   else if(b.dataset.more){const k=b.dataset.more;S.def[k]=S.def[k]===2?1:2;memPanel();}});
 document.addEventListener('change',e=>{if(e.target.id==='csel'){S.sel=e.target.value||null;render();}else if(e.target.dataset.lay){S.lay[e.target.dataset.lay]=e.target.checked;render();}});
+// ========== GRA ==========
+// Państwa zaczynają szare („niewiedza”). Każda dobra odpowiedź przywraca im kolor, błąd go odbiera.
+const GT={pl:{gra:'Zagraj',title:'Zutylizuj niewiedzę',intro:'Szare państwa na mapie to niewiedza. Odpowiadaj dobrze, a nabiorą kolorów.',clean:(a,b)=>`Pełny kolor: ${a} z ${b} państw.`,cleanTip:'Pełny kolor = znasz położenie, stolicę i organizacje państwa.',
+  what:'Co ćwiczysz?',all:'Zaznacz wszystko',none:'Odznacz wszystko',mode:'Rodzaj gry',how:'Jak odpowiadasz?',
+  cats:{kraj:'Państwa',stol:'Stolice',ue:'Unia Europejska',nato:'NATO',schengen:'Strefa Schengen',euro:'Strefa euro',cand:'Kandydaci do UE',euroout:'Euro poza strefą euro'},
+  modes:{round:'Runda',time:'Na czas',lives:'Trzy życia',all:'Cała mapa'},
+  desc:{round:'Określona liczba pytań, bez pośpiechu.',time:'Szybkie odpowiedzi dają więcej punktów, błąd zabiera 3 sekundy.',lives:'Grasz do trzeciego błędu. Szybkie odpowiedzi dają więcej punktów.',all:'Znajdź wszystkie państwa po kolei, a w organizacjach zaznacz komplet członków.'},
+  q:n=>n+' pytań',sec:n=>n/60+' min',ans:{mix:'Na zmianę',map:'Klikam mapę',btn:'Wybieram odpowiedź'},micro:'Z mikropaństwami (np. Watykan)',snd:'Dźwięki',start:'Start',pickOne:'Wybierz co najmniej jedną kategorię.',rec:n=>`Twój rekord w tej grze: ${n} pkt`,
+  pts:'Punkty',ser:'Mnożnik',clock:'Czas',lives:'Życia',task:'Pytanie',found:'Znalezione',
+  kKraj:'Kliknij na mapie',kStol:'Kliknij państwo, którego stolica to',pKraj:'Zaznaczone na mapie',pKrajBig:'Co to za państwo?',pStol:'Jaka jest stolica tego państwa?',yn:'Prawda czy fałsz?',yes:'Prawda',no:'Fałsz',mark:'Zaznacz na mapie 3 państwa, które',which:'Które państwo',allK:'Zaznacz wszystkie państwa, które',
+  hintMap:'Kliknij na mapie. Małe państwa łatwiej trafić po przybliżeniu (przycisk + albo dwa palce).',left:n=>`Zostało do znalezienia: ${n}`,
+  ok:['Dobrze!','Zgadza się!','Brawo!','Tak jest!'],bad:'Niestety nie',clicked:'Kliknięte',right:'Prawidłowo',cap:'stolica',next:'Dalej',end:'Zakończ grę',show:'Pokaż brakujące',missed:'Nieznalezione',
+  res:'Zutylizowano',kg:'kg niewiedzy',resSub:n=>`Wynik: ${n} pkt (1 punkt to 1 kilogram).`,newRec:'To Twój nowy rekord!',acc:'Dobre odpowiedzi',str:'Najdłuższa seria',tm:'Czas gry',nw:'Nowy kolor na mapie',again:'Jeszcze raz',fix:n=>`Powtórz błędy (${n})`,menu:'Zmień ustawienia',errs:'Do powtórki',perfect:'Bez ani jednego błędu.',zin:'Przybliż',zout:'Oddal'},
+ en:{gra:'Play',title:'Dispose of ignorance',intro:'Grey countries are what you don’t know yet. Answer correctly and they gain colour.',clean:(a,b)=>`Full colour: ${a} of ${b} countries.`,cleanTip:'Full colour = you know a country’s location, capital and organisations.',
+  what:'What do you want to practise?',all:'Select all',none:'Clear all',mode:'Type of game',how:'How do you answer?',
+  cats:{kraj:'Countries',stol:'Capitals',ue:'European Union',nato:'NATO',schengen:'Schengen Area',euro:'Euro area',cand:'EU candidates',euroout:'Euro outside the euro area'},
+  modes:{round:'Round',time:'Timed',lives:'Three lives',all:'Whole map'},
+  desc:{round:'A set number of questions, no rush.',time:'Quick answers score more; a mistake costs 3 seconds.',lives:'Play until your third mistake. Quick answers score more.',all:'Find every country one by one; for organisations, mark all the members.'},
+  q:n=>n+' questions',sec:n=>n/60+' min',ans:{mix:'Mixed',map:'Click the map',btn:'Choose an answer'},micro:'Include microstates (e.g. Vatican City)',snd:'Sounds',start:'Start',pickOne:'Choose at least one category.',rec:n=>`Your best in this game: ${n} pts`,
+  pts:'Points',ser:'Multiplier',clock:'Time',lives:'Lives',task:'Question',found:'Found',
+  kKraj:'Click on the map',kStol:'Click the country whose capital is',pKraj:'Highlighted on the map',pKrajBig:'Which country is this?',pStol:'What is the capital of this country?',yn:'True or false?',yes:'True',no:'False',mark:'Mark 3 countries on the map that',which:'Which country',allK:'Mark all the countries that',
+  hintMap:'Click on the map. Small countries are easier to hit when you zoom in (the + button or two fingers).',left:n=>`Still to find: ${n}`,
+  ok:['Correct!','That’s right!','Well done!','Yes!'],bad:'Not quite',clicked:'You clicked',right:'Correct answer',cap:'capital',next:'Next',end:'End game',show:'Show the missing ones',missed:'Not found',
+  res:'Disposed of',kg:'kg of ignorance',resSub:n=>`Score: ${n} pts (1 point is 1 kilogram).`,newRec:'That’s your new record!',acc:'Correct answers',str:'Longest streak',tm:'Playing time',nw:'New colour on the map',again:'Play again',fix:n=>`Practise mistakes (${n})`,menu:'Change settings',errs:'To revise',perfect:'Not a single mistake.',zin:'Zoom in',zout:'Zoom out'}};
+T.pl.gra=GT.pl.gra;T.en.gra=GT.en.gra;
+// [należy, należą, nie należy, nie należą]
+const ORG={nato:{pl:['należy do NATO','należą do NATO','nie należy do NATO','nie należą do NATO'],en:['is in NATO','are in NATO','is not in NATO','are not in NATO']},
+ ue:{pl:['należy do Unii Europejskiej','należą do Unii Europejskiej','nie należy do Unii Europejskiej','nie należą do Unii Europejskiej'],en:['is in the European Union','are in the European Union','is not in the European Union','are not in the European Union']},
+ schengen:{pl:['należy do strefy Schengen','należą do strefy Schengen','nie należy do strefy Schengen','nie należą do strefy Schengen'],en:['is in the Schengen Area','are in the Schengen Area','is not in the Schengen Area','are not in the Schengen Area']},
+ euro:{pl:['należy do strefy euro','należą do strefy euro','nie należy do strefy euro','nie należą do strefy euro'],en:['is in the euro area','are in the euro area','is not in the euro area','are not in the euro area']},
+ cand:{pl:['jest kandydatem do UE','są kandydatami do UE','nie jest kandydatem do UE','nie są kandydatami do UE'],en:['is an EU candidate','are EU candidates','is not an EU candidate','are not EU candidates']},
+ euroout:{pl:['używa euro, choć jest poza strefą euro','używają euro, choć są poza strefą euro','nie używa euro poza strefą euro','nie używają euro poza strefą euro'],en:['uses the euro but is outside the euro area','use the euro but are outside the euro area','does not use the euro outside the euro area','do not use the euro outside the euro area']}};
+const GCATS=['kraj','stol','ue','nato','schengen','euro','cand','euroout'],MICRO=new Set(['AD','LI','MC','SM','VA']),PLURAL=new Set(['DE','IT','HU']);
+const g=k=>GT[L][k],num=n=>Math.round(n).toLocaleString(L),rnd=n=>Math.floor(Math.random()*n);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const capOf=iso=>FACTS[iso][L==='pl'?0:1];
+// stolica o tej samej nazwie co państwo nie jest pytaniem
+const capOK=iso=>FACTS[iso][0]!==BY[iso].pl&&FACTS[iso][1]!==BY[iso].en;
+const orgTxt=(k,iso,has)=>ORG[k][L][(has?0:2)+(L==='pl'&&PLURAL.has(iso)?1:0)];
+const G={st:'menu',cfg:{cats:['kraj','stol'],mode:'round',n:10,sec:60,ans:'mix',micro:false,snd:false},best:{},know:{},vb:null};
+try{const d=JSON.parse(localStorage.getItem('euGra')||'null');if(d){Object.assign(G.cfg,d.cfg);G.cfg.cats=G.cfg.cats.filter(c=>GCATS.includes(c));G.best=d.best||{};G.know=d.know||{};}}catch(e){}
+const gSave=()=>{try{localStorage.setItem('euGra',JSON.stringify({cfg:G.cfg,best:G.best,know:G.know}));}catch(e){}};
+const gPlaying=()=>S.tab==='gra'&&G.st==='play';
+const gKey=()=>[G.cfg.mode,G.cfg.mode==='round'?G.cfg.n:G.cfg.mode==='time'?G.cfg.sec:'',G.cfg.mode==='all'?'':G.cfg.ans,G.cfg.micro?'m':'',GCATS.filter(c=>G.cfg.cats.includes(c)).join('+')].join('|');
+// wiedza: G.know[iso] = zestaw liter k (położenie), s (stolica), o (organizacje)
+const letter=cat=>cat==='kraj'?'k':cat==='stol'?'s':'o';
+const level=iso=>(G.know[iso]||'').length/(capOK(iso)?3:2);
+function learn(iso,cat,ok){const l=letter(cat),k=G.know[iso]||'';if(ok){if(!k.includes(l)){if(!k)G.fresh.add(iso);G.know[iso]=k+l;}}else{const r=k.replace(l,'');if(r)G.know[iso]=r;else delete G.know[iso];G.fresh.delete(iso);}}
+// kolory jak w atlasie: sąsiedzi (wspólne punkty granicy) nigdy nie mają tego samego
+const ATLAS=['#e58a63','#4fa8a1','#8d7dcf','#dc78a2','#5b9fdc','#a3b346'];
+const ACOL=(()=>{const P={},o={};MAIN.forEach(c=>P[c.iso]=new Set(c.d.match(/[\d.]+ [\d.]+/g)));
+  MAIN.slice().sort((a,b)=>b.a-a.a).forEach((c,i)=>{const no=new Set();for(const k in o){let n=0;for(const p of P[c.iso])if(P[k].has(p)&&++n>1){no.add(o[k]);break;}}
+    const free=ATLAS.filter(x=>!no.has(x));o[c.iso]=free[i%free.length]||ATLAS[i%6];});return o;})();
+// ---------- losowanie pytań ----------
+const pool=()=>MAIN.map(c=>c.iso).filter(i=>G.cfg.micro||!MICRO.has(i));
+function draw(key,list,ok){const D=G.decks;for(let r=0;r<2;r++){const d=D[key]=D[key]&&D[key].length?D[key]:shuf(list);const i=d.findIndex(x=>!ok||ok(x));if(i>=0)return d.splice(i,1)[0];D[key]=null;}return list[0];}
+const near=(iso,list)=>{const a=BY[iso];return shuf(list.filter(i=>i!==iso).sort((x,y)=>Math.hypot(BY[x].x-a.x,BY[x].y-a.y)-Math.hypot(BY[y].x-a.x,BY[y].y-a.y)).slice(0,7)).slice(0,3);};
+const members=k=>MAIN.map(c=>c.iso).filter(i=>SETS[k].has(i)&&(k==='euroout'||G.cfg.micro||!MICRO.has(i)));
+// kandydatów porównujemy tylko z państwami spoza UE, inaczej pytanie jest za łatwe
+const others=k=>pool().filter(i=>!SETS[k].has(i)&&(k!=='cand'||!SETS.ue.has(i)));
+function makeQ(cat){
+  const btn=G.cfg.ans==='btn'||(G.cfg.ans==='mix'&&Math.random()<.5);
+  if(cat==='kraj'||cat==='stol'){const list=pool().filter(i=>cat==='kraj'||capOK(i)),iso=draw(cat,list);
+    return btn?{k:'pick',cat,iso,opts:shuf([iso,...near(iso,list)])}:{k:'click',cat,iso};}
+  const special=cat==='cand'||cat==='euroout',neg=!special&&Math.random()<.4,yes=members(cat),no=others(cat);
+  if(!btn){const u='u'+cat+neg;let used=G.used[u]=G.used[u]||[];const fit=neg?no:yes;if(fit.filter(i=>!used.includes(i)).length<3)used=G.used[u]=[];return{k:'mark',cat,neg,u,found:[]};}
+  if(Math.random()<.55)return{k:'yn',cat,iso:Math.random()<.5?draw('y'+cat,yes):draw('n'+cat,no)};
+  const iso=draw((neg?'n':'y')+cat,neg?no:yes);return{k:'which',cat,neg,iso,opts:shuf([iso,...shuf((neg?yes:no).filter(i=>i!==iso)).slice(0,3)])};
+}
+function fullQueue(){const q=[];for(const c of GCATS)if(G.cfg.cats.includes(c)){if(c==='kraj'||c==='stol')shuf(pool().filter(i=>c==='kraj'||capOK(i))).forEach(iso=>q.push({k:'click',cat:c,iso}));else q.push({k:'all',cat:c,found:[],bad:[]});}return q;}
+// ---------- przebieg ----------
+let gTimer=null;
+function gStart(queue){
+  Object.assign(G,{st:'play',decks:{},used:{},pts:0,run:0,top:0,log:[],marks:{},hit:0,all:0,lives:3,left:G.cfg.sec,el:0,mode:queue?'fix':G.cfg.mode,fresh:new Set(),lastCat:null,isRec:false});
+  G.queue=queue||(G.mode==='all'?fullQueue():null);G.total=G.queue?G.queue.length:G.cfg.n;G.i=0;
+  gSave();audio();gNext(true);
+  clearInterval(gTimer);let last=performance.now();
+  gTimer=setInterval(()=>{const now=performance.now(),dt=(now-last)/1000;last=now;if(!gPlaying()||document.hidden||G.lock)return;G.el+=Math.min(dt,1);
+    if(G.mode==='time'){G.left-=Math.min(dt,1);if(G.left<=0){G.left=0;gEnd();return;}}gClock();},100);
+  window.scrollTo(0,0);
+}
+function gNext(first){
+  clearTimeout(G.to);if(!first)G.i++;
+  if((G.queue&&G.i>=G.queue.length)||(G.mode==='round'&&G.i>=G.cfg.n)||(G.mode==='lives'&&G.lives<=0)||(G.mode==='time'&&G.left<=0))return gEnd();
+  if(G.queue)G.q=G.queue[G.i];
+  else{const cs=G.cfg.cats,c=cs.length>1?cs.filter(x=>x!==G.lastCat):cs;const cat=c[rnd(c.length)];G.lastCat=cat;G.q=makeQ(cat);}
+  G.lock=false;G.fb=null;G.t0=G.el;
+  if(['pick','yn','which'].includes(G.q.k))setVB(null);
+  render();
+}
+const mult=()=>Math.min(4,1+Math.floor(G.run/3));
+function award(base,iso){const m=mult();let p=base;if(G.mode==='time'||G.mode==='lives')p+=Math.max(0,Math.round(50*(1-(G.el-G.t0)/8)));p*=m;G.pts+=p;G.run++;G.top=Math.max(G.top,G.run);G.hit++;G.all++;G.bump=true;G.pop={iso,p};return p;}
+function fail(){G.run=0;G.all++;if(G.mode==='lives')G.lives--;if(G.mode==='time')G.left=Math.max(0,G.left-3);}
+const factLine=(q,iso)=>q.cat==='kraj'?`${nameOf(iso)}, ${g('cap')}: ${capOf(iso)}`:q.cat==='stol'?`${capOf(iso)} – ${nameOf(iso)}`:`${nameOf(iso)} ${orgTxt(q.cat,iso,SETS[q.cat].has(iso))}`;
+// koniec pytania
+function settle(ok,chosen,target,p){
+  const q=G.q;G.lock=true;G.fb={ok,chosen,target,p,w:rnd(4)};G.log.push({q,ok,chosen,target});
+  if(!ok&&q.k==='mark')G.used[q.u].push(...q.found);
+  beep(ok);render();
+  if(ok)G.to=setTimeout(()=>gNext(),G.mode==='time'?550:G.mode==='all'?450:1100);
+  else{const b=$('#gnext');if(b)b.focus({preventScroll:true});}
+}
+function gClick(iso){
+  if(!gPlaying()||G.lock)return;const q=G.q;
+  if(q.k==='click'){const ok=iso===q.iso;let p;if(ok)p=award(100,iso);else fail();learn(q.iso,q.cat,ok);G.marks[q.cat+q.iso]=ok;settle(ok,iso,q.iso,p);}
+  else if(q.k==='mark'){if(q.found.includes(iso)||G.used[q.u].includes(iso))return;const ok=SETS[q.cat].has(iso)!==q.neg;learn(iso,q.cat,ok);
+    if(!ok){fail();return settle(false,iso,null);}
+    q.found.push(iso);G.pop={iso,p:0};if(q.found.length<3){beep(true,true);return render();}
+    const p=award(150,iso);G.used[q.u].push(...q.found);settle(true,iso,null,p);}
+  else if(q.k==='all'){if(q.found.includes(iso)||q.bad.includes(iso))return;const ok=SETS[q.cat].has(iso);learn(iso,q.cat,ok);G.fb={ok,chosen:iso,live:true,w:rnd(4)};
+    if(ok){q.found.push(iso);G.fb.p=award(100,iso);}else{q.bad.push(iso);fail();G.log.push({q:{k:'yn',cat:q.cat,iso},ok:false,chosen:null,target:iso});}
+    beep(ok);
+    if(allLeft(q).length)render();else{G.lock=true;render();G.to=setTimeout(()=>gNext(),1500);}}
+}
+const allLeft=q=>members(q.cat).filter(i=>!q.found.includes(i));
+function gPick(v){
+  if(!gPlaying()||G.lock)return;const q=G.q;if(!['pick','yn','which'].includes(q.k))return;
+  let ok;if(q.k==='yn'){ok=(v==='1')===SETS[q.cat].has(q.iso);}else{if(!q.opts.includes(v))return;ok=v===q.iso;}
+  let p;if(ok)p=award(100,q.iso);else fail();learn(q.iso,q.cat,ok);settle(ok,v,q.iso,p);
+}
+function gGiveUp(){const q=G.q;if(q.k!=='all'||G.lock)return;const miss=allLeft(q);miss.forEach(i=>{learn(i,q.cat,false);G.log.push({q:{k:'yn',cat:q.cat,iso:i},ok:false,chosen:null,target:i});});G.all+=miss.length;G.run=0;G.lock=true;G.fb={ok:false,miss};render();$('#gnext').focus({preventScroll:true});}
+function gEnd(){
+  clearInterval(gTimer);clearTimeout(G.to);if(!G.all){G.st='menu';setVB(null);return render();}
+  if(G.mode!=='fix'){const k=gKey(),old=G.best[k]||0;if(G.pts>old){G.isRec=old>0;G.best[k]=G.pts;}}
+  G.st='end';G.anim=true;setVB(null);gSave();render();window.scrollTo(0,0);
+}
+const retryList=()=>{const seen=new Set(),o=[];for(const x of G.log)if(!x.ok){const q=x.q.k==='mark'?{k:'yn',cat:x.q.cat,iso:x.chosen}:x.q,id=q.k+q.cat+q.iso;if(!seen.has(id)){seen.add(id);o.push({...q});}}return o;};
+// ---------- dźwięk ----------
+let AC=null;function audio(){if(G.cfg.snd&&!AC)try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}
+function beep(ok,soft){if(!G.cfg.snd||!AC)return;const n=AC.currentTime;(ok?(soft?[660]:[523,659+Math.min(G.run,8)*30]):[196,155]).forEach((f,i)=>{const o=AC.createOscillator(),a=AC.createGain();o.type=ok?'triangle':'sawtooth';o.frequency.value=f;a.gain.setValueAtTime(ok?.16:.07,n+i*.09);a.gain.exponentialRampToValueAtTime(.001,n+i*.09+.2);o.connect(a).connect(AC.destination);o.start(n+i*.09);o.stop(n+i*.09+.22);});}
+// ---------- widok ----------
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function gClock(){const c=$('#gclock');if(!c)return;const tm=G.mode==='time';c.textContent=mmss(tm?Math.ceil(G.left):G.el);if(tm){c.parentNode.classList.toggle('low',G.left<=10);const u=$('#gbar');if(u)u.style.transform=`scaleX(${Math.max(0,G.left/G.cfg.sec)})`;}}
+function qText(q){
+  const n=q.iso?esc(nameOf(q.iso)):'';
+  if(q.k==='click')return q.cat==='kraj'?[g('kKraj'),n]:[g('kStol'),esc(capOf(q.iso))];
+  if(q.k==='pick')return q.cat==='kraj'?[g('pKraj'),g('pKrajBig')]:[g('pStol'),n];
+  if(q.k==='yn')return[g('yn'),`${n} <em>${esc(orgTxt(q.cat,q.iso,true))}</em>`];
+  if(q.k==='which')return[g('which'),`<em>${esc(ORG[q.cat][L][q.neg?2:0])}?</em>`];
+  return[g(q.k==='mark'?'mark':'allK'),`<em>${esc(ORG[q.cat][L][q.neg?3:1])}</em>`];
+}
+function hud(){
+  let h=$('#ghud');if(!h){h=document.createElement('section');h.id='ghud';$('.grid').before(h);}
+  h.hidden=S.tab!=='gra'||G.st==='menu';if(h.hidden)return;
+  if(G.st==='end'){h.innerHTML=`<div class="gres"><p>${g('res')}</p><h2><em>${num(G.pts)}</em> ${g('kg')}</h2><p style="margin-top:8px">${G.isRec?`<b>${g('newRec')}</b> `:''}${g('resSub')(num(G.pts))}</p></div>`;return;}
+  const q=G.q,[k,b]=qText(q),m=mult();
+  const st=[`<div class="${G.bump?'bump':''}"><small>${g('pts')}</small><b>${num(G.pts)}</b></div>`,`<div class="${m>1?'hot':''}"><small>${g('ser')}</small><b>×${m}</b></div>`,
+   G.mode==='lives'?`<div><small>${g('lives')}</small><b aria-label="${G.lives}">${'♥'.repeat(G.lives)}${'♡'.repeat(3-G.lives)}</b></div>`:q.k==='all'?`<div><small>${g('found')}</small><b>${q.found.length}/${q.found.length+allLeft(q).length}</b></div>`:G.mode!=='time'?`<div><small>${g('task')}</small><b>${G.i+1}/${G.total}</b></div>`:'',
+   `<div><small>${g('clock')}</small><b id="gclock"></b></div>`].join('');
+  let tr='';if(G.mode==='round'||G.mode==='fix')tr=Array.from({length:G.total},(_,i)=>`<i class="${G.log[i]?(G.log[i].ok?'o':'x'):i===G.i?'c':''}"></i>`).join('');
+  else if(G.mode==='time')tr='<u id="gbar"></u>';else if(G.mode==='all'){const f=q.k==='all'?q.found.length/((q.found.length+allLeft(q).length)||1):G.i/G.total;tr=`<u style="transform:scaleX(${f})"></u>`;}
+  h.innerHTML=`<div class="gh-in"><div class="gq" aria-live="polite"><p>${k}</p><h2>${b}</h2></div><div class="gst">${st}</div></div>${tr?`<div class="gtrack">${tr}</div>`:''}`;G.bump=false;gClock();
+}
+function fbHtml(){
+  const f=G.fb,q=G.q;if(!f)return '';
+  if(f.miss)return `<div class="gfb bad"><h3>${g('missed')} (${f.miss.length})</h3><p>${esc(f.miss.map(nameOf).join(', '))}</p><button class="gbtn big" id="gnext" data-g="next">${g('next')}</button></div>`;
+  let h=`<h3>${f.ok?g('ok')[f.w]+(f.p?` +${f.p}`:''):g('bad')}</h3>`;
+  if(q.k==='click'&&!f.ok)h+=`<p>${g('clicked')}: ${esc(nameOf(f.chosen))}</p><p>${g('right')}: <b>${esc(factLine(q,f.target))}</b></p>`;
+  else if((q.k==='pick'||q.k==='which')&&!f.ok&&f.chosen)h+=q.k==='pick'?`<p>${g('right')}: <b>${esc(factLine(q,f.target))}</b></p>`:`<p><b>${esc(factLine(q,f.target))}</b></p><p>${esc(factLine(q,f.chosen))}</p>`;
+  else h+=`<p>${esc(factLine(q,f.target||f.chosen))}</p>`;
+  if(!f.ok&&!f.live)h+=`<button class="gbtn big" id="gnext" data-g="next">${g('next')}</button>`;
+  return `<div class="gfb ${f.ok?'ok':'bad'}" role="status">${h}</div>`;
+}
+function playPanel(){
+  const q=G.q,f=G.fb;let h='';
+  if(q.k==='pick'||q.k==='which'||q.k==='yn'){
+    const o=q.k==='yn'?[['1',g('yes')],['0',g('no')]]:q.opts.map(i=>[i,q.k==='pick'&&q.cat==='stol'?capOf(i):nameOf(i)]);
+    const right=q.k==='yn'?(SETS[q.cat].has(q.iso)?'1':'0'):q.iso;
+    h=`<div class="gopts">${o.map(([v,l],i)=>`<button data-gpick="${v}" ${f?'disabled':''} class="${f?(v===right?'o':v===f.chosen?'x':''):''}"><kbd aria-hidden="true">${i+1}</kbd>${esc(l)}</button>`).join('')}</div>`;
+  }else if(q.k==='all')h=`<p class="ghint">${g('left')(allLeft(q).length)}</p>`;
+  else if(q.k==='mark'&&!f)h=`<p class="ghint">${g('found')}: ${q.found.length}/3${q.found.length?' – '+esc(q.found.map(nameOf).join(', ')):''}</p>`;
+  else if(!f)h=`<p class="ghint">${g('hintMap')}</p>`;
+  $('#panel').innerHTML=h+fbHtml()+`<div class="gfoot">${q.k==='all'&&!G.lock?`<button class="gbtn" data-g="give">${g('show')}</button>`:''}<button class="gbtn" data-g="end">${g('end')}</button></div>`;
+}
+function menuPanel(){
+  const c=G.cfg,on=c.cats.length,b=(attr,v,cur,l)=>`<button data-${attr}="${v}" aria-pressed="${cur}">${l}</button>`,rec=G.best[gKey()],full=MAIN.filter(x=>level(x.iso)>=1).length;
+  $('#panel').innerHTML=`<div class="gset"><h2>${g('title')}</h2><p>${g('intro')} <span title="${esc(g('cleanTip'))}">${g('clean')(full,MAIN.length)}</span></p>
+   <h3>${g('what')}<button data-g="cats">${on===GCATS.length?g('none'):g('all')}</button></h3><div class="gcats">${GCATS.map(k=>b('gcat',k,c.cats.includes(k),g('cats')[k])).join('')}</div>
+   <h3>${g('mode')}</h3><div class="gseg">${Object.keys(g('modes')).map(k=>b('gmode',k,c.mode===k,g('modes')[k])).join('')}</div>
+   ${c.mode==='round'?`<div class="gseg">${[10,20,30].map(n=>b('gn',n,c.n===n,g('q')(n))).join('')}</div>`:c.mode==='time'?`<div class="gseg">${[60,120,180].map(n=>b('gsec',n,c.sec===n,g('sec')(n))).join('')}</div>`:''}
+   <p class="gdesc">${g('desc')[c.mode]}</p>
+   ${c.mode!=='all'?`<h3>${g('how')}</h3><div class="gseg">${['mix','map','btn'].map(k=>b('gans',k,c.ans===k,g('ans')[k])).join('')}</div>`:''}
+   <div class="gchks"><label class="gchk"><input type="checkbox" data-gopt="micro" ${c.micro?'checked':''}>${g('micro')}</label><label class="gchk"><input type="checkbox" data-gopt="snd" ${c.snd?'checked':''}>${g('snd')}</label></div>
+   <button class="gbtn big" data-g="start" ${on?'':'disabled'}>${g('start')}</button>${!on?`<p class="grec">${g('pickOne')}</p>`:rec?`<p class="grec">${g('rec')(num(rec))}</p>`:''}</div>`;
+}
+function endPanel(){
+  const bad=G.log.filter(x=>!x.ok),r=retryList();
+  const seen=[...new Set(bad.map(x=>factLine(x.q,x.target||x.chosen)))];
+  $('#panel').innerHTML=`<div class="gend"><dl><dt>${g('acc')}</dt><dd>${G.hit}/${G.all} (${Math.round(100*G.hit/G.all)}%)</dd><dt>${g('str')}</dt><dd>${G.top}</dd><dt>${g('tm')}</dt><dd>${mmss(G.el)}</dd><dt>${g('nw')}</dt><dd>${G.fresh.size}</dd></dl>
+   <div class="acts"><button class="gbtn big" data-g="again">${g('again')}</button>${r.length?`<button class="gbtn" data-g="fix">${g('fix')(r.length)}</button>`:''}<button class="gbtn" data-g="menu">${g('menu')}</button></div>
+   ${seen.length?`<h3>${g('errs')}</h3><ul>${seen.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<h3>${g('perfect')}</h3>`}</div>`;
+}
+function gamePanel(){G.st==='play'?playPanel():G.st==='end'?endPanel():menuPanel();}
+// mapa w grze
+function paintGame(ov){
+  const dots={};let s=`<defs><pattern id="pNW" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="11" height="11" fill="var(--g-dirt)"/><circle cx="2.5" cy="3" r="1.3" fill="var(--g-dirt2)"/><circle cx="8" cy="7.6" r=".9" fill="var(--g-dirt2)"/><circle cx="6.5" cy="1.8" r=".6" fill="var(--g-dirt2)"/></pattern></defs>`;
+  const fill=(iso,col,op=1,cls='')=>{s+=`<path d="${BY[iso].d}" fill="${col}" fill-opacity="${op}" stroke="var(--border)" stroke-width=".6" ${cls?`class="${cls}"`:''}/>`;dots[iso]=col.startsWith('url')?'var(--g-dirt2)':col;};
+  const label=(iso,txt)=>{const c=BY[iso];s+=`<text class="glab" x="${Math.min(MAP.w-70,Math.max(70,c.x))}" y="${c.y-(c.a<2500?16:-6)}">${esc(txt||nameOf(iso))}</text>`;};
+  if(G.st!=='play'){MAIN.forEach(c=>{const v=level(c.iso),n=G.st==='end'&&G.anim&&G.fresh.has(c.iso);fill(c.iso,'url(#pNW)');if(v)fill(c.iso,ACOL[c.iso],v>=1?1:v>.5?.72:.45,n?'gnew':'');});G.anim=false;}
+  else{
+    const q=G.q,f=G.fb,OK='var(--g-ok)',BAD='var(--g-bad)';
+    if(G.mode==='all'&&q.k==='click')for(const k in G.marks)if(k.startsWith(q.cat)){const i=k.slice(q.cat.length);if(G.marks[k])fill(i,ACOL[i],.9);else fill(i,BAD,.3);}
+    if(q.k==='mark'){G.used[q.u].forEach(i=>fill(i,LCOL[q.cat],.35));q.found.forEach(i=>fill(i,LCOL[q.cat],.95));}
+    if(q.k==='all'){q.found.forEach(i=>fill(i,LCOL[q.cat],.95));q.bad.forEach(i=>fill(i,BAD,.4));if(f&&f.miss)f.miss.forEach(i=>{fill(i,'var(--sel)');label(i);});if(f&&f.live&&!f.ok){fill(f.chosen,BAD,.85);label(f.chosen);}}
+    if(q.k==='pick'||q.k==='yn'){fill(q.iso,'var(--sel)');const c=BY[q.iso];if(c.a<4000&&!f)s+=`<circle class="gring" cx="${c.x}" cy="${c.y}" r="${Math.max(20,Math.sqrt(c.a)*.9)}"/>`;if(f)label(q.iso);}
+    if(q.k==='which'&&f){fill(q.iso,OK,.9);label(q.iso);if(!f.ok){fill(f.chosen,BAD,.8);label(f.chosen);}}
+    if(f&&q.k==='click'){if(!f.ok){fill(f.chosen,BAD,.8);label(f.chosen);const c=BY[f.target];if(c.a<1700)s+=`<circle class="gring" style="stroke:${OK}" cx="${c.x}" cy="${c.y}" r="${Math.max(20,Math.sqrt(c.a)*.9)}"/>`;}fill(f.target,OK,.9);label(f.target);}
+    if(f&&q.k==='mark'&&!f.ok){fill(f.chosen,BAD,.85);label(f.chosen);}
+    if(G.pop){const c=BY[G.pop.iso];if(G.pop.p)s+=`<text class="gpts" x="${Math.min(MAP.w-70,Math.max(70,c.x))}" y="${Math.max(60,c.y-34)}">+${G.pop.p}</text>`;G.pop=null;}
+  }
+  ov.innerHTML=s;
+  $$('#dots .dot').forEach(d=>d.style.fill=dots[d.dataset.iso]||'');
+}
+// przybliżanie i przesuwanie (viewBox)
+function setVB(v){
+  if(v){const w=Math.min(MAP.w,Math.max(160,v.w)),h=w*MAP.h/MAP.w;v=w>=MAP.w-1?null:{w,h,x:Math.min(MAP.w-w,Math.max(0,v.x)),y:Math.min(MAP.h-h,Math.max(0,v.y))};}
+  G.vb=v;const e=$('#map svg');if(e)e.setAttribute('viewBox',v?`${v.x} ${v.y} ${v.w} ${v.h}`:`0 0 ${MAP.w} ${MAP.h}`);
+  $('#mapbox').classList.toggle('z',!!v);const o=$('#gzoom [data-z="-1"]');if(o)o.disabled=!v;
+}
+const curVB=()=>G.vb||{x:0,y:0,w:MAP.w,h:MAP.h};
+function svgPt(x,y){const m=$('#map svg').getScreenCTM();return{x:(x-m.e)/m.a,y:(y-m.f)/m.d,k:1/m.a};}
+function zoomAt(f,p){const v=curVB();setVB({w:v.w*f,x:p.x-(p.x-v.x)*f,y:p.y-(p.y-v.y)*f});}
+const PT=new Map();let gDrag=false,gFrom=null;
+$('#mapbox').addEventListener('pointerdown',e=>{if(S.tab!=='gra'||e.target.closest('#gzoom'))return;if(e.isPrimary){PT.clear();gDrag=false;gFrom={x:e.clientX,y:e.clientY};}PT.set(e.pointerId,{x:e.clientX,y:e.clientY});});
+window.addEventListener('pointermove',e=>{const a=PT.get(e.pointerId);if(!a||S.tab!=='gra')return;
+  if(PT.size===2){const b=[...PT.entries()].find(([i])=>i!==e.pointerId)[1],d0=Math.hypot(a.x-b.x,a.y-b.y),d1=Math.hypot(e.clientX-b.x,e.clientY-b.y);gDrag=true;if(d1>10)zoomAt(d0/d1,svgPt((e.clientX+b.x)/2,(e.clientY+b.y)/2));}
+  else if(G.vb){if(!gDrag&&Math.hypot(e.clientX-gFrom.x,e.clientY-gFrom.y)<7)return;gDrag=true;const k=svgPt(0,0).k,v=G.vb;setVB({w:v.w,x:v.x-(e.clientX-a.x)*k,y:v.y-(e.clientY-a.y)*k});}
+  PT.set(e.pointerId,{x:e.clientX,y:e.clientY});});
+['pointerup','pointercancel'].forEach(n=>window.addEventListener(n,e=>PT.delete(e.pointerId)));
+function gameFrame(){
+  const on=S.tab==='gra',b=document.body.classList;b.toggle('gtab',on);b.toggle('gplay',gPlaying());b.toggle('gpickq',gPlaying()&&['pick','yn','which'].includes(G.q.k));b.toggle('gend-on',on&&G.st==='end');
+  let z=$('#gzoom');if(!z){z=document.createElement('div');z.id='gzoom';$('#mapbox').appendChild(z);}
+  z.hidden=!on;if(on){if(z.dataset.l!==L){z.dataset.l=L;z.innerHTML=`<button data-z="1" aria-label="${g('zin')}">+</button><button data-z="-1" aria-label="${g('zout')}" ${G.vb?'':'disabled'}>−</button>`;}
+    // większe pole trafienia dla państw-kropek
+    if(!$('.hitdot'))$('#dots').insertAdjacentHTML('afterbegin',MAIN.filter(c=>c.a<60).map(c=>`<circle class="hitdot" data-iso="${c.iso}" cx="${c.x}" cy="${c.y}" r="13"/>`).join(''));
+  }else{if(G.vb)setVB(null);$$('.hitdot').forEach(x=>x.remove());}
+  if(gPlaying())$('#tip').hidden=true;hud();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,c=G.cfg;
+  if(d.z){const v=curVB();zoomAt(d.z==='1'?.6:1/.6,{x:v.x+v.w/2,y:v.y+v.h/2});return;}
+  if(d.gpick)return gPick(d.gpick);
+  if(d.gcat)c.cats=c.cats.includes(d.gcat)?c.cats.filter(x=>x!==d.gcat):[...c.cats,d.gcat];
+  else if(d.gmode)c.mode=d.gmode;else if(d.gn)c.n=+d.gn;else if(d.gsec)c.sec=+d.gsec;else if(d.gans)c.ans=d.gans;
+  else if(d.g){if(d.g==='cats')c.cats=c.cats.length===GCATS.length?[]:GCATS.slice();
+    else if(d.g==='start'||d.g==='again')return gStart();else if(d.g==='fix')return gStart(shuf(retryList()));else if(d.g==='next')return gNext();else if(d.g==='end')return gEnd();else if(d.g==='give')return gGiveUp();else if(d.g==='menu')G.st='menu';}
+  else return;
+  const sel=['gcat','gmode','gn','gsec','gans'].filter(k=>d[k]).map(k=>`[data-${k}="${d[k]}"]`)[0]||(d.g==='cats'?'[data-g="cats"]':null);
+  gSave();render();if(sel&&$(sel))$(sel).focus({preventScroll:true});});
+document.addEventListener('change',e=>{const k=e.target.dataset.gopt;if(k){G.cfg[k]=e.target.checked;gSave();render();$(`[data-gopt="${k}"]`).focus({preventScroll:true});}});
+document.addEventListener('keydown',e=>{if(!gPlaying()||e.metaKey||e.ctrlKey||e.altKey)return;if(/^[1-4]$/.test(e.key)){const b=$$('[data-gpick]')[+e.key-1];if(b&&!b.disabled)b.click();}});
+if(new URLSearchParams(location.search).get('tab')==='gra')S.tab='gra';
 drawMap();render();
 fetchAll(L).catch(()=>{});
 // ---------- próba aktualizacji członkostwa z Wikidata (NATO i UE) ----------
@@ -438,7 +765,7 @@ fetchAll(L).catch(()=>{});
   if(S.tab==='mem')render();}catch(e){}})();
 
 </script>
-<!--o-narzedziu--><style>#o-narzedziu{max-width:1180px;margin:0 auto;padding:28px 16px 120px;font:16px/1.6 'Atkinson Hyperlegible',system-ui,sans-serif;color:inherit;position:relative;z-index:0}#o-narzedziu>div{border-top:1.5px solid rgba(128,128,128,.35);padding-top:18px}#o-narzedziu h2{font:800 1.3rem/1.2 'Bricolage Grotesque','Atkinson Hyperlegible',sans-serif;margin:0 0 8px}#o-narzedziu h3{font:700 1.02rem/1.3 'Atkinson Hyperlegible',sans-serif;margin:16px 0 6px}#o-narzedziu p,#o-narzedziu li,#o-narzedziu dd{opacity:.88}#o-narzedziu p{margin:0 0 8px}#o-narzedziu ul{margin:0;padding-left:20px}#o-narzedziu dl{margin:0}#o-narzedziu dt{font-weight:700;margin-top:10px}#o-narzedziu dd{margin:2px 0 0}#o-narzedziu a{color:inherit;font-weight:700}#o-narzedziu .m{font-size:.9rem;margin-top:16px}html[lang=en] #o-narzedziu [lang=pl],html:not([lang=en]) #o-narzedziu [lang=en]{display:none}@media print{#o-narzedziu{display:none}}html[data-seo="europa"] #o-narzedziu [data-v]:not([data-v="europa"]){display:none}</style><section id="o-narzedziu" aria-label="O narzędziu / About this tool"><div data-v="europa" lang="pl"><h2>O narzędziu: Europa polityczna</h2><p>Interaktywna mapa państw Europy. Kliknij państwo, żeby poznać jego podstawowe dane, albo sprawdź, kto należy do NATO, UE, strefy Schengen i strefy euro.</p><h3>Co tu znajdziesz</h3><ul><li>mapa z wszystkimi państwami Europy i listą do wyboru</li><li>stolica, powierzchnia, ludność, flaga i inne podstawowe dane</li><li>mapy członkostwa: NATO, UE, Schengen, strefa euro</li></ul><h3>Najczęstsze pytania</h3><dl><dt>Które państwa należą do UE, NATO i strefy Schengen?</dt><dd>Na mapie Europy politycznej można włączyć warstwę członkostwa i od razu zobaczyć państwa Unii Europejskiej, NATO, strefy Schengen i strefy euro. Po kliknięciu państwa pojawia się jego stolica, powierzchnia, ludność i flaga.</dd></dl><p class="m">Darmowe narzędzie do nauki dla szkoły podstawowej i liceum – bez logowania i bez reklam. Autor: Bartłomiej Wrona, nauczyciel geografii i biologii. <a href="../index.html?lang=pl">Wszystkie narzędzia</a>.</p></div><div data-v="europa" lang="en"><h2>About this tool: Political map of Europe</h2><p>An interactive map of European countries. Click a country to see its key facts, or check who belongs to NATO, the EU, Schengen and the euro area.</p><h3>What is inside</h3><ul><li>a map of every European country plus a list to choose from</li><li>capital, area, population, flag and other key facts</li><li>membership maps: NATO, EU, Schengen, euro area</li></ul><h3>Common questions</h3><dl><dt>Which countries are in the EU, NATO and Schengen?</dt><dd>On the political map of Europe you can switch on a membership layer to see the members of the EU, NATO, the Schengen area and the euro area. Clicking a country shows its capital, area, population and flag.</dd></dl><p class="m">A free learning tool for primary and secondary school – no sign-up and no ads. Made by Bartłomiej Wrona, a geography and biology teacher. <a href="../index.html?lang=en">All tools</a>.</p></div></section><!--o-narzedziu--><style>#site-bar,#site-bar a,#site-bar button,#site-bar span,#report-link,#report-link span{all:unset;box-sizing:border-box}#site-bar{position:fixed;left:14px;bottom:14px;z-index:9999;display:flex;gap:0;align-items:center;padding:5px;background:rgba(253,252,248,.92);border:1px solid rgba(35,31,23,.14);border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}#site-bar a,#site-bar button,#report-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;cursor:pointer;font:700 15px/1 'Atkinson Hyperlegible',system-ui,sans-serif;color:#231f17;white-space:nowrap;transition:background .15s,transform .15s,box-shadow .15s}#site-bar svg{display:block;width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#site-bar #home-link{background:#231f17;color:#fdfcf8!important;padding:0 12px;gap:0;transition:padding .25s,gap .25s,background .15s,transform .15s}#site-bar #home-link .t,#site-bar #home-link .s{display:inline-block;max-width:0;overflow:hidden;opacity:0;transition:max-width .25s,opacity .2s}#site-bar button{max-width:0;padding:0;margin-left:0;opacity:0;overflow:hidden;transition:max-width .25s,opacity .2s,padding .25s,margin .25s,background .15s}@media (hover:hover){#site-bar:hover #home-link{padding:0 18px 0 14px;gap:8px}#site-bar:hover #home-link .t{max-width:320px;opacity:1}#site-bar:hover button{max-width:220px;padding:0 16px;margin-left:4px;opacity:1}}#site-bar:has(:focus-visible) #home-link,#site-bar.open #home-link{padding:0 18px 0 14px;gap:8px}#site-bar:has(:focus-visible) #home-link .t,#site-bar.open #home-link .t{max-width:320px;opacity:1}#site-bar:has(:focus-visible) button,#site-bar.open button{max-width:220px;padding:0 16px;margin-left:4px;opacity:1}#site-bar #home-link:hover{background:#3a3326;transform:translateY(-1px)}#site-bar button:hover{background:rgba(35,31,23,.08)}#site-bar button[aria-pressed=true]{background:#e2b27a}#site-bar a:focus-visible,#site-bar button:focus-visible,#report-link:focus-visible{outline:3px solid #2f6fbf;outline-offset:2px}#report-link{position:fixed;right:14px;bottom:14px;z-index:9999;font-size:14px;background:rgba(253,252,248,.92);border:1px solid rgba(35,31,23,.14);box-shadow:0 6px 24px rgba(0,0,0,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}#report-link:hover{transform:translateY(-1px)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #site-bar,:root:not([data-theme=light]) #report-link{background:rgba(30,27,21,.92);border-color:rgba(236,230,218,.18)}:root:not([data-theme=light]) #site-bar button,:root:not([data-theme=light]) #report-link{color:#ece6da}:root:not([data-theme=light]) #site-bar button:hover{background:rgba(236,230,218,.1)}:root:not([data-theme=light]) #site-bar #home-link{background:#e2b27a;color:#1a140c!important}:root:not([data-theme=light]) #site-bar #home-link:hover{background:#ecc391}:root:not([data-theme=light]) #site-bar button[aria-pressed=true]{background:#e2b27a;color:#1a140c}}:root[data-theme=dark] #site-bar,:root[data-theme=dark] #report-link{background:rgba(30,27,21,.92);border-color:rgba(236,230,218,.18)}:root[data-theme=dark] #site-bar button,:root[data-theme=dark] #report-link{color:#ece6da}:root[data-theme=dark] #site-bar button:hover{background:rgba(236,230,218,.1)}:root[data-theme=dark] #site-bar #home-link{background:#e2b27a;color:#1a140c!important}:root[data-theme=dark] #site-bar #home-link:hover{background:#ecc391}:root[data-theme=dark] #site-bar button[aria-pressed=true]{background:#e2b27a;color:#1a140c}html{scroll-padding-bottom:96px}html.rzutnik{scroll-padding-bottom:124px}@media (max-width:760px){#site-bar{padding:4px}#site-bar #home-link .t{max-width:0!important;opacity:0!important}#site-bar:has(:focus-visible) #home-link .s,#site-bar.open #home-link .s,#site-bar:hover #home-link .s{max-width:220px;opacity:1}#site-bar button:not(#theme-btn){max-width:0!important;padding:0!important;margin:0!important;opacity:0!important}#site-bar:has(:focus-visible) #theme-btn,#site-bar.open #theme-btn,#site-bar:hover #theme-btn{padding:0 12px}#site-bar #theme-btn .t{display:none}#report-link .t{display:none}#report-link{padding:0 14px}}@media (prefers-reduced-motion:reduce){#site-bar *{transition:none!important}}@media print{#site-bar,#report-link,#qr-dlg{display:none!important}}html.rzutnik body{zoom:1.3}#qr-dlg{position:fixed;inset:0;z-index:10000;background:rgba(15,18,14,.75);display:grid;place-items:center;padding:16px}#qr-dlg>div{background:#fff;color:#111;border-radius:20px;padding:24px;text-align:center;max-width:94vw;font:400 16px/1.4 'Atkinson Hyperlegible',system-ui,sans-serif}#qr-dlg h2{margin:0 0 4px;font:800 1.6rem/1.2 'Bricolage Grotesque','Atkinson Hyperlegible',sans-serif}#qr-dlg .qr{display:grid;place-items:center;margin:14px auto}#qr-dlg .qr img,#qr-dlg .qr canvas{width:min(62vh,80vw,560px)!important;height:auto!important;image-rendering:pixelated}#qr-dlg .u{word-break:break-all;color:#555;font-size:.9rem;margin:0 0 14px}#qr-dlg button{font:700 1rem 'Atkinson Hyperlegible',sans-serif;cursor:pointer;border:1.5px solid #dcd4c3;background:#fdfcf8;color:#231f17;border-radius:12px;padding:10px 18px}</style><div id="site-bar"><a id="home-link" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg><span class="t">Wróć do wszystkich narzędzi</span><span class="s">Wszystkie narzędzia</span></a><button type="button" id="qr-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM14 20.5h1.5M20.5 14v1.5"/></svg><span class="t">Kod QR</span></button><button type="button" id="proj-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><span class="t">Rzutnik</span></button><button type="button" id="theme-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="t">Tryb ciemny</span></button></div><a id="report-link" href="../index.html?zglos=geografia/europa-polityczna"><span aria-hidden="true">🐞</span><span class="t">Zgłoś błąd</span></a><script>(function(){var a=document.getElementById('home-link'),r=document.getElementById('report-link'),qb=document.getElementById('qr-btn'),pb=document.getElementById('proj-btn'),tb=document.getElementById('theme-btn'),h=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),p=new URLSearchParams(location.search),l=p.get('lang'),X='pl';var q=(p.get('tryb')==='generator'?'&tryb=generator':'')+(p.get('czesc')==='czas'?'&czesc=czas':'')+(/^(geo|bio)$/.test(p.get('przedmiot'))?'&przedmiot='+p.get('przedmiot'):'');try{l=l||localStorage.getItem('siteLang')}catch(e){}function dk(){var t=h.getAttribute('data-theme');return t?t==='dark':mq.matches}function th(){if(!tb)return;var d=dk(),e=X==='en';tb.firstChild.outerHTML=d?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';tb.lastChild.textContent=d?(e?'Light mode':'Tryb jasny'):(e?'Dark mode':'Tryb ciemny');tb.title=d?(e?'Switch to light mode':'Przełącz na tryb jasny'):(e?'Switch to dark mode':'Przełącz na tryb ciemny');tb.setAttribute('aria-label',tb.title)}if(tb)tb.onclick=function(){var m=dk()?'light':'dark';h.setAttribute('data-theme',m);try{localStorage.setItem('zunMotyw',m)}catch(e){}th();dispatchEvent(new CustomEvent('zun-motyw',{detail:m}))};try{mq.addEventListener('change',th)}catch(e){}function s(x){X=x=x==='en'?'en':'pl';var e=x==='en';a.children[1].textContent=e?'Back to all tools':'Wróć do wszystkich narzędzi';a.lastChild.textContent=e?'All tools':'Wszystkie narzędzia';a.title=e?'Go back to the list of all tools':'Wróć do strony głównej z listą wszystkich narzędzi';a.href='../index.html?lang='+x;r.lastChild.textContent=e?'Report a bug':'Zgłoś błąd';r.href='../index.html?lang='+x+'&zglos=geografia/europa-polityczna'+q;qb.lastChild.textContent=e?'QR code':'Kod QR';qb.title=e?'Show a QR code for this tool':'Pokaż kod QR do tego narzędzia';pb.lastChild.textContent=e?'Projector':'Rzutnik';pb.title=e?'Enlarge everything for the classroom screen':'Powiększ wszystko do wyświetlania na tablicy';th()}s(h.lang);new MutationObserver(function(){s(h.lang)}).observe(h,{attributes:true,attributeFilter:['lang']});function proj(on){h.classList.toggle('rzutnik',on);pb.setAttribute('aria-pressed',on);try{localStorage.setItem('zunRzutnik',on?'1':'')}catch(e){}}var on=false;try{on=localStorage.getItem('zunRzutnik')==='1'}catch(e){}proj(on);pb.onclick=function(){proj(!h.classList.contains('rzutnik'))};function qr(){var e=X==='en',u=new URL(location.href.split('#')[0]);u.searchParams.delete('tryb');u.searchParams.set('lang',X);var d=document.createElement('div');d.id='qr-dlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.innerHTML='<div><h2></h2><p>'+(e?'Scan with your phone camera':'Zeskanuj aparatem telefonu')+'</p><div class="qr"></div><p class="u"></p><button type="button">'+(e?'Close':'Zamknij')+'</button></div>';d.querySelector('h2').textContent=document.title;d.querySelector('.u').textContent=u.href;function close(){d.remove();document.removeEventListener('keydown',k)}function k(ev){if(ev.key==='Escape')close()}d.onclick=function(ev){if(ev.target===d||ev.target.tagName==='BUTTON')close()};document.addEventListener('keydown',k);document.body.append(d);d.querySelector('button').focus();function draw(){new QRCode(d.querySelector('.qr'),{text:u.href,width:560,height:560,correctLevel:QRCode.CorrectLevel.M})}if(window.QRCode)return draw();var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=draw;sc.onerror=function(){d.querySelector('.qr').textContent=e?'No internet connection – the QR code could not be loaded.':'Brak internetu – nie udało się wczytać kodu QR.'};document.head.append(sc)}qb.onclick=qr;var sb=document.getElementById('site-bar');if(matchMedia('(hover: none)').matches){a.addEventListener('click',function(ev){if(!sb.classList.contains('open')){ev.preventDefault();sb.classList.add('open')}});document.addEventListener('click',function(ev){if(!sb.contains(ev.target))sb.classList.remove('open')})}})();</script>
+<!--o-narzedziu--><style>#o-narzedziu{max-width:1180px;margin:0 auto;padding:28px 16px 120px;font:16px/1.6 'Atkinson Hyperlegible',system-ui,sans-serif;color:inherit;position:relative;z-index:0}#o-narzedziu>div{border-top:1.5px solid rgba(128,128,128,.35);padding-top:18px}#o-narzedziu h2{font:800 1.3rem/1.2 'Bricolage Grotesque','Atkinson Hyperlegible',sans-serif;margin:0 0 8px}#o-narzedziu h3{font:700 1.02rem/1.3 'Atkinson Hyperlegible',sans-serif;margin:16px 0 6px}#o-narzedziu p,#o-narzedziu li,#o-narzedziu dd{opacity:.88}#o-narzedziu p{margin:0 0 8px}#o-narzedziu ul{margin:0;padding-left:20px}#o-narzedziu dl{margin:0}#o-narzedziu dt{font-weight:700;margin-top:10px}#o-narzedziu dd{margin:2px 0 0}#o-narzedziu a{color:inherit;font-weight:700}#o-narzedziu .m{font-size:.9rem;margin-top:16px}html[lang=en] #o-narzedziu [lang=pl],html:not([lang=en]) #o-narzedziu [lang=en]{display:none}@media print{#o-narzedziu{display:none}}html[data-seo="europa"] #o-narzedziu [data-v]:not([data-v="europa"]){display:none}</style><section id="o-narzedziu" aria-label="O narzędziu / About this tool"><div data-v="europa" lang="pl"><h2>O narzędziu: Europa polityczna</h2><p>Interaktywna mapa państw Europy. Kliknij państwo, żeby poznać jego podstawowe dane, albo sprawdź, kto należy do NATO, UE, strefy Schengen i strefy euro.</p><h3>Co tu znajdziesz</h3><ul><li>mapa z wszystkimi państwami Europy i listą do wyboru</li><li>stolica, powierzchnia, ludność, flaga i inne podstawowe dane</li><li>mapy członkostwa: NATO, UE, Schengen, strefa euro</li><li>gra z punktami: państwa, stolice i organizacje w dowolnym zestawie, na czas, na trzy życia albo na całej mapie</li></ul><h3>Najczęstsze pytania</h3><dl><dt>Które państwa należą do UE, NATO i strefy Schengen?</dt><dd>Na mapie Europy politycznej można włączyć warstwę członkostwa i od razu zobaczyć państwa Unii Europejskiej, NATO, strefy Schengen i strefy euro. Po kliknięciu państwa pojawia się jego stolica, powierzchnia, ludność i flaga.</dd><dt>Jak nauczyć się państw i stolic Europy?</dt><dd>W zakładce „Zagraj” wybierasz, co chcesz ćwiczyć: państwa, stolice, UE, NATO, strefę Schengen, strefę euro albo wszystko naraz. Odpowiadasz na mapie lub wybierasz jedną z odpowiedzi, zbierasz punkty, a na końcu możesz powtórzyć same błędy.</dd></dl><p class="m">Darmowe narzędzie do nauki dla szkoły podstawowej i liceum – bez logowania i bez reklam. Autor: Bartłomiej Wrona, nauczyciel geografii i biologii. <a href="../index.html?lang=pl">Wszystkie narzędzia</a>.</p></div><div data-v="europa" lang="en"><h2>About this tool: Political map of Europe</h2><p>An interactive map of European countries. Click a country to see its key facts, or check who belongs to NATO, the EU, Schengen and the euro area.</p><h3>What is inside</h3><ul><li>a map of every European country plus a list to choose from</li><li>capital, area, population, flag and other key facts</li><li>membership maps: NATO, EU, Schengen, euro area</li><li>a game with points: countries, capitals and organisations in any combination, timed, with three lives or across the whole map</li></ul><h3>Common questions</h3><dl><dt>Which countries are in the EU, NATO and Schengen?</dt><dd>On the political map of Europe you can switch on a membership layer to see the members of the EU, NATO, the Schengen area and the euro area. Clicking a country shows its capital, area, population and flag.</dd><dt>How can I learn the countries and capitals of Europe?</dt><dd>In the “Play” tab you choose what to practise: countries, capitals, the EU, NATO, Schengen, the euro area or everything at once. You answer on the map or pick one of the answers, collect points, and can repeat just your mistakes at the end.</dd></dl><p class="m">A free learning tool for primary and secondary school – no sign-up and no ads. Made by Bartłomiej Wrona, a geography and biology teacher. <a href="../index.html?lang=en">All tools</a>.</p></div></section><!--o-narzedziu--><style>#site-bar,#site-bar a,#site-bar button,#site-bar span,#report-link,#report-link span{all:unset;box-sizing:border-box}#site-bar{position:fixed;left:14px;bottom:14px;z-index:9999;display:flex;gap:0;align-items:center;padding:5px;background:rgba(253,252,248,.92);border:1px solid rgba(35,31,23,.14);border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}#site-bar a,#site-bar button,#report-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;cursor:pointer;font:700 15px/1 'Atkinson Hyperlegible',system-ui,sans-serif;color:#231f17;white-space:nowrap;transition:background .15s,transform .15s,box-shadow .15s}#site-bar svg{display:block;width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#site-bar #home-link{background:#231f17;color:#fdfcf8!important;padding:0 12px;gap:0;transition:padding .25s,gap .25s,background .15s,transform .15s}#site-bar #home-link .t,#site-bar #home-link .s{display:inline-block;max-width:0;overflow:hidden;opacity:0;transition:max-width .25s,opacity .2s}#site-bar button{max-width:0;padding:0;margin-left:0;opacity:0;overflow:hidden;transition:max-width .25s,opacity .2s,padding .25s,margin .25s,background .15s}@media (hover:hover){#site-bar:hover #home-link{padding:0 18px 0 14px;gap:8px}#site-bar:hover #home-link .t{max-width:320px;opacity:1}#site-bar:hover button{max-width:220px;padding:0 16px;margin-left:4px;opacity:1}}#site-bar:has(:focus-visible) #home-link,#site-bar.open #home-link{padding:0 18px 0 14px;gap:8px}#site-bar:has(:focus-visible) #home-link .t,#site-bar.open #home-link .t{max-width:320px;opacity:1}#site-bar:has(:focus-visible) button,#site-bar.open button{max-width:220px;padding:0 16px;margin-left:4px;opacity:1}#site-bar #home-link:hover{background:#3a3326;transform:translateY(-1px)}#site-bar button:hover{background:rgba(35,31,23,.08)}#site-bar button[aria-pressed=true]{background:#e2b27a}#site-bar a:focus-visible,#site-bar button:focus-visible,#report-link:focus-visible{outline:3px solid #2f6fbf;outline-offset:2px}#report-link{position:fixed;right:14px;bottom:14px;z-index:9999;font-size:14px;background:rgba(253,252,248,.92);border:1px solid rgba(35,31,23,.14);box-shadow:0 6px 24px rgba(0,0,0,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}#report-link:hover{transform:translateY(-1px)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #site-bar,:root:not([data-theme=light]) #report-link{background:rgba(30,27,21,.92);border-color:rgba(236,230,218,.18)}:root:not([data-theme=light]) #site-bar button,:root:not([data-theme=light]) #report-link{color:#ece6da}:root:not([data-theme=light]) #site-bar button:hover{background:rgba(236,230,218,.1)}:root:not([data-theme=light]) #site-bar #home-link{background:#e2b27a;color:#1a140c!important}:root:not([data-theme=light]) #site-bar #home-link:hover{background:#ecc391}:root:not([data-theme=light]) #site-bar button[aria-pressed=true]{background:#e2b27a;color:#1a140c}}:root[data-theme=dark] #site-bar,:root[data-theme=dark] #report-link{background:rgba(30,27,21,.92);border-color:rgba(236,230,218,.18)}:root[data-theme=dark] #site-bar button,:root[data-theme=dark] #report-link{color:#ece6da}:root[data-theme=dark] #site-bar button:hover{background:rgba(236,230,218,.1)}:root[data-theme=dark] #site-bar #home-link{background:#e2b27a;color:#1a140c!important}:root[data-theme=dark] #site-bar #home-link:hover{background:#ecc391}:root[data-theme=dark] #site-bar button[aria-pressed=true]{background:#e2b27a;color:#1a140c}html{scroll-padding-bottom:96px}html.rzutnik{scroll-padding-bottom:124px}@media (max-width:760px){#site-bar{padding:4px}#site-bar #home-link .t{max-width:0!important;opacity:0!important}#site-bar:has(:focus-visible) #home-link .s,#site-bar.open #home-link .s,#site-bar:hover #home-link .s{max-width:220px;opacity:1}#site-bar button:not(#theme-btn){max-width:0!important;padding:0!important;margin:0!important;opacity:0!important}#site-bar:has(:focus-visible) #theme-btn,#site-bar.open #theme-btn,#site-bar:hover #theme-btn{padding:0 12px}#site-bar #theme-btn .t{display:none}#report-link .t{display:none}#report-link{padding:0 14px}}@media (prefers-reduced-motion:reduce){#site-bar *{transition:none!important}}@media print{#site-bar,#report-link,#qr-dlg{display:none!important}}html.rzutnik body{zoom:1.3}#qr-dlg{position:fixed;inset:0;z-index:10000;background:rgba(15,18,14,.75);display:grid;place-items:center;padding:16px}#qr-dlg>div{background:#fff;color:#111;border-radius:20px;padding:24px;text-align:center;max-width:94vw;font:400 16px/1.4 'Atkinson Hyperlegible',system-ui,sans-serif}#qr-dlg h2{margin:0 0 4px;font:800 1.6rem/1.2 'Bricolage Grotesque','Atkinson Hyperlegible',sans-serif}#qr-dlg .qr{display:grid;place-items:center;margin:14px auto}#qr-dlg .qr img,#qr-dlg .qr canvas{width:min(62vh,80vw,560px)!important;height:auto!important;image-rendering:pixelated}#qr-dlg .u{word-break:break-all;color:#555;font-size:.9rem;margin:0 0 14px}#qr-dlg button{font:700 1rem 'Atkinson Hyperlegible',sans-serif;cursor:pointer;border:1.5px solid #dcd4c3;background:#fdfcf8;color:#231f17;border-radius:12px;padding:10px 18px}</style><div id="site-bar"><a id="home-link" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg><span class="t">Wróć do wszystkich narzędzi</span><span class="s">Wszystkie narzędzia</span></a><button type="button" id="qr-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM14 20.5h1.5M20.5 14v1.5"/></svg><span class="t">Kod QR</span></button><button type="button" id="proj-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><span class="t">Rzutnik</span></button><button type="button" id="theme-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="t">Tryb ciemny</span></button></div><a id="report-link" href="../index.html?zglos=geografia/europa-polityczna"><span aria-hidden="true">🐞</span><span class="t">Zgłoś błąd</span></a><script>(function(){var a=document.getElementById('home-link'),r=document.getElementById('report-link'),qb=document.getElementById('qr-btn'),pb=document.getElementById('proj-btn'),tb=document.getElementById('theme-btn'),h=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),p=new URLSearchParams(location.search),l=p.get('lang'),X='pl';var q=(p.get('tryb')==='generator'?'&tryb=generator':'')+(p.get('czesc')==='czas'?'&czesc=czas':'')+(/^(geo|bio)$/.test(p.get('przedmiot'))?'&przedmiot='+p.get('przedmiot'):'');try{l=l||localStorage.getItem('siteLang')}catch(e){}function dk(){var t=h.getAttribute('data-theme');return t?t==='dark':mq.matches}function th(){if(!tb)return;var d=dk(),e=X==='en';tb.firstChild.outerHTML=d?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';tb.lastChild.textContent=d?(e?'Light mode':'Tryb jasny'):(e?'Dark mode':'Tryb ciemny');tb.title=d?(e?'Switch to light mode':'Przełącz na tryb jasny'):(e?'Switch to dark mode':'Przełącz na tryb ciemny');tb.setAttribute('aria-label',tb.title)}if(tb)tb.onclick=function(){var m=dk()?'light':'dark';h.setAttribute('data-theme',m);try{localStorage.setItem('zunMotyw',m)}catch(e){}th();dispatchEvent(new CustomEvent('zun-motyw',{detail:m}))};try{mq.addEventListener('change',th)}catch(e){}function s(x){X=x=x==='en'?'en':'pl';var e=x==='en';a.children[1].textContent=e?'Back to all tools':'Wróć do wszystkich narzędzi';a.lastChild.textContent=e?'All tools':'Wszystkie narzędzia';a.title=e?'Go back to the list of all tools':'Wróć do strony głównej z listą wszystkich narzędzi';a.href='../index.html?lang='+x;r.lastChild.textContent=e?'Report a bug':'Zgłoś błąd';r.href='../index.html?lang='+x+'&zglos=geografia/europa-polityczna'+q;qb.lastChild.textContent=e?'QR code':'Kod QR';qb.title=e?'Show a QR code for this tool':'Pokaż kod QR do tego narzędzia';pb.lastChild.textContent=e?'Projector':'Rzutnik';pb.title=e?'Enlarge everything for the classroom screen':'Powiększ wszystko do wyświetlania na tablicy';th()}s(h.lang);new MutationObserver(function(){s(h.lang)}).observe(h,{attributes:true,attributeFilter:['lang']});function proj(on){h.classList.toggle('rzutnik',on);pb.setAttribute('aria-pressed',on);try{localStorage.setItem('zunRzutnik',on?'1':'')}catch(e){}}var on=false;try{on=localStorage.getItem('zunRzutnik')==='1'}catch(e){}proj(on);pb.onclick=function(){proj(!h.classList.contains('rzutnik'))};function qr(){var e=X==='en',u=new URL(location.href.split('#')[0]);u.searchParams.delete('tryb');u.searchParams.set('lang',X);var d=document.createElement('div');d.id='qr-dlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.innerHTML='<div><h2></h2><p>'+(e?'Scan with your phone camera':'Zeskanuj aparatem telefonu')+'</p><div class="qr"></div><p class="u"></p><button type="button">'+(e?'Close':'Zamknij')+'</button></div>';d.querySelector('h2').textContent=document.title;d.querySelector('.u').textContent=u.href;function close(){d.remove();document.removeEventListener('keydown',k)}function k(ev){if(ev.key==='Escape')close()}d.onclick=function(ev){if(ev.target===d||ev.target.tagName==='BUTTON')close()};document.addEventListener('keydown',k);document.body.append(d);d.querySelector('button').focus();function draw(){new QRCode(d.querySelector('.qr'),{text:u.href,width:560,height:560,correctLevel:QRCode.CorrectLevel.M})}if(window.QRCode)return draw();var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=draw;sc.onerror=function(){d.querySelector('.qr').textContent=e?'No internet connection – the QR code could not be loaded.':'Brak internetu – nie udało się wczytać kodu QR.'};document.head.append(sc)}qb.onclick=qr;var sb=document.getElementById('site-bar');if(matchMedia('(hover: none)').matches){a.addEventListener('click',function(ev){if(!sb.classList.contains('open')){ev.preventDefault();sb.classList.add('open')}});document.addEventListener('click',function(ev){if(!sb.contains(ev.target))sb.classList.remove('open')})}})();</script>
 <!--stats--><script>window.goatcounter={path:function(){return location.pathname.replace(/index\.html$/,"")}}</script><script data-goatcounter="https://zun.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!--stats-->
 </body>
 </html>

@@ -51,7 +51,11 @@ FAQ = {
   ('Które państwa należą do UE, NATO i strefy Schengen?',
    'Na mapie Europy politycznej można włączyć warstwę członkostwa i od razu zobaczyć państwa Unii Europejskiej, NATO, strefy Schengen i strefy euro. Po kliknięciu państwa pojawia się jego stolica, powierzchnia, ludność i flaga.',
    'Which countries are in the EU, NATO and Schengen?',
-   'On the political map of Europe you can switch on a membership layer to see the members of the EU, NATO, the Schengen area and the euro area. Clicking a country shows its capital, area, population and flag.')],
+   'On the political map of Europe you can switch on a membership layer to see the members of the EU, NATO, the Schengen area and the euro area. Clicking a country shows its capital, area, population and flag.'),
+  ('Jak nauczyć się państw i stolic Europy?',
+   'W zakładce „Zagraj” wybierasz, co chcesz ćwiczyć: państwa, stolice, UE, NATO, strefę Schengen, strefę euro albo wszystko naraz. Odpowiadasz na mapie lub wybierasz jedną z odpowiedzi, zbierasz punkty, a na końcu możesz powtórzyć same błędy.',
+   'How can I learn the countries and capitals of Europe?',
+   'In the “Play” tab you choose what to practise: countries, capitals, the EU, NATO, Schengen, the euro area or everything at once. You answer on the map or pick one of the answers, collect points, and can repeat just your mistakes at the end.')],
  'poziomice': [
   ('Jak obliczyć wysokość względną?',
    'Wysokość względna to różnica wysokości bezwzględnych dwóch punktów. Szczyt na 850 m n.p.m. wznosi się 600 m nad dolinę leżącą na 250 m n.p.m.',
