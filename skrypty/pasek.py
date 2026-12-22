@@ -99,9 +99,9 @@ def bar(home, rel, follows_html_lang):
         "qb=document.getElementById('qr-btn'),pb=document.getElementById('proj-btn'),tb=document.getElementById('theme-btn'),h=document.documentElement,"
         "mq=matchMedia('(prefers-color-scheme: dark)'),"
         "p=new URLSearchParams(location.search),l=p.get('lang'),X='pl';"
-        # generator, rachuba czasu i wykresy z geografii/biologii to osobne pozycje w formularzu zgłoszeń
+        # generator, rachuba czasu, gry i wykresy z geografii/biologii to osobne pozycje w formularzu zgłoszeń
         "var q=(p.get('tryb')==='generator'?'&tryb=generator':'')+(p.get('czesc')==='czas'?'&czesc=czas':'')"
-        "+(/^(geo|bio)$/.test(p.get('przedmiot'))?'&przedmiot='+p.get('przedmiot'):'');"
+        "+(/^(geo|bio)$/.test(p.get('przedmiot'))?'&przedmiot='+p.get('przedmiot'):'')+(p.get('tab')==='gra'?'&tab=gra':'');"
         "try{l=l||localStorage.getItem('siteLang')}catch(e){}"
         # motyw: wybór zapisany w zunMotyw (wspólny dla wszystkich narzędzi), bez wyboru – ustawienie systemu
         "function dk(){var t=h.getAttribute('data-theme');return t?t==='dark':mq.matches}"

@@ -87,6 +87,16 @@ section.contest{margin-top:40px}
 .contest-tx{display:flex;flex-direction:column;gap:4px}
 .contest-tx b{font:800 1.35rem/1.2 'Bricolage Grotesque','Atkinson Hyperlegible',sans-serif}
 .contest-tx>span{font-size:.95rem;color:var(--muted)}
+/* zakładki Narzędzia / Gry; przy wyszukiwaniu widać wyniki z obu */
+.views{display:flex;justify-content:center;gap:8px;margin:0 0 24px}
+.views button{font:800 1.15rem 'Bricolage Grotesque','Atkinson Hyperlegible',sans-serif;cursor:pointer;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:10px 24px;min-height:48px}
+.views button:hover{border-color:var(--acc)}
+.views button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.views[hidden]{display:none}
+.games{margin-bottom:40px}
+.games>h2{font-size:1.6rem;margin:0 0 6px}
+.games>p{margin:0 0 14px;color:var(--muted)}
+.contest-tx small{font-weight:700;font-size:.78rem;color:var(--acc-t)}
 section.gens>h2{font-size:1.6rem;margin:0 0 6px}
 section.gens>p{margin:0 0 14px;color:var(--muted)}
 .gens .subj h3{margin:0;font-size:1.3rem}
@@ -170,6 +180,19 @@ dialog::backdrop{background:rgba(15,18,14,.6)}
     <span id="searchInfo" aria-live="polite"></span>
   </div>
 
+  <div class="views" role="tablist" id="views">
+    <button type="button" role="tab" id="tab-narzedzia" data-view="narzedzia" aria-controls="p-narzedzia" aria-selected="true"><span aria-hidden="true">🧰</span> <span data-l="pl">Narzędzia</span><span data-l="en">Tools</span></button>
+    <button type="button" role="tab" id="tab-gry" data-view="gry" aria-controls="p-gry" aria-selected="false" tabindex="-1"><span aria-hidden="true">🎮</span> <span data-l="pl">Gry</span><span data-l="en">Games</span></button>
+  </div>
+
+  <section class="games" id="p-gry" role="tabpanel" aria-labelledby="tab-gry" hidden>
+    <h2><span data-l="pl">Gry</span><span data-l="en">Games</span></h2>
+    <p data-l="pl">Punkty, rekordy i polowanie na ćmy. Przy okazji czegoś się nauczysz.</p>
+    <p data-l="en">Points, records and moth hunting. You will learn something along the way.</p>
+    <div class="contest-grid" id="gameList"></div>
+  </section>
+
+  <div id="p-narzedzia" role="tabpanel" aria-labelledby="tab-narzedzia">
   <div class="subjects">
     <section class="subj" id="geografia">
       <div class="subj-head"><img src="img/geografia.jpg" alt=""><h2><span data-l="pl">Geografia</span><span data-l="en">Geography</span></h2></div>
@@ -234,6 +257,7 @@ dialog::backdrop{background:rgba(15,18,14,.6)}
       </div>
     </div>
   </section>
+  </div>
 
   <footer>
     <p data-l="pl">Korzystajcie, uczcie się, zdajcie te sprawdziany i żyjcie długo i szczęśliwie. Pamiętajcie tylko, kto Wam to wszystko ogarnął. Autor tej strony nie oczekuje wiele. Wystarczy dozgonna wdzięczność, pomnik przed szkołą i ewentualnie Nobel. Kolejność dowolna.</p>
@@ -443,7 +467,7 @@ const TOOLS = [
        ['najważniejsze pojęcia: gen, allel, genotyp, fenotyp','kreator krzyżówek z szachownicą Punnetta','zadania z rozwiązaniami, także dziedziczenie sprzężone z płcią i grupy krwi']],
    en:['Genetic crosses','Punnett squares, patterns of inheritance and practice problems with worked solutions.',
        ['key terms: gene, allele, genotype, phenotype','cross builder with a Punnett square','problems with solutions, including sex-linked traits and blood groups']]},
-  {id:'dobor', s:'bio', file:'biologia/dobor-naturalny.html', lang:'full',
+  {id:'dobor', gra:1, ic:'🐦', s:'bio', file:'biologia/dobor-naturalny.html', lang:'full',
    pl:['Dobór naturalny – gra','Jesteś ptakiem i polujesz na ćmy siedzące na korze. Ocalałe się rozmnażają, a Ty patrzysz, jak z pokolenia na pokolenie zmienia się populacja. Do tego pojęcia z ekologii i ewolucji z ćwiczeniami.',
        ['gra w dwóch scenariuszach: fabryki dymią albo powietrze się oczyszcza','wykres ubarwienia populacji w kolejnych pokoleniach','własne doświadczenia: bez mutacji, bez zmienności, ze śmiercią losową','pojęcia z przykładami: siedlisko, nisza ekologiczna, dobór naturalny, sztuczny i płciowy, dowody ewolucji','typowe błędy, historia krępaka nabrzozaka, ćwiczenia i quiz z wyjaśnieniami']],
    en:['Natural selection – the game','You are a bird hunting moths on tree bark. The survivors breed and you watch the population change from generation to generation. Plus key terms in ecology and evolution with practice.',
@@ -458,6 +482,22 @@ const TOOLS = [
        ['wykres z dwiema osiami krok po kroku – suwak pokazuje odczyt na obu osiach','ćwiczenia na trzech poziomach: odczyt, porównania, obliczenia','po odpowiedzi wykres pokazuje, jak odczytać wartość','procenty a punkty procentowe, promile, amplitudy – z podpowiedzią, gdy pomylisz jednostki','zadania „prawda/fałsz” jak na konkursach']],
    en:['Charts and tables','A trainer for reading charts and tables with biology data: heart rate, glucose and insulin, photosynthesis, enzymes, populations. Reading one and two axes, comparing and calculating.',
        ['dual-axis charts step by step – a slider shows the reading on both axes','practice at three levels: reading, comparing, calculating','after you answer, the chart shows how to read the value','percent vs percentage points, per mille, ranges – with a hint when you mix up units','true/false statements like in contests']]},
+  // gry: osobna zakładka „Gry”; część to zakładka większego narzędzia otwierana przez ?tab=gra
+  {id:'europa-gra', gra:1, ic:'🗺️', s:'geo', file:'geografia/europa-polityczna.html', q:'&tab=gra', lang:'full',
+   pl:['Państwa Europy – gra','Państwa, stolice i organizacje na mapie Europy. Wybierasz, co ćwiczysz, zbierasz punkty i bijesz własny rekord.',
+       ['państwa, stolice, UE, NATO, Schengen i strefa euro w dowolnym zestawie','gra na czas, na trzy życia albo na całej mapie','powtórka samych błędów na koniec']],
+   en:['Countries of Europe – the game','Countries, capitals and organisations on a map of Europe. Choose what to practise, collect points and beat your own record.',
+       ['countries, capitals, the EU, NATO, Schengen and the euro area in any combination','play against the clock, with three lives or across the whole map','repeat just your mistakes at the end']]},
+  {id:'panstwa-gra', gra:1, ic:'🔎', s:'geo', file:'geografia/dane-o-panstwach.html', q:'&tab=gra', lang:'full',
+   pl:['Zgadnij państwo','Dostajesz region i sześć liczb, m.in. ludność, PKB na osobę i powierzchnię. Które z czterech państw do nich pasuje?',
+       ['losowe państwa z całego świata','prawdziwe dane Banku Światowego (potrzebny internet)','licznik dobrych odpowiedzi']],
+   en:['Guess the country','You get a region and six numbers, including population, GDP per person and area. Which of the four countries do they match?',
+       ['random countries from around the world','real World Bank data (internet needed)','a count of your correct answers']]},
+  {id:'taksonomia-gra', gra:1, ic:'🦊', s:'bio', file:'biologia/taksonomia.html', q:'&tab=gra', lang:'full',
+   pl:['Kto jest bliżej spokrewniony?','Z trzech gatunków wybierasz dwa najbliżej spokrewnione. Do tego zagadki o zaskakujących pokrewieństwach.',
+       ['losowe trójki gatunków i licznik wyników','po odpowiedzi porównanie klasyfikacji wszystkich trzech gatunków','zagadki z wyjaśnieniami']],
+   en:['Who is more closely related?','Pick the two most closely related species out of three. Plus puzzles about surprising relatives.',
+       ['random sets of three species and a score','after each answer, a comparison of how all three are classified','puzzles with explanations']]},
   // generatory: te same pliki otwierane z ?tryb=generator (karty pracy, grupy, klucz)
   {id:'gen-wspolrzedne', g:1, s:'geo', file:'geografia/wspolrzedne-geograficzne.html', lang:'full',
    pl:['Współrzędne geograficzne','Zestawy zadań z mapą do odczytywania i zaznaczania współrzędnych.',['wybór obszaru, rodzaju siatki i dokładności','plik Word i wydruk','klucz odpowiedzi']],
@@ -494,14 +534,14 @@ const TOOLS = [
    en:['Crosswords and word searches','Crosswords and word searches in Polish for biology, grades 5–8. You choose the topics and the hidden solution word.',['a crossword with a solution column, a classic crossword or a word search, each with a solution word','20 topics arranged by grade, your own words and editable clues','groups A and B, Word file, printout and answer key']]},
 ];
 const UI = {
-  pl:{geo:'Geografia',bio:'Biologia',gen:'Generator',inside:'Co znajdziesz w środku',go:'Uruchom narzędzie →',close:'Wróć',
+  pl:{geo:'Geografia',bio:'Biologia',gen:'Generator',game:'Gra',play:'Zagraj →',inside:'Co znajdziesz w środku',go:'Uruchom narzędzie →',close:'Wróć',
       report:'Coś nie działa? Zgłoś',general:'Ogólnie / strona główna',
       repPh:'Co się stało albo co warto dodać? Jeśli to błąd: co klikasz i co się wtedy dzieje.',
       sending:'Wysyłam…',thanks:'Dzięki! Zgłoszenie dotarło do autora.',fail:'Nie udało się wysłać. Sprawdź internet i spróbuj ponownie za chwilę.',
       full:'🇵🇱 🇬🇧 Dostępne po polsku i po angielsku.',plonly:'🇵🇱 Tylko po polsku.',contest:'🇵🇱 Tylko po polsku – to zadania z polskiego konkursu.',
       title:'Zakład utylizacji niewiedzy – narzędzia do nauki geografii i biologii',
       searchPh:'Szukaj, np. mejoza, skala, klimat', found:n => 'znaleziono: ' + n, none:'Nic tu nie pasuje.'},
-  en:{geo:'Geography',bio:'Biology',gen:'Generator',inside:"What's inside",go:'Open the tool →',close:'Back',
+  en:{geo:'Geography',bio:'Biology',gen:'Generator',game:'Game',play:'Play →',inside:"What's inside",go:'Open the tool →',close:'Back',
       report:'Something wrong? Report it',general:'General / home page',
       repPh:"What happened, or what would be worth adding? If it's a bug: what do you click and what happens then.",
       sending:'Sending…',thanks:'Thanks! Your message has reached the author.',fail:"Couldn't send it. Check your internet connection and try again in a moment.",
@@ -516,7 +556,7 @@ let L = document.documentElement.lang === 'en' ? 'en' : 'pl';
 function renderLists(){
   document.querySelectorAll('.tools').forEach(ul => {
     ul.innerHTML = '';
-    TOOLS.filter(t => t.s === ul.dataset.subject && !t.g === !ul.dataset.gen && !t.solo).forEach(t => {
+    TOOLS.filter(t => t.s === ul.dataset.subject && !t.g === !ul.dataset.gen && !t.solo && !t.gra).forEach(t => {
       const li = document.createElement('li'), b = document.createElement('button');
       b.type = 'button'; b.dataset.tool = t.id;
       b.textContent = t[L][0];
@@ -525,6 +565,38 @@ function renderLists(){
     });
   });
 }
+
+function renderGames(){
+  $('#gameList').replaceChildren(...TOOLS.filter(t => t.gra).map(t => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'contest-btn'; b.dataset.tool = t.id;
+    const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = txt; return e; };
+    const ic = el('span', 'contest-ic', t.ic), tx = el('span', 'contest-tx', ''); ic.setAttribute('aria-hidden', 'true');
+    tx.append(el('small', '', UI[L][t.s]), el('b', '', t[L][0]), el('span', '', t[L][1]));
+    b.append(ic, tx); return b;
+  }));
+}
+
+// Zakładki Narzędzia / Gry: adres #gry prowadzi prosto do gier, a wybór pamiętamy do zamknięcia karty (powrót z gry)
+let view = 'narzedzia';
+const homeUrl = () => location.pathname + location.search + (view === 'gry' ? '#gry' : '');
+function showPanels(){
+  const s = !!$('#toolSearch').value.trim();
+  $('#views').hidden = s;
+  $('#p-narzedzia').hidden = !s && view !== 'narzedzia';
+  $('#p-gry').hidden = s ? !$('#gameList .contest-btn:not([hidden])') : view !== 'gry';
+}
+function setView(v){
+  view = v;
+  document.querySelectorAll('[data-view]').forEach(b => { const on = b.dataset.view === v; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+  try { sessionStorage.setItem('zunZakladka', v); } catch(e) {}
+  showPanels();
+}
+$('#views').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) { setView(b.dataset.view); history.replaceState(null, '', homeUrl()); } });
+$('#views').addEventListener('keydown', e => {
+  if (!/^Arrow(Left|Right)$/.test(e.key)) return;
+  const b = $('[data-view]:not([data-view="' + view + '"])'); b.click(); b.focus();
+});
+addEventListener('hashchange', () => { if (location.hash === '#gry') setView('gry'); });
 
 // Wyszukiwarka: dopasowuje nazwę, opis i listę „co w środku” w obu językach, bez polskich znaków
 const norm = x => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
@@ -542,7 +614,8 @@ function applySearch(){
     n += shown;
     if (!shown && words.length) { const p = document.createElement('li'); p.className = 'none'; p.textContent = UI[L].none; ul.append(p); }
   });
-  document.querySelectorAll('.contest-btn').forEach(b => { const ok = hit(TOOLS.find(t => t.id === b.dataset.tool)); b.hidden = !ok; if (ok && L === 'pl') n++; });
+  document.querySelectorAll('.contest-btn').forEach(b => { const t = TOOLS.find(t => t.id === b.dataset.tool), ok = hit(t); b.hidden = !ok; if (ok && (t.gra || L === 'pl')) n++; });
+  showPanels();
   $('#searchInfo').textContent = words.length ? UI[L].found(n) : '';
 }
 $('#toolSearch').addEventListener('input', applySearch);
@@ -554,6 +627,7 @@ function setLang(l){
   document.querySelectorAll('.langsw button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l));
   try { localStorage.setItem('siteLang', l); } catch(e) {}
   renderLists();
+  renderGames();
   $('#toolSearch').placeholder = UI[l].searchPh;
   applySearch();
   renderReportTools();
@@ -597,9 +671,10 @@ $('#repForm').addEventListener('submit', async e => {
 
 function openTool(id){
   const t = TOOLS.find(x => x.id === id); if (!t) return;
+  if (!$('#toolSearch').value.trim()) setView(t.gra ? 'gry' : 'narzedzia');
   const [name, desc, items] = t[L], u = UI[L];
   $('#dlgImg').src = IMG[t.s];
-  $('#dlgSubj').textContent = t.g ? u.gen + ' · ' + u[t.s] : u[t.s];
+  $('#dlgSubj').textContent = (t.g ? u.gen + ' · ' : t.gra ? u.game + ' · ' : '') + u[t.s];
   $('#dlgTitle').textContent = name;
   $('#dlgDesc').textContent = desc;
   $('#dlgInside').textContent = u.inside;
@@ -608,7 +683,7 @@ function openTool(id){
   $('#dlgClose').textContent = u.close;
   $('#dlgReport').textContent = u.report;
   $('#dlgReport').dataset.reportTool = id;
-  $('#dlgGo').textContent = u.go;
+  $('#dlgGo').textContent = t.gra ? u.play : u.go;
   $('#dlgGo').href = t.file + '?lang=' + L + (t.q || '') + (t.g ? '&tryb=generator' : '');
   history.replaceState(null, '', '#' + id);
   $('#dlg').showModal();
@@ -623,18 +698,20 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-close-report]')) return $('#report').close();
 });
 $('#report').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
-$('#report').addEventListener('close', () => history.replaceState(null, '', location.pathname));
+$('#report').addEventListener('close', () => history.replaceState(null, '', location.pathname + (view === 'gry' ? '#gry' : '')));
 $('#about').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
-$('#about').addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
+$('#about').addEventListener('close', () => history.replaceState(null, '', homeUrl()));
 $('#dlgClose').onclick = () => $('#dlg').close();
 $('#dlg').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
-$('#dlg').addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
+$('#dlg').addEventListener('close', () => history.replaceState(null, '', homeUrl()));
 
 setLang(L);
+let lastView = null; try { lastView = sessionStorage.getItem('zunZakladka'); } catch(e) {}
+if (location.hash === '#gry' || lastView === 'gry') setView('gry');
 // ?zglos=geografia/poziomice – link „Zgłoś błąd” z wnętrza narzędzia
 const fromTool = new URLSearchParams(location.search).get('zglos');
-// tryb generatora i część pliku (?czesc=, ?przedmiot=) wskazują właściwą pozycję, gdy kilka narzędzi dzieli jeden plik
-const rp = new URLSearchParams(location.search), rq = ['czesc','przedmiot'].filter(k => rp.get(k)).map(k => '&' + k + '=' + rp.get(k)).join('');
+// tryb generatora i część pliku (?czesc=, ?przedmiot=, ?tab=gra) wskazują właściwą pozycję, gdy kilka narzędzi dzieli jeden plik
+const rp = new URLSearchParams(location.search), rq = ['czesc','przedmiot','tab'].filter(k => rp.get(k)).map(k => '&' + k + '=' + rp.get(k)).join('');
 const fromList = TOOLS.filter(t => t.file === fromTool + '.html');
 if (fromTool !== null) openReport((fromList.find(t => !t.g === (rp.get('tryb') !== 'generator') && (t.q || '') === rq) || fromList.find(t => !t.g) || {}).id);
 else if (location.hash === '#zglos') openReport();

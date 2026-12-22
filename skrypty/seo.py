@@ -7,7 +7,7 @@ i odpowiedzi z seo_teksty.py. Można puszczać wielokrotnie – zastępuje poprz
 
 Narzędzia przełączają język parametrem ?lang=en, więc wersja angielska ma osobny adres.
 Adres kanoniczny i hreflang ustawia skrypt w <head>, bo zależą od parametrów adresu
-(?lang=en, ?czesc=czas, ?przedmiot=bio, ?tryb=generator). Google wykonuje JavaScript,
+(?lang=en, ?czesc=czas, ?przedmiot=bio, ?tab=gra, ?tryb=generator). Google wykonuje JavaScript,
 a sitemap podaje te same pary PL/EN bez potrzeby uruchamiania skryptu.
 """
 import datetime, html, json, pathlib, re, subprocess, sys, tempfile
@@ -76,7 +76,7 @@ def ld(v, en):
     o = {'@context': 'https://schema.org', '@type': 'LearningResource',
          'name': (('Generator kart pracy: ' if not en else 'Worksheet generator: ') + name) if gen else name,
          'description': desc, 'url': url(t['file'], v['q'], en), 'inLanguage': L,
-         'learningResourceType': ('worksheet' if gen else 'interactive resource'),
+         'learningResourceType': ('worksheet' if gen else 'educational game' if t.get('gra') else 'interactive resource'),
          'educationalLevel': ['szkoła podstawowa', 'liceum'] if not en else ['primary school', 'secondary school'],
          'audience': {'@type': 'EducationalAudience', 'educationalRole': 'teacher' if gen else 'student'},
          'about': {'@type': 'Thing', 'name': subj},
@@ -121,7 +121,7 @@ def section(file, vs):
         t = v['t']; gen = bool(t.get('g'))
         for L in (['pl', 'en'] if v['en'] else ['pl']):
             pl = L == 'pl'; name, desc, items = t[L]
-            h2 = (('Generator kart pracy: ' if pl else 'Worksheet generator: ') + name) if gen else (('O narzędziu: ' if pl else 'About this tool: ') + name)
+            h2 = (('Generator kart pracy: ' if pl else 'Worksheet generator: ') + name) if gen else ((('O grze: ' if pl else 'About this game: ') if t.get('gra') else ('O narzędziu: ' if pl else 'About this tool: ')) + name)
             s = f'<div data-v="{v["k"]}" lang="{L}"><h2>{e(h2)}</h2><p>{e(desc)}</p>'
             s += f'<h3>{"Co tu znajdziesz" if pl else "What is inside"}</h3><ul>' + ''.join(f'<li>{e(x)}</li>' for x in items) + '</ul>'
             qa = [] if gen else FAQ.get(t['id'], [])

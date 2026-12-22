@@ -8,14 +8,14 @@ Darmowe, interaktywne narzędzia do nauki geografii i biologii dla szkoły podst
 
 ## Co tu jest
 
-- `index.html` – strona główna z listą narzędzi, generatorami kart pracy i formularzem zgłoszeń.
+- `index.html` – strona główna z listą narzędzi, zakładką „Gry” (`#gry`), generatorami kart pracy i formularzem zgłoszeń.
 - `geografia/` – narzędzia do geografii (współrzędne, skala i czas, mapy, poziomice, klimat, pogoda, minerały i skały, ruchy Ziemi, Układ Słoneczny i inne).
 - `biologia/` – narzędzia do biologii (komórki, podział komórki, DNA, laboratorium, układy narządów, genetyka, dobór naturalny, taksonomia i inne).
 - `krzyzowka.html` – generator krzyżówek i wykreślanek z geografii i biologii.
 - `wykresy-i-tabele.html` – trener czytania wykresów i tabel.
 - `img/` – grafiki strony głównej.
 
-Każde narzędzie to jeden samodzielny plik HTML – bez instalacji i bez budowania. Generatory kart pracy to te same pliki otwierane z parametrem `?tryb=generator`.
+Każde narzędzie to jeden samodzielny plik HTML – bez instalacji i bez budowania. Generatory kart pracy to te same pliki otwierane z parametrem `?tryb=generator`, a gry będące częścią większego narzędzia – z `?tab=gra`.
 
 ## Jak uruchomić u siebie
 
