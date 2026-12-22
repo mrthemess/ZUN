@@ -11,6 +11,10 @@ FAQ = {
    'What is the difference between latitude and longitude?',
    'Latitude says how far a point is from the equator (0–90°N or S), and longitude how far it is from the prime meridian (0–180°E or W).')],
  'skala': [
+  ('Co oznacza skala 1:500?',
+   'Plan jest 500 razy mniejszy od terenu, więc 1 cm na planie to 500 cm, czyli 5 m w terenie. Boisko o długości 100 m ma na takim planie 20 cm.',
+   'What does a scale of 1:500 mean?',
+   'The plan is 500 times smaller than the real place, so 1 cm on the plan is 500 cm, i.e. 5 m, on the ground. A pitch 100 m long is 20 cm long on such a plan.'),
   ('Jak obliczyć odległość w terenie ze skali mapy?',
    'Odległość na mapie mnożysz przez mianownik skali, a wynik zamieniasz na metry lub kilometry. Przykład: 4 cm na mapie w skali 1:50 000 to 4 × 50 000 = 200 000 cm, czyli 2 km.',
    'How do you work out a real distance from the map scale?',
