@@ -71,7 +71,7 @@ def zmienne(plik, ciemna):
 
 def proste_rogi(html):
     """Lista reguł narzędzia z zaokrągleniem w px/rem; koła (50% albo równe boki) zostają kołami."""
-    css = re.sub(r'/\*.*?\*/', '', '\n'.join(re.findall(r'<style(?! id="zun-(?:skora|ikony))[^>]*>(.*?)</style>', html, re.S)), flags=re.S)
+    css = re.sub(r'/\*.*?\*/', '', '\n'.join(re.findall(r'<style(?! id="zun-(?:skora|ikony|nowa))[^>]*>(.*?)</style>', html, re.S)), flags=re.S)
     out = []
     for sel, dekl in re.findall(r'([^{}]+)\{([^{}]*)\}', css):
         r = re.search(r'border(?:-[a-z]+)*-radius:([^;]+)', dekl)
@@ -255,7 +255,8 @@ def naloz(plik, t):
         przed = re.sub(r'<(?:div|nav) class="(?:tabs|main-tabs|groups)"[^>]*>|<div id="tabs"[^>]*>', lambda m: klasa(m[0], 'zg-zak'), przed, count=1)
     font = f'<link rel="stylesheet" href="{FONT}">'
     nazwa = "<script>(function(){var h=document.documentElement;function s(){var e=h.lang==='en';document.querySelectorAll('[data-zg-n]').forEach(function(x){x.textContent=e?'Back':'Powrót'});document.querySelectorAll('.zg-pl').forEach(function(x){x.textContent=e?'Map of Poland':'Mapa Polski'})}s();new MutationObserver(s).observe(h,{attributes:true,attributeFilter:['lang']})})();</script>"
-    k = glowa.index('</head>')
+    k = glowa.find('<style id="zun-nowa">')   # narzędzia z globusową sceną poprawiają skórę, więc ich style są po niej
+    if k < 0: k = glowa.index('</head>')
     glowa = glowa[:k] + A + font + js + styl(plik, glowa + cialo) + B + glowa[k:]
     k = po.rindex('</body>')
     return glowa + przed + po[:k] + A + nazwa + B + po[k:]
