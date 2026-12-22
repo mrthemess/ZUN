@@ -78,6 +78,23 @@ table.pun th.corner{background:none}
 .status{font-size:.88rem;color:var(--muted)}
 .note{font-size:.88rem;color:var(--muted)}
 @media (max-width:880px){.builder{grid-template-columns:1fr}.builder aside{position:static}.res{grid-template-columns:1fr}.hr{align-items:flex-start}}
+.bd{margin:0 0 12px;padding:12px 14px;border:1.5px dashed var(--line);border-radius:12px}
+.bd h3{margin:0;font-size:1.05rem}.bd .note{margin:2px 0 8px}
+.bd .tray,.bd .par,.bd .act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bd .par{margin:12px 0 8px;gap:8px 12px}.bd .par>span{display:inline-flex;align-items:center;gap:6px}.bd .act{margin-top:8px}
+.chip,.slot{font:inherit;font-weight:700;color:var(--ink);border-radius:10px;min-height:44px;min-width:58px;padding:6px 10px;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.chip{background:var(--paper);border:2px solid var(--acc);cursor:grab;touch-action:none}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.slot{background:var(--bg);border:2px dashed var(--muted);width:100%}.bd .par .slot{width:auto;min-width:78px}
+.slot.full{background:var(--paper);border-style:solid;cursor:grab;touch-action:none}
+.slot.over{border-color:var(--focus);box-shadow:0 0 0 3px var(--focus)}
+.slot.ok{border-color:var(--ok);color:var(--ok)}.slot.no{border-color:var(--no);color:var(--no)}
+.slot.ok::after{content:" ✓"}.slot.no::after{content:" ✗"}
+.ghost{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-70%);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.bd table.pun{margin:0}.bd table.pun th{min-width:44px;padding:8px}.bd table.pun td{padding:0;border:0;min-width:68px}
+.probs{grid-template-columns:minmax(0,1fr)}.bar label,.bar select{max-width:100%}.bd th.corner{white-space:nowrap}
+@media (max-width:520px){.prob{padding:12px}.bd{padding:10px}.bd table.pun{border-spacing:3px}.bd table.pun th{min-width:36px;padding:6px 4px}.bd table.pun td{min-width:54px}.bd td .slot{min-width:0;padding:4px 2px}}
+html[data-tryb=generator] .bd{display:none}
 /* tryb lekcyjny: zadania do rozwiązania na ekranie; plik Word i klucz tylko w trybie generatora (?tryb=generator) */
 html[data-tryb=generator] .tabs,html[data-tryb=lekcja] #word,html[data-tryb=lekcja] label:has(#key){display:none!important}
 </style>
@@ -138,10 +155,14 @@ let L='pl';try{const s=localStorage.getItem('genLang');if(s==='pl'||s==='en')L=s
 const li=()=>L==='pl'?0:1;
 const T={pl:{t1:'Krzyżówki genetyczne',gt1:'Generator zadań: krzyżówki genetyczne',gt2:'Zadania z genetyki do pobrania w Wordzie, z kluczem odpowiedzi.',t2:'Szachownica Punnetta, dziedziczenie cech i zadania z rozwiązaniami.',theory:'Podstawy',cross:'Krzyżówka',probs:'Zadania',
  trait:'Cecha',p1:'Matka',p2:'Ojciec',pl1:'Rodzic 1',pl2:'Rodzic 2',gam:'Gamety',pun:'Szachownica Punnetta',geno:'Genotypy potomstwa',phen:'Fenotypy potomstwa',ratioG:'Stosunek genotypów',ratioP:'Stosunek fenotypów',daughters:'Córki',sons:'Synowie',
- range:'Rodzaj zadań',all:'wszystkie',rMono:'jedna cecha (proste dominowanie)',rInc:'niepełna dominacja',rBlood:'grupy krwi',rX:'cechy sprzężone z płcią',rDi:'dwie cechy',n:'Liczba zadań',newP:'Nowe zadania',word:'Pobierz plik Word',key:'Klucz w pliku Word',check:'Sprawdź',show:'Pokaż rozwiązanie',ok:'Dobrze!',no:'Spróbuj jeszcze raz.',task:'Zadanie',ansLbl:'Odpowiedź',name:'Imię i nazwisko',docTitle:'Krzyżówki genetyczne',keyTitle:'Klucz odpowiedzi',saved:'Plik zapisany.',prep:'Przygotowuję plik…'},
+ range:'Rodzaj zadań',all:'wszystkie',rMono:'jedna cecha (proste dominowanie)',rInc:'niepełna dominacja',rBlood:'grupy krwi',rX:'cechy sprzężone z płcią',rDi:'dwie cechy',n:'Liczba zadań',newP:'Nowe zadania',word:'Pobierz plik Word',key:'Klucz w pliku Word',check:'Sprawdź',show:'Pokaż rozwiązanie',ok:'Dobrze!',no:'Spróbuj jeszcze raz.',task:'Zadanie',ansLbl:'Odpowiedź',name:'Imię i nazwisko',docTitle:'Krzyżówki genetyczne',keyTitle:'Klucz odpowiedzi',saved:'Plik zapisany.',prep:'Przygotowuję plik…',
+ bH:'Ułóż krzyżówkę',bHint:'Przeciągnij genotypy na pola rodziców, a potem potomstwa. Możesz też kliknąć genotyp, a następnie pole.',bCk:'Sprawdź krzyżówkę',bRs:'Wyczyść',bEmpty:'puste',bGen:'Genotypy do przeciągnięcia',bKid:'Potomstwo',
+ bNoPar:'Najpierw wstaw genotypy obojga rodziców.',bBadPar:'Genotypy rodziców nie zgadzają się z treścią zadania. Popraw zaznaczone pola.',bBad:'Zaznaczone pola są błędne. Połącz gametę z wiersza z gametą z kolumny.',bMiss:'Na razie dobrze. Pozostałe puste pola:',bOk:'Krzyżówka jest poprawna! Odczytaj z niej odpowiedź na pytanie.'},
  en:{t1:'Genetic crosses',gt1:'Problem generator: genetic crosses',gt2:'Genetics problems to download as a Word file, with an answer key.',t2:'Punnett squares, patterns of inheritance and practice problems with worked solutions.',theory:'Basics',cross:'Cross builder',probs:'Problems',
  trait:'Trait',p1:'Mother',p2:'Father',pl1:'Parent 1',pl2:'Parent 2',gam:'Gametes',pun:'Punnett square',geno:'Offspring genotypes',phen:'Offspring phenotypes',ratioG:'Genotype ratio',ratioP:'Phenotype ratio',daughters:'Daughters',sons:'Sons',
- range:'Problem types',all:'all',rMono:'one trait (complete dominance)',rInc:'incomplete dominance',rBlood:'blood groups',rX:'sex-linked traits',rDi:'two traits',n:'Number of problems',newP:'New problems',word:'Download Word file',key:'Answer key in Word file',check:'Check',show:'Show solution',ok:'Correct!',no:'Try again.',task:'Question',ansLbl:'Answer',name:'Name',docTitle:'Genetic crosses',keyTitle:'Answer key (for the teacher)',saved:'File saved.',prep:'Preparing the file…'}};
+ range:'Problem types',all:'all',rMono:'one trait (complete dominance)',rInc:'incomplete dominance',rBlood:'blood groups',rX:'sex-linked traits',rDi:'two traits',n:'Number of problems',newP:'New problems',word:'Download Word file',key:'Answer key in Word file',check:'Check',show:'Show solution',ok:'Correct!',no:'Try again.',task:'Question',ansLbl:'Answer',name:'Name',docTitle:'Genetic crosses',keyTitle:'Answer key (for the teacher)',saved:'File saved.',prep:'Preparing the file…',
+ bH:'Build the cross',bHint:'Drag genotypes onto the parents, then onto the offspring boxes. You can also click a genotype and then a box.',bCk:'Check the cross',bRs:'Clear',bEmpty:'empty',bGen:'Genotypes to drag',bKid:'Offspring',
+ bNoPar:'Place both parents’ genotypes first.',bBadPar:'The parents’ genotypes do not match the question. Correct the marked boxes.',bBad:'The marked boxes are wrong. Combine the row gamete with the column gamete.',bMiss:'Good so far. Empty boxes left:',bOk:'The cross is correct! Use it to answer the question.'}};
 const t=k=>T[L][k];
 const pct=x=>{const v=Math.round(x*10000)/100;return (Number.isInteger(v)?v:v.toString().replace('.',L==='pl'?',':'.'))+'%';};
 const human=id=>TR[id].who&&TR[id].who[0]==='osoba'||TR[id].type==='x'||TR[id].type==='blood';
@@ -220,12 +241,57 @@ function genProblem(kind,tries=0){const P={};
  if((P.answer>=100||P.answer<=0)&&tries<15)return genProblem(kind,tries+1);
  P.solT=(L==='pl'?`Pasuje ${v} z ${pool.length} ${cond?'pól z dziećmi tej płci':'pól'} → ${pct(v/pool.length)}.`:`${v} of ${pool.length} ${cond?'boxes for children of that sex':'boxes'} match → ${pct(v/pool.length)}.`);
  return P;}
+// ---------- układanie krzyżówki (przeciąganie genotypów) ----------
+// p.bd: {s:{ma,fa,'0-0',…} – wstawione genotypy, sel – wybrany klocek, mk – oznaczenia po sprawdzeniu, msg, ok}
+const bdOf=p=>p.bd||(p.bd={s:{},sel:null,mk:{},msg:'',ok:false});
+const bdSet=id=>TR[id].type==='x'?[...genotypes(id,'f'),...genotypes(id,'m')]:genotypes(id);
+const bdCells=p=>p.c.grid.flatMap((row,i)=>row.map((_,j)=>i+'-'+j));
+function boardHTML(i){const p=S.probs[i],b=bdOf(p),G=bdSet(p.id),by=x=>G.find(g=>gtxt(g)===x),h=human(p.id);
+ const n=p.c.gm.length,hd=k=>b.s[k]?gametes(p.id,by(b.s[k])).map(gtxt):Array(n).fill('?');const R=hd('ma'),C=hd('fa');
+ const l1=h?'♀ '+t('p1'):t('pl1'),l2=h?'♂ '+t('p2'):t('pl2');
+ const slot=(k,lab)=>{const v=b.s[k],m=b.mk[k];return `<button class="slot${v?' full':''}${m?' '+m:''}" data-bs="${k}" data-bi="${i}" aria-label="${esc(lab)}: ${esc(v||t('bEmpty'))}${m?(m==='ok'?' ✓':' ✗'):''}">${esc(v||'')}</button>`;};
+ return `<div class="tray" role="group" aria-label="${t('bGen')}">${G.map(g=>{const x=gtxt(g);return `<button class="chip" data-bg="${esc(x)}" data-bi="${i}" aria-pressed="${b.sel===x}">${esc(x)}</button>`;}).join('')}</div>
+  <div class="par"><span>${l1} ${slot('ma',l1)}</span><b>×</b><span>${l2} ${slot('fa',l2)}</span></div>
+  <div style="overflow-x:auto"><table class="pun"><tr><th class="corner">${h?'♀ \\ ♂':'1 \\ 2'}</th>${C.map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${R.map((x,r)=>`<tr><th>${esc(x)}</th>${C.map((y,c)=>`<td>${slot(r+'-'+c,`${t('bKid')} ${x} × ${y}`)}</td>`).join('')}</tr>`).join('')}</table></div>`;}
+function bdDraw(i){const b=bdOf(S.probs[i]),a=document.activeElement,box=$('#bd'+i);
+ const key=box.contains(a)?(a.dataset.bs?`[data-bs="${a.dataset.bs}"]`:a.dataset.bg?`[data-bg="${a.dataset.bg}"]`:null):null;
+ const sx=box.querySelector('.pun').parentNode.scrollLeft;box.innerHTML=boardHTML(i);box.querySelector('.pun').parentNode.scrollLeft=sx;
+ if(key)box.querySelector(key)?.focus({preventScroll:true});
+ const f=$('#bfb'+i);f.textContent=b.msg;f.className='fb '+(b.ok?'ok':'no');}
+function bdPut(i,k,v){const b=bdOf(S.probs[i]);if(v)b.s[k]=v;else delete b.s[k];b.mk={};b.msg='';b.ok=false;}
+function bdCheck(i){const p=S.probs[i],b=bdOf(p),{ma,fa}=b.s,A=gtxt(p.ma),B=gtxt(p.fa);b.mk={};b.ok=false;
+ if(!ma||!fa)b.msg=t('bNoPar');
+ else{const swap=!human(p.id)&&!(ma===A&&fa===B)&&(ma===B||fa===A); // u roślin kolejność rodziców nie ma znaczenia
+  b.mk.ma=ma===(swap?B:A)?'ok':'no';b.mk.fa=fa===(swap?A:B)?'ok':'no';
+  if(b.mk.ma==='no'||b.mk.fa==='no')b.msg=t('bBadPar');
+  else{const c=cross(p.id,swap?p.fa:p.ma,swap?p.ma:p.fa);let bad=0,miss=0;
+   bdCells(p).forEach(k=>{const[r,q]=k.split('-');if(!b.s[k]){miss++;return;}const good=b.s[k]===gtxt(c.grid[r][q].g);b.mk[k]=good?'ok':'no';if(!good)bad++;});
+   b.ok=!bad;b.msg=bad?t('bBad'):miss?`${t('bMiss')} ${miss}.`:t('bOk');}}
+ bdDraw(i);}
+function bdClick(b){const i=+b.dataset.bi,d=bdOf(S.probs[i]);
+ if(b.dataset.bg)d.sel=d.sel===b.dataset.bg?null:b.dataset.bg;
+ else if(d.sel)bdPut(i,b.dataset.bs,d.sel);
+ else if(d.s[b.dataset.bs])bdPut(i,b.dataset.bs,null);
+ bdDraw(i);}
+let DR=null,noClick=false;
+const bdOver=e=>{const x=document.elementFromPoint(e.clientX,e.clientY)?.closest('.slot');return x&&+x.dataset.bi===DR.i?x:null;};
+function bdEnd(){DR?.gh?.remove();$$('.slot.over').forEach(x=>x.classList.remove('over'));DR=null;}
+document.addEventListener('pointerdown',e=>{noClick=false;if(DR||e.button)return;const b=e.target.closest('.chip,.slot.full');if(!b)return;const i=+b.dataset.bi,from=b.dataset.bs||null;
+ DR={i,from,v:from?bdOf(S.probs[i]).s[from]:b.dataset.bg,x:e.clientX,y:e.clientY,id:e.pointerId,gh:null};});
+document.addEventListener('pointermove',e=>{if(!DR||e.pointerId!==DR.id)return;
+ if(!DR.gh){if(Math.hypot(e.clientX-DR.x,e.clientY-DR.y)<6)return;DR.gh=document.createElement('div');DR.gh.className='chip ghost';DR.gh.textContent=DR.v;document.body.appendChild(DR.gh);}
+ DR.gh.style.left=e.clientX+'px';DR.gh.style.top=e.clientY+'px';const o=bdOver(e);$$('.slot.over').forEach(x=>x!==o&&x.classList.remove('over'));o?.classList.add('over');});
+document.addEventListener('pointerup',e=>{if(!DR||e.pointerId!==DR.id)return;if(!DR.gh){DR=null;return;}
+ const o=bdOver(e),{i,from,v}=DR,to=o?.dataset.bs;bdEnd();noClick=true;setTimeout(()=>{noClick=false;},0);
+ if(to===from||(!to&&!from))return;if(from)bdPut(i,from,null);if(to)bdPut(i,to,v);bdDraw(i);});
+document.addEventListener('pointercancel',bdEnd);
 function newProblems(){S.probs=Array.from({length:S.nP},()=>genProblem(S.range));}
 function viewProbs(){if(!S.probs.length)newProblems();
  return `<div class="bar"><label>${t('range')}<select id="range">${[['all',t('all')],['mono',t('rMono')],['inc',t('rInc')],['blood',t('rBlood')],['x',t('rX')],['di',t('rDi')]].map(([v,n])=>`<option value="${v}" ${v===S.range?'selected':''}>${n}</option>`).join('')}</select></label>
   <label>${t('n')}<select id="nP">${[3,4,5,6,8,10].map(n=>`<option ${n===S.nP?'selected':''}>${n}</option>`).join('')}</select></label>
   <button class="btn primary" id="newP">${t('newP')}</button><button class="btn" id="word">${t('word')}</button><label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" id="key"> ${t('key')}</label><span class="status" id="status"></span></div>
-  <div class="probs">${S.probs.map((p,i)=>`<div class="prob"><p class="q" data-n="${t('task')}">${esc(p.q)}</p><div class="ans">${
+  <div class="probs">${S.probs.map((p,i)=>`<div class="prob"><p class="q" data-n="${t('task')}">${esc(p.q)}</p>
+   <div class="bd"><h3>${t('bH')}</h3><p class="note">${t('bHint')}</p><div id="bd${i}">${boardHTML(i)}</div><div class="act"><button class="btn primary" data-bck="${i}">${t('bCk')}</button><button class="btn" data-brs="${i}">${t('bRs')}</button><span class="fb ${bdOf(p).ok?'ok':'no'}" id="bfb${i}" role="status">${esc(bdOf(p).msg)}</span></div></div><div class="ans">${
    p.kind==='pct'?`<input type="text" data-in="${i}" inputmode="decimal"> % <button class="btn" data-ck="${i}">${t('check')}</button>`:
    p.kind==='ratio'?`<input type="text" data-in="${i}" placeholder="3 : 1"> <button class="btn" data-ck="${i}">${t('check')}</button>`:
    p.kind==='choice'?p.options.map(o=>`<button class="btn" data-ch="${i}" data-v="${esc(o)}">${esc(o)}</button>`).join(''):
@@ -257,7 +323,10 @@ async function word(){if(!window.docx){$('#status').textContent='docx?';return;}
 function render(){document.documentElement.lang=L;$('#t1').textContent=t(GEN?'gt1':'t1');$('#t2').textContent=t(GEN?'gt2':'t2');if(GEN)document.title=t('gt1');
  $$('[data-tab]').forEach(b=>{b.textContent=t(b.dataset.tab);b.setAttribute('aria-selected',b.dataset.tab===S.tab);});$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
  $('#app').innerHTML=S.tab==='theory'?viewTheory():S.tab==='cross'?viewCross():viewProbs();try{localStorage.setItem('genLang',L);}catch(e){}}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+document.addEventListener('click',e=>{if(noClick){noClick=false;return;}const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.bi!=null)return bdClick(b);
+ if(b.dataset.bck!=null)return bdCheck(+b.dataset.bck);
+ if(b.dataset.brs!=null){S.probs[+b.dataset.brs].bd=null;return bdDraw(+b.dataset.brs);}
  if(b.dataset.lang){L=b.dataset.lang;if(S.probs.length)newProblems();render();}
  else if(b.dataset.tab){S.tab=b.dataset.tab;render();}
  else if(b.id==='newP'){newProblems();render();}
