@@ -72,7 +72,7 @@ def url(file, q, en):
 def ld(v, en):
     t = v['t']; L = 'en' if en else 'pl'; name, desc = t[L][0], t[L][1]
     gen = bool(t.get('g'))
-    subj = {'geo': ['Geografia', 'Geography'], 'bio': ['Biologia', 'Biology'], 'both': ['Geografia i biologia', 'Geography and biology']}[t['s']][en]
+    subj = {'geo': ['Geografia', 'Geography'], 'bio': ['Biologia', 'Biology'], 'prz': ['Przyroda', 'Science'], 'both': ['Geografia i biologia', 'Geography and biology']}[t['s']][en]
     o = {'@context': 'https://schema.org', '@type': 'LearningResource',
          'name': (('Generator kart pracy: ' if not en else 'Worksheet generator: ') + name) if gen else name,
          'description': desc, 'url': url(t['file'], v['q'], en), 'inLanguage': L,
@@ -156,8 +156,8 @@ for file, vs in by.items():
     print('ok', file, [v['k'] for v in vs])
 
 # ---------- strona główna ----------
-HOME_D = ['Darmowe interaktywne narzędzia do nauki geografii i biologii: współrzędne geograficzne, skala mapy, poziomice, klimatogramy, mapa pogody, płyty litosfery, rzeźba terenu, Układ Słoneczny, genetyka, dobór naturalny, klucz do oznaczania gatunków i więcej. Także po angielsku.',
-          'Free interactive tools for learning geography and biology: geographic coordinates, map scale, contour lines, climographs, weather maps, tectonic plates, landforms, the Solar System, genetics, natural selection, an identification key and more. Also in Polish.']
+HOME_D = ['Darmowe interaktywne narzędzia do nauki geografii, biologii i przyrody: współrzędne geograficzne, skala mapy, poziomice, klimatogramy, mapa pogody, płyty litosfery, rzeźba terenu, Układ Słoneczny, genetyka, dobór naturalny, klucz do oznaczania gatunków i więcej. Także po angielsku.',
+          'Free interactive tools for learning geography, biology and science: geographic coordinates, map scale, contour lines, climographs, weather maps, tectonic plates, landforms, the Solar System, genetics, natural selection, an identification key and more. Also in Polish.']
 s = BLOCK('seo2').sub('', idx)
 s = CANON.sub('', s)
 js = ("(function(){var en=new URLSearchParams(location.search).get('lang')==='en',h=document.head,B=" + json.dumps(SITE) + ",D=" + json.dumps(HOME_D, ensure_ascii=False) + ";"
