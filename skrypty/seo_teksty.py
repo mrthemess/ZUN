@@ -54,9 +54,9 @@ FAQ = {
    'On the political map of Europe you can switch on a membership layer to see the members of the EU, NATO, the Schengen area and the euro area. Clicking a country shows its capital, area, population and flag.')],
  'swiat-gra': [
   ('Jak nauczyć się państw i stolic świata?',
-   'Najlepiej po jednym kontynencie. W tej grze wybierasz kontynent albo cały świat, klikasz państwa na globusie lub wybierasz jedną z odpowiedzi, a na końcu możesz powtórzyć same błędy. Państwa, które już znasz, nabierają na globusie kolorów.',
+   'Najlepiej po jednym kontynencie. W tej grze wybierasz kontynent, kilka kontynentów albo cały świat, klikasz państwa na globusie lub wybierasz jedną z odpowiedzi, a na końcu możesz powtórzyć same błędy. Państwa, które już znasz, nabierają na globusie kolorów.',
    'How can I learn the countries and capitals of the world?',
-   'One continent at a time works best. In this game you choose a continent or the whole world, click countries on the globe or pick one of the answers, and can repeat just your mistakes at the end. Countries you already know gain colour on the globe.'),
+   'One continent at a time works best. In this game you choose a continent, several continents or the whole world, click countries on the globe or pick one of the answers, and can repeat just your mistakes at the end. Countries you already know gain colour on the globe.'),
   ('Czy można tu poćwiczyć państwa Unii Europejskiej i NATO?',
    'Tak. Po wybraniu Europy można zaznaczyć także Unię Europejską, NATO, strefę euro i strefę Schengen, osobno albo razem z państwami i stolicami.',
    'Can I practise the members of the EU and NATO here?',
