@@ -156,8 +156,8 @@ for file, vs in by.items():
     print('ok', file, [v['k'] for v in vs])
 
 # ---------- strona główna ----------
-HOME_D = ['Darmowe interaktywne narzędzia do nauki geografii i biologii: współrzędne geograficzne, skala mapy, poziomice, klimatogramy, mapa pogody, Układ Słoneczny, genetyka, klucz do oznaczania gatunków i więcej. Także po angielsku.',
-          'Free interactive tools for learning geography and biology: geographic coordinates, map scale, contour lines, climographs, weather maps, the Solar System, genetics, an identification key and more. Also in Polish.']
+HOME_D = ['Darmowe interaktywne narzędzia do nauki geografii i biologii: współrzędne geograficzne, skala mapy, poziomice, klimatogramy, mapa pogody, płyty litosfery, rzeźba terenu, Układ Słoneczny, genetyka, klucz do oznaczania gatunków i więcej. Także po angielsku.',
+          'Free interactive tools for learning geography and biology: geographic coordinates, map scale, contour lines, climographs, weather maps, tectonic plates, landforms, the Solar System, genetics, an identification key and more. Also in Polish.']
 s = BLOCK('seo2').sub('', idx)
 s = CANON.sub('', s)
 js = ("(function(){var en=new URLSearchParams(location.search).get('lang')==='en',h=document.head,B=" + json.dumps(SITE) + ",D=" + json.dumps(HOME_D, ensure_ascii=False) + ";"
