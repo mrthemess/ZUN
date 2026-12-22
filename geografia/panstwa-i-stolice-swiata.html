@@ -342,7 +342,7 @@ function rama(t){
   const pal=PT.size>0||t-ostRuch<140;rysuj(ruch||pal);brudne=false;
   if(ruch||lot||pal||FX.length||kreci()||znaki().some(m=>m.puls||(m.t0&&t-m.t0<320)))tick();else rama.t=0;
 }
-const kreci=()=>G.st==='menu'&&calosc().kr&&!stoi&&!RM.matches&&!document.hidden&&!lot;
+const kreci=()=>false; // globus nie obraca się sam
 // widok na wszystkie wybrane kontynenty; gdy leżą po różnych stronach kuli, globus w menu się obraca
 const calosc=()=>{const c=G.cfg.cont;if(c==='W')return{...VIEW.W,kr:true};if(c.length<2)return VIEW[c];
   const V=[...c].map(k=>vec(VIEW[k].lon,VIEW[k].lat)),s=[0,1,2].map(j=>V.reduce((a,v)=>a+v[j],0)),n=Math.hypot(...s)||1,m=s.map(x=>x/n),kat=Math.acos(clamp(Math.min(...V.map(v=>dot3(v,m))),-1,1))/RAD;

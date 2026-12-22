@@ -240,6 +240,7 @@ html.pelny .sc-in{position:fixed;inset:0;z-index:2147483000;background:#101715}h
 }
 @media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]) .nc #tatry{--ink:#ece8dc;--muted:#aeb8a4;--paper:#1f2a25}}
 @media screen and (max-height:780px) and (min-width:901px){#sc-karta .bph img{height:104px}}
+.human>summary,.human *{animation:none!important}
 </style></head>
 <body>
 <div class="wrap">
@@ -712,7 +713,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const TAU=Math.PI*2,PRZEJ=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const nf=(n,d=0)=>n.toLocaleString(en()?'en-GB':'pl-PL',{maximumFractionDigits:d}).replace('-','−');
-const SCN={};let AKT=null,TERAZ=0,CEL=null,ciag=false,od=null,ost=0,gdzieMysz=null;
+const SCN={};let AKT=null,TERAZ=0,ZEG=2,/* zegar animacji: idzie tylko po puszczeniu */CEL=null,ciag=false,od=null,ost=0,gdzieMysz=null;
 const box=document.createElement('div');box.className='sc-in';
 box.innerHTML='<canvas id="sc-cv" role="img"></canvas><div id="sc-dymek" hidden></div><div id="sc-zoom"><button data-zo="1">+</button><button data-zo="-1">−</button></div><button id="sc-pel" type="button" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><div id="sc-pasek" hidden><div id="sc-psw"></div><button type="button" data-pel="panel"></button><button type="button" data-pel="zamknij"></button></div><p id="sc-hint"></p><aside id="sc-panel"><div id="sc-karta" class="kartka"></div></aside>';
 const PLOTNO=box.firstChild,KARTA=box.querySelector('#sc-karta'),DYMEK=box.querySelector('#sc-dymek'),HINT=box.querySelector('#sc-hint');
@@ -812,11 +813,11 @@ function kula(o){
 }
 
 function tick(){}
-// ===== cały ekran: sam globus albo sama mapa (tylko sceny z przełącznikiem Globus / Płaska mapa) =====
+// ===== cały ekran: sceny z przełącznikiem Globus / Płaska mapa albo z własnym paskiem (AKT.ekran) =====
 let pelny=false,panelP=false;const PEL=box.querySelector('#sc-pel'),PASEK=box.querySelector('#sc-pasek'),PSW=box.querySelector('#sc-psw'),KOR=document.documentElement;
 const gorP=()=>pelny?58:0;
-function pasekP(){const g=KARTA.querySelector('[data-sk=fl]'),jest=!!g;PEL.hidden=!jest||pelny;box.classList.toggle('z-pel',jest);if(pelny&&!jest)return zamknijP();const t=tr('Cały ekran','Full screen');PEL.title=t;PEL.setAttribute('aria-label',t);PASEK.hidden=!pelny;if(!jest)return;
- const z=[...g.parentNode.children],s=[...PSW.children];if(s.length!==z.length||s.some((b,i)=>b.textContent!==z[i].textContent))PSW.innerHTML=z.map(b=>b.outerHTML).join('');else s.forEach((b,i)=>b.setAttribute('aria-pressed',z[i].getAttribute('aria-pressed')));
+function pasekP(){const g=KARTA.querySelector('[data-sk=fl]'),wl=!g&&AKT&&AKT.ekran,jest=!!g||!!wl;PEL.hidden=!jest||pelny;box.classList.toggle('z-pel',jest);if(pelny&&!jest)return zamknijP();const t=tr('Cały ekran','Full screen');PEL.title=t;PEL.setAttribute('aria-label',t);PASEK.hidden=!pelny;if(!jest)return;if(wl)AKT.ekran(PSW);
+ else{const z=[...g.parentNode.children],s=[...PSW.children];if(s.length!==z.length||s.some((b,i)=>b.textContent!==z[i].textContent))PSW.innerHTML=z.map(b=>b.outerHTML).join('');else s.forEach((b,i)=>b.setAttribute('aria-pressed',z[i].getAttribute('aria-pressed')));}
  const[p,x]=PASEK.querySelectorAll('[data-pel]');p.textContent=panelP?tr('Ukryj panel','Hide panel'):tr('Pokaż panel','Show panel');p.setAttribute('aria-expanded',panelP);x.textContent=tr('Zamknij','Close');}
 const klasyP=()=>{KOR.classList.toggle('pelny',pelny);KOR.classList.toggle('pelny-panel',pelny&&panelP);DYMEK.hidden=true;pasekP();rozmiar();};
 function otworzP(){pelny=true;panelP=false;klasyP();PASEK.querySelector('[data-pel=zamknij]').focus({preventScroll:true});const f=KOR.requestFullscreen||KOR.webkitRequestFullscreen;if(f)try{const o=f.call(KOR);o&&o.catch&&o.catch(()=>{});}catch(_){}}
@@ -838,18 +839,23 @@ const ptak=(k,l,on,i='')=>`<button class="ptak" role="checkbox" aria-checked="${
 const zyw=o=>{for(const k in o)KARTA.querySelectorAll(`[data-zy="${k}"]`).forEach(e=>{if(e.tagName==='INPUT'||e.tagName==='SELECT'){if(e!==document.activeElement||!od0)e.value=o[k];}else if(e.innerHTML!==String(o[k]))e.innerHTML=o[k];});};let od0=false;box.addEventListener('pointerdown',e=>{od0=e.target.matches&&e.target.matches('input[type=range]');});addEventListener('pointerup',()=>{od0=false;});
 function karta(){if(!AKT)return;const f=document.activeElement,k=f&&KARTA.contains(f)&&f.dataset.sk?`[data-sk="${f.dataset.sk}"][data-sv="${f.dataset.sv}"]`:'',t=KARTA.scrollTop;KARTA.innerHTML=AKT.karta();KARTA.scrollTop=t;if(k){const e=KARTA.querySelector(k);if(e)e.focus({preventScroll:true});}HINT.textContent=jz(typeof AKT.hint==='function'?AKT.hint():AKT.hint)||'';HINT.hidden=!HINT.textContent;pasekP();brudne=true;}
 function uloz(){const h=box.parentNode;if(!h||!h.dataset)return;const z=parseFloat(getComputedStyle(document.body).zoom)||1;h.style.marginLeft='0';const p=h.getBoundingClientRect(),w=document.documentElement.clientWidth;h.style.marginLeft=-p.left/z+'px';h.style.width=w/z+'px';if(innerWidth>900)h.style.height=Math.max(470,Math.min(900,(innerHeight-(p.top+scrollY))/z))+'px';}
-function wejdz(k){const nowa=AKT!==SCN[k];AKT=SCN[k];od=null;ciag=false;DYMEK.hidden=true;box.querySelector('#sc-zoom').hidden=!AKT.zoom;PLOTNO.setAttribute('aria-label',jz(AKT.opis)||'');box.querySelectorAll('[data-zo]').forEach(b=>b.setAttribute('aria-label',b.dataset.zo>0?tr('Przybliż','Zoom in'):tr('Oddal','Zoom out')));uloz();if(!AKT.byla){AKT.byla=true;AKT.start&&AKT.start();}if(nowa&&AKT.wroc)AKT.wroc();karta();rozmiar();if(nowa&&cam.ins>W*.6)cam.ins=wcI();klatkaT(performance.now());}
+function wejdz(k){const nowa=AKT!==SCN[k];AKT=SCN[k];od=null;ciag=false;DYMEK.hidden=true;box.querySelector('#sc-zoom').hidden=!AKT.zoom;PLOTNO.setAttribute('aria-label',jz(AKT.opis)||'');box.querySelectorAll('[data-zo]').forEach(b=>b.setAttribute('aria-label',b.dataset.zo>0?tr('Przybliż','Zoom in'):tr('Oddal','Zoom out')));uloz();if(!AKT.byla){AKT.byla=true;AKT.start&&AKT.start();}if(nowa&&AKT.wroc)AKT.wroc();karta();rozmiar();if(nowa&&cam.ins>W*.6)cam.ins=wcI();if(!wejdz.byl){wejdz.byl=true;if(CEL){cam={...wid(CEL)};CEL=null;}}klatkaT(performance.now());}
 function osadz(){const h=$('[data-scena]');if(!h){AKT=null;zamknijP();return;}if(h.firstChild!==box){h.replaceChildren(box);wejdz(h.dataset.scena);}}
-function klatkaT(t){if(!AKT||!W)return;const dt=Math.min(.25,Math.max(0,(t-ost)/1000||0));ost=t;TERAZ=t;const i=wcI();if(cam.ins>W*.6)cam.ins=i;cx.setTransform(DPR,0,0,DPR,0,0);cx.globalAlpha=1;AKT.rys(dt);}
+function klatkaT(t){if(!AKT||!W)return;const dt=Math.min(.25,Math.max(0,(t-ost)/1000||0));ost=t;TERAZ=t;const sa=AKT.stan;if(sa&&!PRZEJ&&(sa.gra||sa.cel!=null&&sa.t!==undefined))ZEG+=dt;const i=wcI();if(cam.ins>W*.6)cam.ins=i;cx.setTransform(DPR,0,0,DPR,0,0);cx.globalAlpha=1;AKT.rys(dt);}
 function petla(t){requestAnimationFrame(petla);if(!document.hidden)klatkaT(t);}
 const pz=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height];};
+// dwa palce: przybliżanie w scenach, które je obsługują
+const PALCE=new Map();let rozst=0;const palce=()=>{const[a,b]=[...PALCE.values()];return[Math.hypot(a[0]-b[0],a[1]-b[1]),[(a[0]+b[0])/2,(a[1]+b[1])/2]];};
+cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||!AKT||!AKT.szczypta)return;PALCE.set(e.pointerId,pz(e));if(PALCE.size===2)rozst=palce()[0];},true);
+cv.addEventListener('pointermove',e=>{if(!PALCE.has(e.pointerId))return;PALCE.set(e.pointerId,pz(e));if(PALCE.size<2)return;e.stopImmediatePropagation();const[d,s]=palce();if(rozst>0&&d>0)AKT.przybliz(d/rozst,s,true);rozst=d;od=null;},true);
+for(const n of ['pointerup','pointercancel'])cv.addEventListener(n,e=>{PALCE.delete(e.pointerId);},true);
 cv.addEventListener('pointerdown',e=>{od=pz(e);ciag=false;try{cv.setPointerCapture(e.pointerId);}catch(_){}});
 cv.addEventListener('pointermove',e=>{if(!AKT)return;const p=pz(e);if(od){if(!ciag&&Math.hypot(p[0]-od[0],p[1]-od[1])<6)return;ciag=true;cv.classList.add('ciag');DYMEK.hidden=true;(AKT.drag?AKT.drag.bind(AKT):obrot)(p[0]-od[0],p[1]-od[1],p,od);od=p;return;}
  if(e.pointerType==='touch')return;cv.classList.toggle('cel',!!(AKT.najedz&&AKT.najedz(...p)));const t=AKT.dymek?AKT.dymek():'';DYMEK.hidden=!t;if(t){DYMEK.innerHTML=t;DYMEK.style.left=clamp(p[0],90,W-90)+'px';DYMEK.style.top=Math.max(54,p[1])+'px';}});
 cv.addEventListener('pointerup',e=>{const p=pz(e);if(!ciag&&od&&AKT&&AKT.klik)AKT.klik(...p,e.pointerType==='touch');if(ciag&&AKT&&AKT.pusc)AKT.pusc();od=null;ciag=false;cv.classList.remove('ciag');});
 cv.addEventListener('pointercancel',()=>{od=null;ciag=false;cv.classList.remove('ciag');});cv.addEventListener('pointerleave',()=>{DYMEK.hidden=true;if(AKT&&AKT.wyjdz)AKT.wyjdz();});
-const przybliz=q=>{if(AKT.przybliz)return AKT.przybliz(q);CEL=null;cam.r=clamp(cam.r*q,.36,5);};
-cv.addEventListener('wheel',e=>{if(!AKT||!AKT.zoom||!(e.ctrlKey||e.metaKey||pelny))return;e.preventDefault();przybliz(Math.exp(-e.deltaY*.01));},{passive:false});
+const przybliz=(q,p)=>{if(AKT.przybliz)return AKT.przybliz(q,p);CEL=null;cam.r=clamp(cam.r*q,.36,5);};
+cv.addEventListener('wheel',e=>{if(!AKT||!AKT.zoom||!(e.ctrlKey||e.metaKey||pelny))return;e.preventDefault();przybliz(Math.exp(-e.deltaY*.01),pz(e));},{passive:false});
 box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.zo){e.stopPropagation();const c=CEL?CEL.r:cam.r;if(AKT.przybliz)AKT.przybliz(d.zo>0?1.3:1/1.3);else{const q=cam;CEL={lon:q.lon,lat:q.lat,r:clamp(c*(d.zo>0?1.35:1/1.35),.36,5)};}}else if(d.sk){e.stopPropagation();AKT.ustaw(d.sk,d.sv);karta();}});
 for(const n of ['input','change'])box.addEventListener(n,e=>{const k=e.target.dataset.sr;if(k){e.stopPropagation();if(AKT.suwak)AKT.suwak(k,e.target.value,n);}});
 let jezyk=document.documentElement.lang;new MutationObserver(()=>{const l=document.documentElement.lang;if(l!==jezyk){jezyk=l;if(AKT){PLOTNO.setAttribute('aria-label',jz(AKT.opis)||'');karta();}}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
@@ -934,7 +940,7 @@ const LIN=[[0,['równik','equator'],-125],[23.44,['zwrotnik Raka','Tropic of Can
 const linie=()=>{cx.setLineDash([7,7]);for(const l of LIN){cx.beginPath();let o=null;for(const v of l.p){const p=gdz(v);if(p.z>0){o&&Math.abs(o.x-p.x)<W*.4?cx.lineTo(p.x,p.y):cx.moveTo(p.x,p.y);o=p;}else o=null;}cx.strokeStyle='rgba(255,253,242,.62)';cx.lineWidth=l.a?1.3:2;cx.stroke();}cx.setLineDash([]);
  for(const l of LIN){const e=PL.u>.5,t=jz(l.t),p=gdz(vec(e?l.lo:cam.lon-48,l.a));if(p.z>.12&&!(e&&W<600&&Math.abs(l.a)>60))napis(t,e?Math.max(p.x,t.length*(W<600?3:3.6)+6):p.x,p.y-10,W<600?11:13,'#f3eee2');}};
 const stacje=()=>{const s0=gdz(V[st.i]),wyb=!ZSEL,ZJ=wyb&&s0.z>0?[[s0.x,s0.y-27,kr(st.i).length*7.5],[s0.x,s0.y,12]]:[],mm=W<600&&PL.u>.5;ST.forEach((s,i)=>{if(i===st.i&&wyb)return;const p=gdz(V[i]);if(p.z<.06)return;const h=st.hs===i,w=ZSEL&&s[4]===ZSEL;kolo(p.x,p.y,h?11:mm?6:8.5,KOL.noc);kolo(p.x,p.y,h?8.5:mm?4:6.2,w?KOL.cel:'#fffdf2');if(ZSEL&&!w&&!h||mm&&!w&&!h)return;const n=kr(i),f=h?18:W<600?13:15,sz=n.length*f*.3,X=clamp(p.x,sz+4,W-sz-4);for(const y of [p.y-19,p.y+20])if(h||!ZJ.some(q=>Math.abs(q[0]-X)<q[2]+sz&&Math.abs(q[1]-y)<20)){ZJ.push([X,y,sz]);napis(n,X,y,f,'#fffdf2');break;}});
- if(!wyb)return;if(s0.z>0){const u=(TERAZ/1600)%1;if(!PRZEJ){cx.beginPath();cx.arc(s0.x,s0.y,8+u*24,0,TAU);cx.globalAlpha=1-u;cx.strokeStyle=KOL.cel;cx.lineWidth=2.5;cx.stroke();cx.globalAlpha=1;}kolo(s0.x,s0.y,11,KOL.noc);kolo(s0.x,s0.y,8,KOL.cel);napis(kr(st.i),s0.x,s0.y-27,W<600?20:25,KOL.cel);}};
+ if(!wyb)return;if(s0.z>0){const u=.3;{cx.beginPath();cx.arc(s0.x,s0.y,8+u*24,0,TAU);cx.globalAlpha=1-u;cx.strokeStyle=KOL.cel;cx.lineWidth=2.5;cx.stroke();cx.globalAlpha=1;}kolo(s0.x,s0.y,11,KOL.noc);kolo(s0.x,s0.y,8,KOL.cel);napis(kr(st.i),s0.x,s0.y-27,W<600?20:25,KOL.cel);}};
 const legZ=()=>`<div class="strefy">${Object.keys(ZONES).map(k=>`<button data-sk="z" data-sv="${k}" aria-pressed="${k===ZSEL}"><i style="background:${ZK[k]}"></i>${tr(ZONES[k].n.replace('Strefa ',''),ZONES_EN[k].n.replace(' zone',''))}</button>`).join('')}</div>`;
 const KRB={rown:['Las równikowy','Rainforest'],srodz:['Śródziemnomorska','Mediterranean'],las:['Lasy liściaste i mieszane','Deciduous and mixed forest'],tajga:['Tajga','Taiga']};
 const legB=()=>`<div class="strefy">${BIOMES.map(b=>`<button data-sk="bio" data-sv="${b.k}" aria-pressed="${b.k===st.bl}"><i style="background:${BKH(B2[b.k])}"></i>${KRB[b.k]?jz(KRB[b.k]):bi(b).n}</button>`).join('')}</div>`;

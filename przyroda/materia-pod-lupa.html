@@ -146,7 +146,7 @@ const NF=(n,d=0)=>(Math.abs(n)<.5*10**-d?0:n).toLocaleString(L==='pl'?'pl-PL':'e
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t,rnd=()=>Math.random()*2-1;
 const TABS={drobiny:['Podgrzej lód','Heat the ice'],stany:['Stany i przemiany','States and changes'],plywanie:['Pływa czy tonie?','Float or sink?'],cieplo:['Ciepło rozpycha','Heat makes things grow'],quiz:['Ćwiczenia','Practice']};
-const S={tab:'drobiny',sub:'woda',pause:false,ch:0,press:0,mat:'lod',liq:'woda',vol:80,guess:null,shape:0,load:0,winter:0,temp:20,len:500,dt:60,mk:'stal',Q:null};
+const S={tab:'drobiny',sub:'woda',pause:true,syr:false,ch:0,press:0,mat:'lod',liq:'woda',vol:80,guess:null,shape:0,load:0,winter:0,temp:20,len:500,dt:60,mk:'stal',Q:null};
 {const t=new URLSearchParams(location.search).get('tab');if(TABS[t])S.tab=t;}
 
 /* ---------- model drobin ---------- */
@@ -253,14 +253,14 @@ function viewDrobiny(){
   <label class="sl">${tr('Ustaw temperaturę otoczenia','Set the surrounding temperature')}: <b id="tv">${NF(HT.target)} °C</b><input type="range" id="target" min="${z.min}" max="${z.max}" step="${z.max>1000?20:1}" value="${HT.target}"><span class="ends"><span>${NF(z.min)} °C</span><span>${NF(z.max)} °C</span></span></label>
   <p class="note" style="margin:0">${tr('Temperatura substancji','Temperature of the substance')}</p><div class="big" id="temp"></div>
   <p class="state" id="st"></p><p class="explain" id="ex"></p>
-  <div class="row"><button class="btn" id="pause">${S.pause?tr('Wznów','Resume'):tr('Zatrzymaj','Pause')}</button><button class="btn" id="again">${tr('Od początku','Start again')}</button></div></div></div></section>
+  <div class="row"><button class="btn" id="pause">${S.pause?tr('Puść animację','Play the animation'):tr('Zatrzymaj','Pause')}</button><button class="btn" id="again">${tr('Od początku','Start again')}</button></div></div></div></section>
   <section class="card"><h2>${tr('Po co ten model i gdzie kłamie','What the model is for, and where it lies')}</h2>
   <p>${tr('Wszystko wokół składa się z drobin tak małych, że w jednej kropli wody jest ich więcej niż gwiazd w naszej Galaktyce. Nikt ich nie zobaczy przez szkolny mikroskop, dlatego używamy modelu.','Everything around you is made of particles so small that a single drop of water holds more of them than there are stars in our Galaxy. You can’t see them with a school microscope, so we use a model.')}</p>
   <ul><li>${tr('Drobiny nie są kolorowymi kulkami i nie zmieniają koloru.','Particles aren’t coloured balls and don’t change colour.')}</li><li>${tr('Pojedyncza drobina nie jest ani twarda, ani mokra, ani gorąca. Stan skupienia to cecha całego tłumu drobin.','A single particle isn’t hard, wet or hot. A state of matter belongs to the whole crowd of particles.')}</li><li>${tr('Prawdziwa para potrzebuje dużo więcej miejsca: litr wody zamienia się w około 1700 litrów pary o temperaturze 100 °C.','Real steam needs far more room: a litre of water turns into about 1,700 litres of steam at 100 °C.')}</li><li>${tr('W lodzie luki między drobinami są w modelu trochę przesadzone. Naprawdę lód zajmuje o około 9% więcej miejsca niż woda, z której powstał.','The gaps in the ice are slightly exaggerated here. Real ice takes up about 9% more room than the water it came from.')}</li></ul></section>`;
 }
 
 /* ---------- 2. stany i przemiany ---------- */
-let SY=null;
+let SY=null;const pauN=p=>p?tr('Puść animację','Play the animation'):tr('Zatrzymaj','Pause'),rusz=(k,v,id)=>{if(S[k]!==v){S[k]=v;const b=$(id);if(b)b.textContent=pauN(false);}};
 function syrInit(){SY=[0,1,2].map(f=>{const s=new Sim(f===2?18:42,150,200,{s:20,bw:145,lid:f===2?10:0,g:.12});if(f===1)s.set(0,0);if(f===2)s.set(0,18);s.heat=.35;s.jump();if(f===0)s.lid=Math.min(...s.p.map(q=>q.y))-10;
   // ciecz: tłok staje na jej naturalnym poziomie i już się nie rusza, bo cieczy nie da się ścisnąć
   if(f===1){let m=0;for(let i=0;i<600;i++){s.step();if(i>=300)m+=Math.min(...s.p.map(q=>q.y));}s.lid=m/300-3;}return s;});}
@@ -280,7 +280,7 @@ function viewStany(){
   const P=[[95,335],[545,335],[320,55]],A=[['M154 349H482',320,382],['M486 321H158',320,308],['M530 298L372 92',474,190],['M348 94L492 296',430,250],['M110 298L268 92',166,190],['M292 94L148 296',210,250]];
   const arrows=A.map(([d,x,y],i)=>`<g class="arrow" data-ch="${i}" tabindex="0" role="button" aria-pressed="${S.ch===i}" aria-label="${T(CH[i].n)}"><path class="hit" d="${d}"/><path d="${d}" marker-end="url(#ah)"/><text x="${x}" y="${y}" text-anchor="${i===2||i===5?'start':i===4||i===3?'end':'middle'}">${T(CH[i].n)}</text></g>`).join('');
   return `<section class="card"><h2>${tr('Naciśnij tłok','Press the piston')}</h2><p>${tr('W trzech strzykawkach jest ciało stałe, ciecz i gaz. Którą da się ścisnąć?','The three syringes hold a solid, a liquid and a gas. Which one can you squeeze?')}</p>
-  <label class="sl" style="max-width:420px">${tr('Siła nacisku','How hard you press')}<input type="range" id="press" min="0" max="100" value="${S.press}"></label>
+  <label class="sl" style="max-width:420px">${tr('Siła nacisku','How hard you press')}<input type="range" id="press" min="0" max="100" value="${S.press}"></label><div class="row"><button class="btn" id="syrb">${pauN(!S.syr)}</button></div>
   <div class="three">${[0,1,2].map(i=>`<div><canvas id="sy${i}" role="img" aria-label="${N[i]}"></canvas><p class="state s${i}">${N[i]}</p><p>${tr('Objętość:','Volume:')} <b id="v${i}">100%</b></p></div>`).join('')}</div>
   <p>${tr('Gaz daje się ścisnąć, bo między jego drobinami jest dużo pustego miejsca. W cieczy i ciele stałym drobiny już się prawie stykają, więc nie ma ich gdzie dosunąć.','A gas can be squeezed because there’s a lot of empty space between its particles. In a liquid and a solid the particles almost touch already, so there’s nowhere to push them.')}</p>
   <div class="tw"><table><tr><th></th>${N.map((n,i)=>`<th class="s${i}">${n}</th>`).join('')}</tr>
@@ -414,9 +414,10 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button,[data-ch]');if(!b||!b.closest('.wrap'))return;const d=b.dataset;
   const one=(k)=>{$$(`[data-${k}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));};
   if(d.lang){L=d.lang;try{localStorage.setItem('materiaLang',L);}catch(_){}render();$(`[data-lang=${L}]`).focus();}
-  else if(d.tab){S.tab=d.tab;render();$(`[data-tab=${S.tab}]`).focus();}
+  else if(d.tab){S.tab=d.tab;S.pause=true;S.syr=false;render();$(`[data-tab=${S.tab}]`).focus();}
   else if(d.sub){heatReset(d.sub);render();$(`[data-sub=${d.sub}]`).focus();}
-  else if(b.id==='pause'){S.pause=!S.pause;b.textContent=S.pause?tr('Wznów','Resume'):tr('Zatrzymaj','Pause');}
+  else if(b.id==='pause'){S.pause=!S.pause;b.textContent=pauN(S.pause);}
+  else if(b.id==='syrb'){S.syr=!S.syr;b.textContent=pauN(!S.syr);}
   else if(b.id==='again'){heatReset(HT.k);S.pause=false;render();$('#again').focus();}
   else if(d.ch){S.ch=+d.ch;one('ch');$('#chc').innerHTML=chCard();}
   else if(d.mat){S.mat=d.mat;one('mat');retank();}
@@ -431,7 +432,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('[data-ch]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
 document.addEventListener('input',e=>{
   const v=+e.target.value;
-  ({target(){HT.target=v;$('#tv').textContent=NF(v)+' °C';},press(){S.press=v;},
+  ({target(){rusz('pause',false,'#pause');HT.target=v;$('#tv').textContent=NF(v)+' °C';},press(){S.press=v;rusz('syr',true,'#syrb');},
     vol(){S.vol=v;$('#volv').textContent=v+' cm³';$('#tank').innerHTML=tank();$('#tinfo').innerHTML=tankInfo();},
     shape(){S.shape=v;boat();},load(){S.load=v;$('#loadv').textContent=v+' g';boat();},winter(){S.winter=v;lake();},
     tmp(){S.temp=v;$('#tempv').textContent=v+' °C';heat3();},len(){S.len=v;rail();},dt(){S.dt=v;rail();}})[e.target.id]?.();
@@ -440,7 +441,7 @@ let last=0;
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000||.016);last=now;
   if(S.tab==='drobiny'&&!S.pause){heatTick(dt);HT.sim.step();heatDraw();}
-  if(S.tab==='stany'&&SY){syrTick();syrDraw();}
+  if(S.tab==='stany'&&SY&&S.syr){syrTick();syrDraw();}
   requestAnimationFrame(frame);
 }
 heatReset('woda');render();requestAnimationFrame(frame);
