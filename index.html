@@ -161,9 +161,45 @@ body.notes .n .go{background:var(--ink);color:var(--bg)}
 .more h3{font:700 17px 'Atkinson Hyperlegible',ZunIk,sans-serif;margin:14px 0 2px}
 .more ul{list-style:none;margin:0;padding:0}
 .more li a{display:inline-block;padding:6px 0}
-footer{margin-top:44px;border-top:3px solid var(--ink);padding-top:14px;font-size:16px;max-width:66ch}
-footer .lnk{margin-right:20px}
-footer .small{font-size:15px;color:var(--mut)}
+/* stopka: te same dwie połowy zdania co na górze strony */
+footer{position:relative;z-index:8;background:linear-gradient(90deg,var(--wall) 44%,var(--bg) 44%);padding:38px 0 44px}
+footer::before{content:'';position:absolute;left:0;bottom:100%;width:44%;height:40px;background:linear-gradient(transparent,var(--wall));pointer-events:none}
+.row{display:grid;grid-template-columns:44% 1fr;align-items:baseline;width:100%}
+.row .b,.row .k{font:800 34px/1 'Bricolage Grotesque',ZunIk,sans-serif;font-stretch:80%;letter-spacing:-.015em;white-space:nowrap;font-variant-ligatures:none}
+.row .b{justify-self:end;padding-right:26px;color:var(--chalk)}
+.row p,.row .k{justify-self:start;margin:0 40px 0 26px;max-width:704px}
+.r1 .b{font-size:min(9.8vw - 13px,176px)}
+.r1 p{font-size:clamp(18px,1.74vw,28px);line-height:1.38;max-width:29em}
+button.row{pointer-events:none}button.row>*{pointer-events:auto}
+button.row .b{color:var(--lime)}
+.row .k{text-decoration:underline;text-decoration-thickness:.055em;text-underline-offset:.11em}
+button.row:hover .k{text-decoration-thickness:.09em}
+.ra{margin-top:30px}.ra .b,.ra .k{font-size:clamp(56px,6.95vw,132px);line-height:1.05}
+.rz{margin-top:20px}.rz .b,.rz .k{font-size:clamp(32px,3.2vw,60px);line-height:1.15}
+.r4{margin-top:22px}.rz+.r4{margin-top:48px}.r4 p{font-size:16px;line-height:1.6}
+.drzwi{position:absolute;left:27px;bottom:34px;width:44px;height:44px;display:grid;place-items:center;color:#6f7b73}
+.drzwi:hover{color:var(--lime)}.drzwi:focus-visible{outline-color:var(--lime)}
+.drzwi svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (min-width:761px) and (max-width:900px){.drzwi{left:14px;bottom:4px}}
+@media (max-width:760px){
+ footer{background:var(--wall);padding:0 0 10px}
+ footer::before{display:none}
+ .row{display:block}
+ .row .b,.row p{justify-self:auto}
+ .row .b{padding:22px 18px 12px}
+ .r1 .b{font-size:min(16.4vw,92px)}
+ .row p,.r1 p{margin:0;max-width:none}
+ .r1 p{background:var(--bg);padding:16px 18px 26px;font-size:19px}
+ button.row{display:flex;gap:.24em;align-items:baseline;padding:0 18px;color:var(--lime)}
+ button.row .b,button.row .k{padding:0;margin:0;font-size:inherit}
+ button.row:focus-visible,.row a:focus-visible{outline-color:var(--lime);outline-offset:-2px}
+ .ra{margin-top:24px;font-size:min(16.4vw,92px)}html[lang=en] .ra{font-size:min(13.2vw,76px)}
+ .rz{margin-top:8px;min-height:48px;font-size:min(8.9vw,52px)}html[lang=en] .rz{font-size:min(7.3vw,43px)}
+ .rz+.r4{margin-top:22px}.r4{margin-top:0}
+ .r4 .b{font-size:32px;padding:14px 18px 4px}.r4 p{color:var(--chalk);padding:0 18px 8px}
+ .drzwi{position:relative;left:auto;bottom:auto;margin:2px 0 0 9px}
+}
 
 dialog{width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;padding:0;background:var(--bg);color:var(--ink);overflow:auto}
 dialog::backdrop{background:rgba(8,12,10,.78)}
@@ -243,19 +279,18 @@ fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:700;padding:0}
       </div>
     </div>
   </section>
-  <footer>
-
-    <p data-l="pl">Korzystajcie, uczcie się, zdajcie te sprawdziany i żyjcie długo i szczęśliwie. Pamiętajcie tylko, kto Wam to wszystko ogarnął. Autor tej strony nie oczekuje wiele. Wystarczy dozgonna wdzięczność, pomnik przed szkołą i ewentualnie Nobel. Kolejność dowolna.</p>
-    <p data-l="en">Use the tools, learn some stuff, pass your tests, and live happily ever after. Just remember who made all this possible. The creator of this website doesn't ask for much. Eternal gratitude, a statue in front of the school, and maybe a Nobel Prize. In any order you like.</p>
-    <p class="report-cta"><button type="button" class="lnk" data-report><span data-l="pl">Zgłoś błąd albo pomysł</span><span data-l="en">Report a bug or share an idea</span></button></p>
-    <p class="small" data-l="pl">Grafiki i kod? To sprawka Claude’a. Dostał materiały, instrukcje i najwyraźniej za dużo swobody.<br>Ja odpowiadam tylko za wdzięczność. Wszelkie reklamacje proszę kierować bezpośrednio do niego.</p>
-    <p class="small" data-l="en">Graphics and code? Blame Claude. It got the materials, the instructions and apparently far too much freedom.<br>I'm only responsible for the gratitude. Please send all complaints directly to it.</p>
-    <p class="about-link"><button type="button" class="lnk" data-about><span data-l="pl">O autorze</span><span data-l="en">About the author</span></button></p>
-    <p class="small"><span data-l="pl">Kod na licencji MIT, treści na licencji CC BY-NC-SA 4.0 (poza zadaniami konkursowymi).</span><span data-l="en">Code under the MIT licence, content under CC BY-NC-SA 4.0.</span> <a href="https://github.com/mrthemess/ZUN" target="_blank" rel="noopener"><span data-l="pl">Kod źródłowy</span><span data-l="en">Source code</span></a><br>This site is powered by <a href="https://www.netlify.com" target="_blank" rel="noopener">Netlify</a>.</p>
-    <p class="small"><a href="zaplecze/index.html" rel="nofollow"><span data-l="pl">pokój nauczycielski</span><span data-l="en">staff room</span></a></p>
-  
-  </footer>
 </main>
+<footer>
+  <div class="row r1"><div class="b"><span data-l="pl">Korzystajcie,</span><span data-l="en">Use the tools,</span></div>
+    <p><span data-l="pl">uczcie się, zdajcie te sprawdziany i żyjcie długo i szczęśliwie. Pamiętajcie tylko, kto Wam to wszystko ogarnął. Autor tej strony nie oczekuje wiele. Wystarczy dozgonna wdzięczność, pomnik przed szkołą i ewentualnie Nobel. Kolejność dowolna.</span><span data-l="en">learn some stuff, pass your tests, and live happily ever after. Just remember who made all this possible. The creator of this website doesn't ask for much. Eternal gratitude, a statue in front of the school, and maybe a Nobel Prize. In any order you like.</span></p></div>
+  <button type="button" class="row ra" data-about><span class="b"><span data-l="pl">O</span><span data-l="en">About</span></span> <span class="k"><span data-l="pl">autorze</span><span data-l="en">the author</span></span></button>
+  <button type="button" class="row rz" data-report><span class="b"><span data-l="pl">Zgłoś</span><span data-l="en">Report</span></span> <span class="k"><span data-l="pl">błąd albo pomysł</span><span data-l="en">a bug or share an idea</span></span></button>
+  <div class="row r4"><div class="b"><span data-l="pl">Kod</span><span data-l="en">Code</span></div>
+    <p><span data-l="pl">na licencji MIT, treści na licencji CC BY-NC-SA 4.0 (poza zadaniami konkursowymi).</span><span data-l="en">under the MIT licence, content under CC BY-NC-SA 4.0.</span> <a href="https://github.com/mrthemess/ZUN" target="_blank" rel="noopener"><span data-l="pl">Kod źródłowy</span><span data-l="en">Source code</span></a><br>This site is powered by <a href="https://www.netlify.com" target="_blank" rel="noopener">Netlify</a>.</p></div>
+  <div class="row r4"><div class="b"><span data-l="pl">Grafiki i kod?</span><span data-l="en">Graphics and code?</span></div>
+    <p><span data-l="pl">To sprawka Claude’a. Dostał materiały, instrukcje i najwyraźniej za dużo swobody.<br>Ja odpowiadam tylko za wdzięczność. Wszelkie reklamacje proszę kierować bezpośrednio do niego.</span><span data-l="en">Blame Claude. It got the materials, the instructions and apparently far too much freedom.<br>I'm only responsible for the gratitude. Please send all complaints directly to it.</span></p></div>
+  <a class="drzwi" href="zaplecze/index.html" rel="nofollow"><span class="vh"><span data-l="pl">pokój nauczycielski</span><span data-l="en">staff room</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21V3h12v18M14.6 11.4v1.6"/></svg></a>
+</footer>
 <dialog id="about" aria-labelledby="aboutTitle">
   <div class="dlg">
     <div class="dlg-top"><div><small><span data-l="pl">O autorze</span><span data-l="en">About the author</span></small><h2 id="aboutTitle">Bartłomiej Wrona</h2></div></div>
