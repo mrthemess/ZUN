@@ -22,7 +22,7 @@ IKONA = {
     'geografia/europa-polityczna': 'europa', 'geografia/poziomice': 'poziomice', 'geografia/plyty-litosfery': 'plyty',
     'geografia/rzezba-terenu': 'rzezba', 'geografia/mineraly-i-skaly': 'mineraly', 'geografia/klimatogramy': 'klimat',
     'geografia/mapa-pogody': 'pogoda', 'geografia/ruchy-ziemi': 'ruchy', 'geografia/uklad-sloneczny': 'kosmos',
-    'geografia/jaki-to-krajobraz': 'krajobraz-gra', 'geografia/konkurs-geograficzny': 'konkurs',
+    'geografia/jaki-to-krajobraz': 'krajobraz-gra', 'geografia/panstwa-i-stolice-swiata': 'swiat-gra', 'geografia/konkurs-geograficzny': 'konkurs',
     'biologia/konkurs-biologiczny': 'konkurs-bio', 'biologia/komorki': 'komorki', 'biologia/podzial-komorki': 'podzial',
     'biologia/dna': 'dna', 'biologia/laboratorium': 'laboratorium', 'biologia/uklady-narzadow': 'uklady',
     'biologia/klucz-do-oznaczania': 'klucz', 'biologia/taksonomia': 'taksonomia', 'biologia/krzyzowki-genetyczne': 'genetyka',
@@ -33,7 +33,6 @@ IKONA = {
 WARIANTY = {
     'geografia/kalkulator-skali-i-czasu': ('czesc', 'czas', 'czas'),
     'geografia/uklad-sloneczny': ('tab', 'ksiezyc', 'ksiezyc'),
-    'geografia/europa-polityczna': ('tab', 'gra', 'europa-gra'),
     'geografia/dane-o-panstwach': ('tab', 'gra', 'panstwa-gra'),
     'biologia/taksonomia': ('tab', 'gra', 'taksonomia-gra'),
     'wykresy-i-tabele': ('przedmiot', 'bio', 'wykresy-bio'),
