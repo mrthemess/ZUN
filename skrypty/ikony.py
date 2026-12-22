@@ -6,7 +6,8 @@ Uruchomienie (z folderu strony, na końcu, po pasek.py, seo.py i zaplecze.py):
 Co robi (można puszczać wielokrotnie):
 1. zamienia emoji z listy ZAMIANA na znaki fontu ikon (ikony.woff2, nazwy znaków w ikony.json),
 2. dopisuje ZunIk do każdego stosu fontów z 'Atkinson Hyperlegible' i 'Bricolage Grotesque',
-3. wstawia font w <head> jako <style id="zun-ikony">.
+3. wstawia font w <head> jako <style id="zun-ikony">,
+4. wstawia ikonę karty przeglądarki (kot: favicon.ico, img/ikona.svg, img/ikona-180.png).
 
 Wyjątek: łańcuchy pokarmowe. Tam emoji to organizmy w sieciach, więc zostają,
 a ikonami są tylko przyciski (znak tuż przed tekstem z tłumaczenia: ${t(...)}).
@@ -20,6 +21,13 @@ root = here.parent
 CP = {k: chr(v) for k, v in json.loads((here / 'ikony.json').read_text()).items()}
 FONT = ('<style id="zun-ikony">@font-face{font-family:ZunIk;font-weight:100 900;src:url(data:font/woff2;base64,'
         + base64.b64encode((here / 'ikony.woff2').read_bytes()).decode() + ') format("woff2")}</style>')
+
+def favicon(rel):
+    # 404 pokazuje się pod dowolnym adresem, więc musi mieć ścieżki od głównego katalogu
+    b = '/' if rel == '404.html' else '../' * rel.count('/')
+    return (f'<!--favicon--><link rel="icon" href="{b}favicon.ico" sizes="32x32"><link rel="icon" href="{b}img/ikona.svg" type="image/svg+xml">'
+            f'<link rel="apple-touch-icon" href="{b}img/ikona-180.png"><!--/favicon-->')
+
 
 ZAMIANA = {
     '🎲': 'dice-5', '✅': 'circle-check', '❌': 'circle-x', '⏸': 'player-pause', '▶': 'player-play', '⏭': 'player-track-next',
@@ -55,6 +63,8 @@ if __name__ == '__main__':
         s = re.sub(r"('(?:Atkinson Hyperlegible|Bricolage Grotesque)')(,(?!ZunIk))", r'\1,ZunIk\2', s)
         s = re.sub(r'<style id="zun-ikony">.*?</style>', '', s, flags=re.S)
         s = re.sub(r'(<head[^>]*>)', lambda m: m.group(1) + FONT, s, count=1)
+        s = re.sub(r'<!--favicon-->.*?<!--/favicon-->', '', s, flags=re.S)
+        s = s.replace('</title>', '</title>' + favicon(rel), 1)
         if s != old:
             f.write_text(s, encoding='utf-8')
         r = '' if 'lancuchy' in rel else ''.join(sorted(set(RESZTA.findall(s))))
