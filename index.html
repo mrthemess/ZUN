@@ -737,10 +737,58 @@ const li = () => L === 'en' ? 1 : 0;
 const modesNow = () => Object.keys(MODES).filter(m => MODES[m][L]);
 
 const norm = x => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
+// Słowa do wyszukiwarki, których nie widać na stronie: tak pytają uczniowie i nauczyciele.
+// Generator i gra z tego samego pliku biorą też słowa narzędzia, z którego pochodzą.
+const SLOWA = {
+  'wspolrzedne': ['szerokość długość równik południk zerowy Greenwich biegun półkula globus położenie stopnie minuty', 'latitude longitude equator meridian poles globe position'],
+  'skala': ['skala mapy odległość centymetry kilometry powierzchnia plan podziałka przeliczanie', 'map scale distance area conversion'],
+  'czas': ['strefy czasowe godzina zegar zegarek Tokio Nowy Jork południk zmiana daty czas letni zimowy', 'time zones clock hour date line'],
+  'panstwa': ['kraje gospodarka PKB HDI bogate biedne ranking statystyki stolica', 'countries economy GDP ranking statistics'],
+  'demografia': ['ludność ludzie populacja urodzenia zgony migracje imigracja emigracja przyrost promile', 'population births deaths migration'],
+  'kontury': ['Polska województwa powiaty gminy krainy góry Karpaty Sudety niziny wyżyny pojezierza rzeki Wisła Odra jeziora regiony mapa konturowa Warszawa', 'Poland provinces rivers lakes regions mountains'],
+  'europa': ['kraje stolice flagi Unia Europejska granice kontynent mapa polityczna', 'countries capitals flags European Union borders'],
+  'poziomice': ['warstwice hipsometria góry szczyt dolina przełęcz stok wysokość przekrój mapa poziomicowa', 'contour lines hypsometry mountain peak valley slope height'],
+  'plyty': ['tektonika wulkan lawa magma trzęsienie sejsmograf Richter kontynent ocean góry uskok wnętrze Ziemi skorupa płaszcz jądro geologia', 'tectonics volcano lava earthquake mountains crust mantle core geology'],
+  'rzezba': ['erozja akumulacja wietrzenie rzeka lodowiec wydma klif delta meander wodospad morena dolina krajobraz formy terenu', 'erosion deposition river glacier dune cliff waterfall valley landforms'],
+  'mineraly': ['kamień kamienie skała granit bazalt wapień piaskowiec węgiel kwarc sól gips marmur kryształ skala Mohsa geologia', 'stone rocks granite basalt limestone sandstone coal quartz salt marble crystal geology'],
+  'klimat': ['strefy klimatyczne temperatura opady deszcz las równikowy sawanna pustynia step tajga tundra gleby biom roślinność piętra Tatry', 'climate zones temperature rainfall rainforest savanna desert steppe taiga tundra soils biome'],
+  'wykresy-geo': ['wykres słupkowy liniowy diagram tabela procent promil statystyka odczytywanie danych', 'graph bar line diagram table percent data reading'],
+  'pogoda': ['prognoza deszcz śnieg burza wiatr chmury temperatura ciśnienie izobary wyż niż front synoptyczna meteorologia', 'forecast rain snow storm wind clouds pressure front meteorology'],
+  'ruchy': ['dzień noc wiosna lato jesień zima przesilenie równonoc zenit górowanie oświetlenie Ziemi doba rok zwrotnik koło podbiegunowe dzień polarny', 'day night spring summer autumn winter tropics solstice equinox seasons'],
+  'kosmos': ['planeta planety gwiazda gwiazdy galaktyka Merkury Wenus Mars Jowisz Saturn Uran Neptun Słońce Księżyc astronomia kosmos grawitacja', 'planet star galaxy Mars Jupiter Saturn Sun Moon astronomy space gravity'],
+  'komorki': ['jądro komórkowe mitochondrium chloroplast rybosom błona ściana wakuola cytoplazma organella bakterie grzyby wirus mikroskop cytologia', 'nucleus mitochondria chloroplast ribosome membrane vacuole bacteria fungi microscope organelles'],
+  'podzial': ['podziały komórkowe chromosomy profaza metafaza anafaza telofaza gamety interfaza cykl', 'cell division chromosomes prophase metaphase anaphase telophase gametes'],
+  'dna': ['geny gen kod genetyczny RNA mutacje nukleotydy aminokwasy białka rybosom kodon replikacja', 'genes genetic code RNA mutations nucleotides amino acids proteins codon'],
+  'laboratorium': ['doświadczenie doświadczenia eksperyment obserwacja fotosynteza oddychanie fermentacja drożdże enzymy próba badawcza kontrolna hipoteza chlorofil', 'experiment photosynthesis respiration fermentation yeast enzymes hypothesis'],
+  'uklady': ['anatomia ciało człowieka organy narządy serce krew krwionośny oddechowy płuca pokarmowy żołądek jelito wątroba trzustka trawienie nerki wydalniczy mózg nerwy nerwowy oko ucho zmysły skóra kości szkielet mięśnie hormony hormonalny rozrodczy odporność limfatyczny', 'anatomy body organs heart blood lungs stomach intestine liver digestion kidneys brain nerves eye ear skin bones skeleton muscles hormones immune reproductive'],
+  'klucz': ['rozpoznawanie gatunek drzewa liście kwiaty ptaki ssaki owady ryby płazy gady rośliny doniczkowe zwierzęta botanika zoologia', 'identify species trees leaves flowers birds mammals insects fish amphibians reptiles animals'],
+  'taksonomia': ['systematyka klasyfikacja królestwo gromada rząd rodzina rodzaj gatunek pokrewieństwo Linneusz zwierzęta rośliny grzyby', 'classification kingdom class order family genus species animals plants fungi'],
+  'genetyka': ['gen geny allele dominujący recesywny genotyp fenotyp Mendel grupy krwi hemofilia daltonizm choroby genetyczne dziedziczność szachownica', 'gene alleles dominant recessive Mendel blood groups haemophilia inheritance'],
+  'dobor': ['ewolucja Darwin mutacja przystosowanie populacja nisza siedlisko ćma ptaki ekologia', 'evolution Darwin mutation adaptation population moth ecology'],
+  'lancuchy': ['ekologia ekosystem drapieżnik roślinożerca mięsożerca ofiara producent konsument destruent las staw jezioro zwierzęta piramida', 'ecology ecosystem predator herbivore carnivore prey food web forest pond animals'],
+  'wykresy-bio': ['wykres słupkowy liniowy diagram tabela procent statystyka tętno odczytywanie danych', 'graph bar line diagram table percent heart rate data reading'],
+  'materia': ['stany skupienia ciało stałe ciecz gaz topnienie wrzenie parowanie skraplanie krzepnięcie woda lód para gęstość cząsteczki termometr fizyka chemia', 'states of matter solid liquid gas melting boiling evaporation water ice density particles physics'],
+  'ksiezyc': ['pełnia nów kwadra sierp zaćmienie Słońca astronomia kosmos', 'full moon new moon quarter crescent eclipse astronomy space'],
+  'krajobraz-gra': ['pustynia sawanna step tajga tundra las równikowy góry strefy krajobrazowe', 'desert savanna steppe taiga tundra rainforest mountains'],
+  'konkurs': ['olimpiada kuratoryjny kuratorium zadania arkusze Mazowsze', ''],
+  'konkurs-bio': ['olimpiada kuratoryjny kuratorium zadania arkusze Mazowsze', ''],
+};
+const SLOWA_DZIALU = {
+  k:'kartkówka kartkówki sprawdzian test karta karty pracy zadania zadanie domowe ćwiczenia Word docx druk wydruk do druku nauczyciel klucz odpowiedzi worksheet test quiz homework print teacher',
+  g:'gra gry gierka zabawa quiz game games play', c:'konkurs konkursy zadania', w:'',
+};
 const TOK = {};
-TOOLS.forEach(t => TOK[t.id] = norm([...[t.pl, t.en].flatMap(([n, d, it]) => [n, d, ...it]), ...ZDANIA[t.m][t.id]].join(' ')).split(/[^a-z0-9]+/));
+const slowa = t => SLOWA[t.id] || SLOWA[(TOOLS.find(u => u.file === t.file && u.m === 'w' && (u.q || '') === (t.g ? t.q || '' : '')) || {}).id] || [];
+TOOLS.forEach(t => TOK[t.id] = norm([...[t.pl, t.en].flatMap(([n, d, it]) => [n, d, ...it]), ...ZDANIA[t.m][t.id], ...slowa(t), SLOWA_DZIALU[t.m]].join(' ')).split(/[^a-z0-9]+/));
 // końcówki odcięte, żeby odmiana nie przeszkadzała: „pogoda” znajdzie „Mapę pogody”
-const words = () => norm($('#q').value).split(/[^a-z0-9]+/).filter(Boolean).map(w => w.length > 5 ? w.slice(0, -2) : w.length === 5 ? w.slice(0, -1) : w);
+const POMIN = new Set('a i o u w z na do od po za ze we co to jak jest sie czy dla the of in to and is how what for an jaki jaka jakie gdzie kiedy dlaczego ile dziala dzialaja does do work works why where when'.split(' '));
+function words(){
+  const all = norm($('#q').value).split(/[^a-z0-9]+/).filter(Boolean), ws = all.filter(w => !POMIN.has(w));
+  return (ws.length ? ws : all).map(w => w.length > 5 ? w.slice(0, -2) : w.length === 5 || (w.length === 4 && /[aeiouy]$/.test(w)) ? w.slice(0, -1) : w);
+}
+const pasuje = (t, ws) => ws.every(w => TOK[t.id].some(x => x.startsWith(w)));
+// najpierw narzędzia, które mają szukane słowo w nazwie
+const trafnosc = (t, ws) => { const n = norm(t[L][0]).split(/[^a-z0-9]+/); return ws.filter(w => n.some(x => x.startsWith(w))).length; };
 const inSubj = t => subj === 'all' || (RODZAJ[subj] ? t.m === RODZAJ[subj] : subj === 'prz' ? PRZ.has(t.id) : t.s === subj);
 const href = t => t.file + '?lang=' + L + (t.q || '') + (t.g ? '&tryb=generator' : '');
 
@@ -803,10 +851,17 @@ function render(){
   let n = 0;
   if (s) {
     // szukamy we wszystkich działach; wyniki z innych działów mają nagłówek, żeby zdanie nadal miało sens
-    [mode, ...modesNow().filter(m => m !== mode)].forEach(m => {
-      const hits = Object.keys(ZDANIA[m]).map(id => BY[id]).filter(t => t && inSubj(t) && ws.every(w => TOK[t.id].some(x => x.startsWith(w))));
+    const szukaj = (m, ok) => Object.keys(ZDANIA[m]).map(id => BY[id]).filter(t => t && ok(t) && pasuje(t, ws)).sort((a, b) => trafnosc(b, ws) - trafnosc(a, ws));
+    const kolejnosc = [mode, ...modesNow().filter(m => m !== mode)];
+    kolejnosc.forEach(m => {
+      const hits = szukaj(m, inSubj);
       if (hits.length && (tiles || m !== mode)) head(tiles ? DZIAL[m][li()] : MODES[m][L][1].replace(/<br>/g, ' ').replace(/,$/, '') + '…');
       if (hits.length) put(hits); n += hits.length;
+    });
+    // otwarta zakładka nie może ukryć tego, co jest w innej
+    if (tiles) kolejnosc.forEach(m => {
+      const obok = szukaj(m, t => !inSubj(t));
+      if (obok.length) { head((L === 'en' ? 'In other tabs: ' : 'W innych zakładkach: ') + DZIAL[m][li()].toLowerCase()); put(obok); n += obok.length; }
     });
     if (!n) { const p = el('p', 'none', T[L].none + ' '), b = el('button', '', T[L].ask); b.type = 'button'; b.dataset.report = ''; p.append(b); out.push(p); }
   } else if (subj === 'prz') {
