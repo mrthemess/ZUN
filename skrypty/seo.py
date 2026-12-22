@@ -12,7 +12,7 @@ a sitemap podaje te same pary PL/EN bez potrzeby uruchamiania skryptu.
 """
 import datetime, html, json, pathlib, re, subprocess, sys, tempfile
 
-from seo_teksty import FAQ
+from seo_teksty import FAQ, TYTULY
 
 # bez argumentu: repozytorium strony, w którym leży ten skrypt
 root = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent
@@ -64,6 +64,13 @@ def variants():
     return by
 
 
+def opis(t, L):
+    """Opis dla Google. Generatory mają na początku to, czego szukają nauczyciele."""
+    if not t.get('g'):
+        return t[L][1]
+    return ('Darmowe karty pracy do druku, z kluczem odpowiedzi, bez logowania. ' if L == 'pl' else 'Free printable worksheets with answer keys, no sign-up. ') + t[L][1]
+
+
 def url(file, q, en):
     ps = (['lang=en'] if en else []) + ([q] if q else [])
     return SITE + file + ('?' + '&'.join(ps) if ps else '')
@@ -75,7 +82,7 @@ def ld(v, en):
     subj = {'geo': ['Geografia', 'Geography'], 'bio': ['Biologia', 'Biology'], 'prz': ['Przyroda', 'Science'], 'both': ['Geografia i biologia', 'Geography and biology']}[t['s']][en]
     o = {'@context': 'https://schema.org', '@type': 'LearningResource',
          'name': (('Generator kart pracy: ' if not en else 'Worksheet generator: ') + name) if gen else name,
-         'description': desc, 'url': url(t['file'], v['q'], en), 'inLanguage': L,
+         'description': opis(t, L), 'url': url(t['file'], v['q'], en), 'inLanguage': L,
          'learningResourceType': ('worksheet' if gen else 'educational game' if t.get('gra') else 'interactive resource'),
          'educationalLevel': ['szkoła podstawowa', 'liceum'] if not en else ['primary school', 'secondary school'],
          'audience': {'@type': 'EducationalAudience', 'educationalRole': 'teacher' if gen else 'student'},
@@ -89,7 +96,7 @@ def ld(v, en):
 
 def head_block(file, vs):
     data = [{'k': v['k'], 'q': v['q'], 'm': v['m'], 'en': v['en'],
-             'd': [v['t']['pl'][1], v['t']['en'][1]], 'ld': [ld(v, False), ld(v, True) if v['en'] else None]} for v in vs]
+             'd': [opis(v['t'], 'pl'), opis(v['t'], 'en')], 't': TYTULY[v['k']], 'n': [v['t']['pl'][0], v['t']['en'][0]], 'ld': [ld(v, False), ld(v, True) if v['en'] else None]} for v in vs]
     js = ("(function(){var V=" + json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ",B=" + json.dumps(SITE + file) + ","
           "p=new URLSearchParams(location.search),v=V[0],h=document.head,i;"
           "for(i=1;i<V.length;i++)if(p.get(V[i].m[0])===V[i].m[1]){v=V[i];break}"
@@ -98,6 +105,13 @@ def head_block(file, vs):
           "function ln(r,x,hl){var e=document.createElement('link');e.rel=r;e.href=x;if(hl)e.hreflang=hl;h.appendChild(e)}"
           "ln('canonical',u(en));if(v.en){ln('alternate',u(0),'pl');ln('alternate',u(1),'en');ln('alternate',u(0),'x-default')}"
           "var m=document.querySelector('meta[name=description]');if(m)m.content=v.d[en?1:0];"
+          # tytuł dla Google: narzędzia same ustawiają document.title (krótką nazwę), więc każde takie ustawienie podmieniamy;
+          # krótka nazwa zostaje w zunNazwa() dla okienka z kodem QR
+          "var H=document.documentElement,P=Object.getOwnPropertyDescriptor(Document.prototype,'title');"
+          "function I(){return v.en&&H.lang==='en'?1:0}function tt(){P.set.call(document,v.t[I()])}"
+          "window.zunNazwa=function(){return v.n[I()]};"
+          "Object.defineProperty(document,'title',{configurable:true,get:function(){return P.get.call(document)},set:tt});"
+          "new MutationObserver(tt).observe(H,{attributes:true,attributeFilter:['lang']});document.addEventListener('DOMContentLoaded',tt);"
           "var j=document.getElementById('seo-ld');if(j)j.textContent=JSON.stringify(v.ld[en?1:0]);})();")
     static_ld = json.dumps(ld(vs[0], False), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     return f'<!--seo2--><script type="application/ld+json" id="seo-ld">{static_ld}</script><script>{js}</script><!--seo2-->'
@@ -130,7 +144,7 @@ def section(file, vs):
                 s += f'<h3>{"Najczęstsze pytania" if pl else "Common questions"}</h3><dl>' + ''.join(f'<dt>{e(q)}</dt><dd>{e(a)}</dd>' for q, a in qa) + '</dl>'
             if gen and file != KRZ['file']:  # krzyżówki nie mają osobnej wersji dla uczniów
                 lesson = file.rsplit('/', 1)[-1]
-                s += (f'<p class="m">{"Karta pracy do pobrania w Wordzie (.docx) albo do wydruku, z kluczem odpowiedzi na osobnej stronie. Wersja dla uczniów:" if pl else "A worksheet to download as a Word file (.docx) or print, with the answer key on a separate page. Student version:"} '
+                s += (f'<p class="m">{"Darmowe karty pracy do druku, z kluczem odpowiedzi na osobnej stronie. Pobierasz plik Word (.docx), który możesz zmienić po swojemu i zapisać jako PDF. Wersja dla uczniów:" if pl else "Free printable worksheets with the answer key on a separate page. You get a Word file (.docx) that you can edit and save as a PDF. Student version:"} '
                       f'<a href="{lesson}{"" if pl else "?lang=en"}">{e(name)}</a>.</p>')
             s += (f'<p class="m">{"Darmowe narzędzie do nauki dla szkoły podstawowej i liceum – bez logowania i bez reklam. Autor: Bartłomiej Wrona, nauczyciel geografii i biologii." if pl else "A free learning tool for primary and secondary school – no sign-up and no ads. Made by Bartłomiej Wrona, a geography and biology teacher."} '
                   f'<a href="{home}?lang={L}">{"Wszystkie narzędzia" if pl else "All tools"}</a>.</p></div>')
@@ -147,6 +161,7 @@ for file, vs in by.items():
     s = f.read_text(encoding='utf-8')
     s = BLOCK('seo2').sub('', s); s = BLOCK('o-narzedziu').sub('', s)
     s = CANON.sub('', s)
+    s = re.sub(r'<title>.*?</title>', lambda m: '<title>' + html.escape(TYTULY[vs[0]['k']][0], quote=False) + '</title>', s, count=1, flags=re.S)
     hb = head_block(file, vs)
     a = s.index('<!--seo-->', s.index('<!--seo-->') + 1) + len('<!--seo-->')  # po meta description, które skrypt podmienia
     s = s[:a] + hb + s[a:]
@@ -156,8 +171,8 @@ for file, vs in by.items():
     print('ok', file, [v['k'] for v in vs])
 
 # ---------- strona główna ----------
-HOME_D = ['Darmowe interaktywne narzędzia do nauki geografii, biologii i przyrody: współrzędne geograficzne, skala mapy, poziomice, klimatogramy, mapa pogody, płyty litosfery, rzeźba terenu, Układ Słoneczny, genetyka, dobór naturalny, klucz do oznaczania gatunków i więcej. Także po angielsku.',
-          'Free interactive tools for learning geography, biology and science: geographic coordinates, map scale, contour lines, climographs, weather maps, tectonic plates, landforms, the Solar System, genetics, natural selection, an identification key and more. Also in Polish.']
+HOME_D = ['Darmowe narzędzia do nauki geografii, biologii i przyrody oraz karty pracy do druku z kluczem odpowiedzi: współrzędne geograficzne, skala mapy, poziomice, klimatogramy, mapa pogody, płyty litosfery, rzeźba terenu, Układ Słoneczny, genetyka, dobór naturalny, klucz do oznaczania gatunków i więcej. Także po angielsku.',
+          'Free tools for learning geography, biology and science, plus printable worksheets with answer keys: geographic coordinates, map scale, contour lines, climographs, weather maps, tectonic plates, landforms, the Solar System, genetics, natural selection, an identification key and more. Also in Polish.']
 s = BLOCK('seo2').sub('', idx)
 s = CANON.sub('', s)
 js = ("(function(){var en=new URLSearchParams(location.search).get('lang')==='en',h=document.head,B=" + json.dumps(SITE) + ",D=" + json.dumps(HOME_D, ensure_ascii=False) + ";"

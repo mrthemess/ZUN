@@ -128,7 +128,7 @@ def bar(home, rel, follows_html_lang):
         "function qr(){var e=X==='en',u=new URL(location.href.split('#')[0]);u.searchParams.delete('tryb');u.searchParams.set('lang',X);"
         "var d=document.createElement('div');d.id='qr-dlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');"
         "d.innerHTML='<div><h2></h2><p>'+(e?'Scan with your phone camera':'Zeskanuj aparatem telefonu')+'</p><div class=\"qr\"></div><p class=\"u\"></p><button type=\"button\">'+(e?'Close':'Zamknij')+'</button></div>';"
-        "d.querySelector('h2').textContent=document.title;d.querySelector('.u').textContent=u.href;"
+        "d.querySelector('h2').textContent=window.zunNazwa?zunNazwa():document.title;d.querySelector('.u').textContent=u.href;"
         "function close(){d.remove();document.removeEventListener('keydown',k)}function k(ev){if(ev.key==='Escape')close()}"
         "d.onclick=function(ev){if(ev.target===d||ev.target.tagName==='BUTTON')close()};document.addEventListener('keydown',k);"
         "document.body.append(d);d.querySelector('button').focus();"
