@@ -1,2 +1,4 @@
 # skrypty do budowania strony są w repozytorium, ale nie na stronie
 /skrypty/*  /404.html  404!
+# próba multiplayera jest już w grze o państwach
+/proba/panstwa.html  /geografia/panstwa-i-stolice-swiata.html  301
