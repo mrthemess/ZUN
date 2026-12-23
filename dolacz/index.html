@@ -231,7 +231,7 @@ body:has(#nl-badge-frame) #report-link{bottom:72px}
 <section id="ghud" hidden></section>
 <main id="scena"><div id="mp"></div><aside id="panel" hidden><div id="karta"></div></aside></main>
 <script>
-const $=s=>document.querySelector(s),num=n=>Math.round(n).toLocaleString('pl-PL'),rnd=n=>Math.floor(Math.random()*n),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const $=s=>document.querySelector(s),num=n=>Math.round(n).toLocaleString(document.documentElement.lang==='en'?'en-GB':'pl-PL'),rnd=n=>Math.floor(Math.random()*n),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 // ===== MULTIPLAYER: wspólny kod dla gier =====
 // Tablica (R) prowadzi grę, telefony (U) odpowiadają, łączność przez Firebase (SIEC). To, co różni gry, jest w obiekcie A (pliki gra-*.js).
@@ -247,8 +247,8 @@ en:{solo:'Play alone',klasa:'Multiplayer',wst:'Set up one game for everyone. Stu
 const t=(k,...a)=>{const v=TX[L][k];return typeof v==='function'?v(...a):v;},LIT='ABCD',KLIT=['#d6246e','#3538b0','#f08a00','#00808c'],teraz_=()=>performance.now();
 const par=new URLSearchParams(location.search),UCZ=true||par.has('pokoj');
 // ===== telefon ucznia bez mapy: cztery litery (strona/dolacz/) =====
-let L='pl';
-const A={cfg:()=>({}),zapisz(){},tytul:()=>'Dołącz do gry',render:()=>rend(),wejdz(){},wyjdz(){},klik:()=>false,lec(){},odStanu(){},rozmiar(){},dla:{}};
+const par0=new URLSearchParams(location.search);let L=par0.get('lang')==='en'?'en':'pl';
+const A={cfg:()=>({}),zapisz(){},tytul:()=>L==='en'?'Join the game':'Dołącz do gry',render:()=>rend(),wejdz(){},wyjdz(){},klik:()=>false,lec(){},odStanu(){},rozmiar(){},dla:{}};
 
 const prz=(m,l,kl='gbtn')=>`<button class="${kl}" data-m="${m}">${l}</button>`;
 // ----- łączność: Firebase Realtime Database -----
