@@ -623,6 +623,25 @@ en:{solo:'Play alone',klasa:'Multiplayer',wst:'Set up one game for everyone. Stu
  imie:'First name or nickname',imieP:'Don’t type your surname.',wejdz:'Join',lacze:'Connecting to the board…',niema:'There is no game with this code. Check the code on the board.',jest:'You’re in',czekaj:'Watch the board. We’re about to start.',naTab:'The country highlighted on the board',tapnij:'Tap a country on the globe. You can rotate it and zoom in.',zazn:'Selected. You can still change it.',wyslij:'Send answer',wysl:'Answer sent',czekajR:'Wait for the others and watch the board.',minal:'Time’s up',dob:'Correct!',zle:'Not quite',nic:'No answer',msc:(a,b)=>`Place ${a} of ${b}`,wyrz:'The teacher removed you from the game.',zamkn:'The game has been closed.',doLobby:'Another game soon. Watch the board.'}};
 const t=(k,...a)=>{const v=TX[L][k];return typeof v==='function'?v(...a):v;},LIT='ABCD',KLIT=['#d6246e','#3538b0','#f08a00','#00808c'],teraz_=()=>performance.now();
 const par=new URLSearchParams(location.search),UCZ=par.has('pokoj');
+// ----- cztery litery na mapie: wspólne dla gra-polska.js i gra-globus.js -----
+// a: {m, i, o, w, h, x, y (środek podpisu), ax, ay (miejsce na mapie), wsk, pkt, kro, lu:{v,sr,d}}
+// lot kamery według zegara: na wolnym komputerze ma mniej klatek, ale trwa tyle samo
+let ostK=0;const krokZ=dt=>{const n=performance.now(),d=(n-ostK)/1000;ostK=n;return d>dt&&d<.6?d:dt;};
+// litery nie mogą się zasłaniać ani wchodzić pod panel
+function rozsun(Z4){const r=cv.getBoundingClientRect(),b=$('#karta').getBoundingClientRect(),z=$('#zoom').getBoundingClientRect(),S=[b,z].filter(q=>q.width&&q.top<r.bottom&&q.bottom>r.top).map(q=>({x:(q.left+q.right)/2-r.left,y:(q.top+q.bottom)/2-r.top,w:q.width+14,h:q.height+14,st:1}));
+  // miejsca, na które wskazują podpisy, też mają zostać widoczne
+  for(const a of Z4)if(a.wsk)S.push({x:a.ax,y:a.ay,w:20*Math.min(1.5,W/1100),h:20*Math.min(1.5,W/1100),st:1});
+  for(let k=0;k<60;k++){let ruch=0;for(let i=0;i<Z4.length;i++)for(const c of[...Z4.slice(i+1),...S]){const a=Z4[i],dx=a.x-c.x,dy=a.y-c.y,px=(a.w+c.w)/2+6-Math.abs(dx),py=(a.h+c.h)/2+6-Math.abs(dy);if(px<=0||py<=0)continue;ruch=1;const f=c.st?1:.5;if(px<py){const s=(dx<0?-1:1)*px*f;a.x+=s;if(!c.st)c.x-=s;}else{const s=(dy<0?-1:1)*py*f;a.y+=s;if(!c.st)c.y-=s;}}
+    for(const a of Z4){a.x=clamp(a.x,a.w/2+8,W-a.w/2-8);a.y=clamp(a.y,a.h/2+8,H-a.h/2-8);}if(!ruch)break;}}
+// mały obiekt: lupa z całym kształtem w kolorze litery
+function lupa(a,s,k){const r=a.w/2,y=a.y+a.h/2-r,L=a.lu,q=r*1.36/Math.max(L.d,.01);cx.beginPath();cx.arc(a.x,y,r,0,TAU);cx.fillStyle='#fffdf2';cx.fill();cx.strokeStyle=k;cx.lineWidth=4*s;cx.stroke();
+  cx.beginPath();for(const l of L.v){l.forEach((p,i)=>{const X=a.x+(p[0]-L.sr[0])*q,Y=y+4*s+(p[1]-L.sr[1])*q;i?cx.lineTo(X,Y):cx.moveTo(X,Y);});cx.closePath();}cx.fillStyle=k;cx.fill('evenodd');cx.lineWidth=1.2*s;cx.stroke();
+  const h=36*s,ly=a.y-a.h/2+h/2;kolko(a.x,ly,h/2,k,'#fffdf2',3*s);return[ly,h];}
+function rysLitery(Z4,wyn,s){const F="'Bricolage Grotesque',ZunIk,system-ui,sans-serif";
+  for(const a of Z4){const k=KLIT[a.i],pkt=a.pkt,d=Math.hypot(Math.max(0,Math.abs(a.ax-a.x)-a.w/2),Math.max(0,Math.abs(a.ay-a.y)-a.h/2));if(d>5||pkt){cx.lineCap='round';for(const[g,c]of[[7*s,'#fffdf2'],[3.6*s,k]]){cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(a.ax,a.ay);cx.strokeStyle=c;cx.lineWidth=g;cx.stroke();}}if(pkt)kolko(a.ax,a.ay,7*s,k,'#fffdf2',2.5*s);else if(d>5&&a.kro)kolko(a.ax,a.ay,4.5*s,k,'#fffdf2',1.8*s);}
+  cx.textBaseline='middle';for(const a of Z4){const k=KLIT[a.i],x=a.x-a.w/2,y=a.y-a.h/2;if(a.lu){const[ly,h]=lupa(a,s,k);cx.font=`800 ${h*.66}px ${F}`;cx.textAlign='center';cx.fillStyle='#fff';cx.fillText(LIT[a.i],a.x,ly+h*.05);continue;}cx.beginPath();cx.roundRect(x,y,a.w,a.h,wyn?0:a.h/2);cx.fillStyle=wyn?a.o?'#dbe48a':'#fffdf2':k;cx.fill();cx.strokeStyle='#fffdf2';cx.lineWidth=(wyn?2:3.5)*s;cx.stroke();if(wyn){cx.fillStyle=k;cx.fillRect(x,y,a.h,a.h);}
+    cx.font=`800 ${a.h*.66}px ${F}`;cx.textAlign='center';cx.fillStyle='#fff';cx.fillText(LIT[a.i],x+a.h/2,a.y+a.h*.05);if(wyn){cx.font=`800 ${a.h*.6}px ${F}`;cx.textAlign='left';cx.fillStyle='#131a10';cx.fillText(a.m.n,x+a.h+9*s,a.y+a.h*.05);}}
+  cx.textAlign='left';cx.textBaseline='alphabetic';}
 // ===== multiplayer w grze „Polska z lotu ptaka” (wstawiane w klasa.js) =====
 // Na mapie na tablicy świecą się cztery obiekty jednej kategorii z literami A–D, uczniowie wybierają literę na telefonie.
 let L='pl';
@@ -660,25 +679,12 @@ const lecT=(w,ms)=>{const T=T_();if(T)T.lec({...w,ins:wciecie()},ms);};
 const ek=p=>T_().pkt(...wS(p),.0012);
 function linie(m,k,wyr){const g=clamp(W/1100,.7,1.6)*(wyr?1.25:1),jez=m.kat==='woda';cx.beginPath();for(const l of m.v){l.forEach((p,i)=>{const q=ek(p);i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]);});if(jez)cx.closePath();}
   cx.lineJoin=cx.lineCap='round';cx.strokeStyle='#fffdf2';cx.lineWidth=(jez?6:10)*g;cx.stroke();if(jez){cx.fillStyle=k;cx.fill('evenodd');}cx.strokeStyle=k;cx.lineWidth=(jez?2.4:6)*g;cx.stroke();}
-function znacznik(w,h,m,i,o){const p=ek(m.et),maly=!m.ma||wymiar(m)<90*clamp(W/1100,.72,1.5);const wsk=maly&&(m.kat!=='rzeki'||wymiar(m)<150*clamp(W/1100,.72,1.5));return{m,i,o,w,h,wsk,ax:p[0],ay:p[1],x:p[0],y:p[1]-(maly?h/2+(wsk?24*clamp(W/1100,1,1.4):0):0)};}
-// litery nie mogą się zasłaniać ani wchodzić pod panel
-function rozsun(Z4){const r=cv.getBoundingClientRect(),b=$('#karta').getBoundingClientRect(),z=$('#zoom').getBoundingClientRect(),S=[b,z].filter(q=>q.width&&q.top<r.bottom&&q.bottom>r.top).map(q=>({x:(q.left+q.right)/2-r.left,y:(q.top+q.bottom)/2-r.top,w:q.width+14,h:q.height+14,st:1}));
-  // miejsca, na które wskazują podpisy, też mają zostać widoczne
-  for(const a of Z4)if(a.wsk)S.push({x:a.ax,y:a.ay,w:20*Math.min(1.5,W/1100),h:20*Math.min(1.5,W/1100),st:1});
-  for(let k=0;k<60;k++){let ruch=0;for(let i=0;i<Z4.length;i++)for(const c of[...Z4.slice(i+1),...S]){const a=Z4[i],dx=a.x-c.x,dy=a.y-c.y,px=(a.w+c.w)/2+6-Math.abs(dx),py=(a.h+c.h)/2+6-Math.abs(dy);if(px<=0||py<=0)continue;ruch=1;const f=c.st?1:.5;if(px<py){const s=(dx<0?-1:1)*px*f;a.x+=s;if(!c.st)c.x-=s;}else{const s=(dy<0?-1:1)*py*f;a.y+=s;if(!c.st)c.y-=s;}}
-    for(const a of Z4){a.x=clamp(a.x,a.w/2+8,W-a.w/2-8);a.y=clamp(a.y,a.h/2+8,H-a.h/2-8);}if(!ruch)break;}}
-// małe jezioro: lupa z całym kształtem w kolorze litery
+function znacznik(w,h,m,i,o){const p=ek(m.et),maly=!m.ma||wymiar(m)<90*clamp(W/1100,.72,1.5);const wsk=maly&&(m.kat!=='rzeki'||wymiar(m)<150*clamp(W/1100,.72,1.5));return{m,i,o,w,h,wsk,pkt:!m.ma&&!m.v,kro:!!m.ma,ax:p[0],ay:p[1],x:p[0],y:p[1]-(maly?h/2+(wsk?24*clamp(W/1100,1,1.4):0):0)};}
 const naEkranie=(m,f=Math.max)=>{const[a,b,x,y]=zakres(m),p=ek([a,b]),q=ek([x,y]);return f(Math.abs(p[0]-q[0]),Math.abs(p[1]-q[1]));},wymiar=m=>naEkranie(m,Math.min);
-function lupa(a,s,k){const r=a.w/2,y=a.y+a.h/2-r,[x0,y0,x1,y1]=zakres(a.m),q=r*1.36/Math.max(Math.hypot(x1-x0,y1-y0),.1);cx.beginPath();cx.arc(a.x,y,r,0,TAU);cx.fillStyle='#fffdf2';cx.fill();cx.strokeStyle=k;cx.lineWidth=4*s;cx.stroke();
-  cx.beginPath();for(const l of a.m.v){l.forEach((p,i)=>{const X=a.x+(p[0]-a.m.sr[0])*q,Y=y+4*s+(p[1]-a.m.sr[1])*q;i?cx.lineTo(X,Y):cx.moveTo(X,Y);});cx.closePath();}cx.fillStyle=k;cx.fill('evenodd');cx.lineWidth=1.2*s;cx.stroke();
-  const h=36*s,ly=a.y-a.h/2+h/2;kolko(a.x,ly,h/2,k,'#fffdf2',3*s);return[ly,h];}
 function rysMapa(){P.tlo();const T=T_(),q=R&&R.q;if(!T||!q||R.faza!=='pyt'&&R.faza!=='wyn')return;const wyn=R.faza==='wyn',s=clamp(W/1100,.72,1.5),F="'Bricolage Grotesque',ZunIk,system-ui,sans-serif";
   q.ob.forEach((m,i)=>{if(m.v&&m!==q.m)linie(m,KLIT[i]);});if(q.m.v)linie(q.m,KLIT[q.ob.indexOf(q.m)],wyn);
-  const Z4=q.ob.map((m,i)=>{if(!wyn&&m.kat==='woda'&&naEkranie(m)<90*s){const a=znacznik(96*s,112*s,m,i,false);a.lu=1;return a;}const o=wyn&&m===q.m,h=(wyn?o?38:32:44)*s;cx.font=`800 ${h*.6}px ${F}`;return znacznik(wyn?h+cx.measureText(m.n).width+18*s:h,h,m,i,o);});rozsun(Z4);
-  for(const a of Z4){const k=KLIT[a.i],pkt=!a.m.ma&&!a.m.v,d=Math.hypot(Math.max(0,Math.abs(a.ax-a.x)-a.w/2),Math.max(0,Math.abs(a.ay-a.y)-a.h/2));if(d>5||pkt){cx.lineCap='round';for(const[g,c]of[[7*s,'#fffdf2'],[3.6*s,k]]){cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(a.ax,a.ay);cx.strokeStyle=c;cx.lineWidth=g;cx.stroke();}}if(pkt)kolko(a.ax,a.ay,7*s,k,'#fffdf2',2.5*s);else if(d>5&&a.m.ma)kolko(a.ax,a.ay,4.5*s,k,'#fffdf2',1.8*s);}
-  cx.textBaseline='middle';for(const a of Z4){const k=KLIT[a.i],x=a.x-a.w/2,y=a.y-a.h/2;if(a.lu){const[ly,h]=lupa(a,s,k);cx.font=`800 ${h*.66}px ${F}`;cx.textAlign='center';cx.fillStyle='#fff';cx.fillText(LIT[a.i],a.x,ly+h*.05);continue;}cx.beginPath();cx.roundRect(x,y,a.w,a.h,wyn?0:a.h/2);cx.fillStyle=wyn?a.o?'#dbe48a':'#fffdf2':k;cx.fill();cx.strokeStyle='#fffdf2';cx.lineWidth=(wyn?2:3.5)*s;cx.stroke();if(wyn){cx.fillStyle=k;cx.fillRect(x,y,a.h,a.h);}
-    cx.font=`800 ${a.h*.66}px ${F}`;cx.textAlign='center';cx.fillStyle='#fff';cx.fillText(LIT[a.i],x+a.h/2,a.y+a.h*.05);if(wyn){cx.font=`800 ${a.h*.6}px ${F}`;cx.textAlign='left';cx.fillStyle='#131a10';cx.fillText(a.m.n,x+a.h+9*s,a.y+a.h*.05);}}
-  cx.textAlign='left';cx.textBaseline='alphabetic';}
+  const Z4=q.ob.map((m,i)=>{if(!wyn&&m.kat==='woda'&&naEkranie(m)<90*s){const a=znacznik(96*s,112*s,m,i,false);const[x0,y0,x1,y1]=zakres(m);a.lu={v:m.v,sr:m.sr,d:Math.hypot(x1-x0,y1-y0)};return a;}const o=wyn&&m===q.m,h=(wyn?o?38:32:44)*s;cx.font=`800 ${h*.6}px ${F}`;return znacznik(wyn?h+cx.measureText(m.n).width+18*s:h,h,m,i,o);});rozsun(Z4);
+  rysLitery(Z4,wyn,s);}
 const A={cfg:()=>CF,zapisz:()=>zapisz('multi',{cfg:CF}),tytul:()=>'Polska z lotu ptaka',render:()=>odswiez(),adres:()=>new URL('../dolacz/',location.href).href,
  wejdz(){GM.st='play';},wyjdz(){GM.st='menu';KAM=null;maluj();odswiez();lecT(LM_(),900);},chk:(k,l,on)=>chk(k,l,on),
  losuj(n){if(!P._.gotowe)return[];const ob=OB(),t={},r=[];let ost=null;for(let i=0;i<n;i++){const ks=CF.kat.length>1?CF.kat.filter(k=>k!==ost):CF.kat,k=ks[rnd(ks.length)];ost=k;if(!t[k]||!t[k].length)t[k]=shuf(ob.filter(m=>m.kat===k));const m=t[k].pop();r.push({k:'lit',m,ob:czworka(m,ob)});}return r;},
@@ -688,7 +694,7 @@ const A={cfg:()=>CF,zapisz:()=>zapisz('multi',{cfg:CF}),tytul:()=>'Polska z lotu
 const GM=GRY.multi={st:'menu',id:'multi',zakl:'polska',nazwa:'Polska z lotu ptaka',opis:'Gra dla całej klasy. Na mapie na tablicy świecą się cztery miejsca, a uczniowie wybierają na telefonach właściwą literę.',zoom:true,klikalny:()=>false,start(){P._.mapa();},
  wroc(){if(T_()){maluj();T_().lec(LM_(),1);}},wyjdz(){GM.st='menu';},widokStart(){lecT(MP.on&&KAM||LM_(),800);},roz(){if(T_()&&!T_().lot)T_().k.ins=wciecie();},
  woj:()=>!!(R&&R.q&&R.q.m.kat==='woj'),pokaz:()=>[],warstwa,
- krok(dt){if(T_())T_().krok(dt);},drag(dx,dy,ob){const T=T_();if(!T||T.lot)return;GM.st!=='play'||ob?P.obroc(dx,dy):T.przesun(dx,dy);},przybliz:(q,p,x)=>P.przybliz(q,p,x),rys:rysMapa,hud:()=>'',
+ krok(dt){if(T_())T_().krok(krokZ(dt));},drag(dx,dy,ob){const T=T_();if(!T||T.lot)return;GM.st!=='play'||ob?P.obroc(dx,dy):T.przesun(dx,dy);},przybliz:(q,p,x)=>P.przybliz(q,p,x),rys:rysMapa,hud:()=>'',
  karta(){const n=OB().filter(m=>CF.kat.includes(m.kat)).length;return`<div class="gset">${P.wybor('multi')}<h2>Zutylizuj niewiedzę</h2><p>${t('wst')}</p><h3>Czego szukacie? <small>(możesz zaznaczyć kilka)</small></h3>${seg('kat',Object.entries(KATM),CF.kat)}${ustaw('',chk('gm','Pokaż szare zarysy miast',P.cfg.gm!==false))}</div>`;},
  akcja(a,v){if(a==='kat'){const n=CF.kat.includes(v)?CF.kat.filter(x=>x!==v):[...CF.kat,v];if(n.length)CF.kat=n;}else if(a==='kszyb')CF.kszyb=v;else if(a==='gm'){P.akcja('gm',v);maluj();}A.zapisz();odswiez();}};
 
