@@ -351,8 +351,9 @@ function kulaGL(){if(!gl)return;KULA=glP(`void main(){vec2 p=vec2(gl_VertexID==1
   if(lad==1){c=max(c,96.);x0=max(x0,96.);x1=max(x1,96.);y0=max(y0,96.);y1=max(y1,96.);}
   else{c=min(c,95.);x0=min(x0,95.);x1=min(x1,95.);y0=min(y0,95.);y1=min(y1,95.);}
   float g=(m(x1)-m(x0))/max(.25,cos(la))*.6-(m(y1)-m(y0))*.8;float sw=clamp(-g/(lad==1?1500.:5200.),-.34,.34);
+  float bg=smoothstep(-1.0,-1.06,la);sw*=1.-bg; // poniżej 61°S nie ma danych o rzeźbie
   vec3 k;if(lad==1){k=rampa(m(c));if(la<-1.05)k=vec3(.89,.93,.93);k*=1.+sw;}
-  else{float h=clamp(-m(c)/6200.,0.,1.);k=h<.035?mix(vec3(.40,.70,.78),vec3(.22,.55,.69),h/.035):mix(vec3(.22,.55,.69),vec3(.045,.21,.33),pow((h-.035)/.965,.75));k*=1.+sw*.55;}
+  else{float h=mix(clamp(-m(c)/6200.,0.,1.),.6,bg);k=h<.035?mix(vec3(.40,.70,.78),vec3(.22,.55,.69),h/.035):mix(vec3(.22,.55,.69),vec3(.045,.21,.33),pow((h-.035)/.965,.75));k*=1.+sw*.55;}
   o=vec4(k,1.);}`);}
 function kulaRys(lad){gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.useProgram(KULA.p);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,KULA.t);const u=KULA.u;gl.uniform1i(u.T,0);gl.uniform4f(u.C,P.x*DPR,P.y*DPR,P.R*DPR,GLK.height);gl.uniform3f(u.e,...P.e);gl.uniform3f(u.u,...P.u);gl.uniform3f(u.n,...P.n);gl.uniform1i(u.lad,lad);gl.drawArrays(gl.TRIANGLES,0,3);cx.drawImage(GLK,0,0,W,H);}
 
