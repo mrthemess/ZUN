@@ -23,6 +23,7 @@ IKONA = {
     'geografia/rzezba-terenu': 'rzezba', 'geografia/mineraly-i-skaly': 'mineraly', 'geografia/klimatogramy': 'klimat',
     'geografia/mapa-pogody': 'pogoda', 'geografia/ruchy-ziemi': 'ruchy', 'geografia/uklad-sloneczny': 'kosmos',
     'geografia/jaki-to-krajobraz': 'krajobraz-gra', 'geografia/panstwa-i-stolice-swiata': 'swiat-gra', 'geografia/konkurs-geograficzny': 'konkurs',
+    'geografia/polska-z-lotu-ptaka': 'polska-gra', 'geografia/gdzie-to-jest': 'gdzie-gra', 'geografia/wyprawa-na-szczyt': 'szczyt-gra', 'biologia/skladanie-czlowieka': 'czlowiek-gra',
     'biologia/konkurs-biologiczny': 'konkurs-bio', 'biologia/komorki': 'komorki', 'biologia/podzial-komorki': 'podzial',
     'biologia/dna': 'dna', 'biologia/laboratorium': 'laboratorium', 'biologia/uklady-narzadow': 'uklady',
     'biologia/klucz-do-oznaczania': 'klucz', 'biologia/taksonomia': 'taksonomia', 'biologia/krzyzowki-genetyczne': 'genetyka',

@@ -65,6 +65,20 @@ FAQ = {
    'Tak. Po wybraniu Europy można zaznaczyć także Unię Europejską, NATO, strefę euro i strefę Schengen, osobno albo razem z państwami i stolicami.',
    'Can I practise the members of the EU and NATO here?',
    'Yes. When you choose Europe you can also select the European Union, NATO, the euro area and the Schengen area, on their own or together with countries and capitals.')],
+ 'polska-gra': [
+  ('Jak nauczyć się krain geograficznych Polski?',
+   'Najlepiej z mapy, na której widać rzeźbę terenu. W tej grze mapa Polski jest trójwymiarowa i bez podpisów: klikasz krainę, a potem widzisz jej prawdziwe granice i odległość, o jaką się pomylisz.', '', ''),
+  ('Na czym polega tryb „Zaplanuj trasę”?',
+   'Gra losuje od 5 do 10 miejsc w Polsce w ustalonej kolejności. Rysujesz tory, a pociąg jedzie po nich i odhacza miejsca po kolei. Ominięte miejsce to mniej punktów.', '', '')],
+ 'gdzie-gra': [
+  ('Jak nauczyć się mapy fizycznej świata?',
+   'Pomaga szukanie miejsc na mapie bez podpisów. Tutaj klikasz na globusie, a gra pokazuje właściwe miejsce i odległość w kilometrach. Na końcu można powtórzyć same błędy.', '', '')],
+ 'szczyt-gra': [
+  ('Jak po poziomicach poznać strome zbocze?',
+   'Im gęściej leżą poziomice, tym bardziej stromy jest stok. Rzadkie poziomice oznaczają łagodne zbocze, a poziomice prawie stykające się ze sobą to urwisko.', '', '')],
+ 'czlowiek-gra': [
+  ('Po której stronie ciała jest wątroba?',
+   'Wątroba leży po prawej stronie jamy brzusznej, pod przeponą. Na rysunku człowieka widzianego z przodu jest więc po lewej stronie obrazka.', '', '')],
  'poziomice': [
   ('Jak obliczyć wysokość względną?',
    'Wysokość względna to różnica wysokości bezwzględnych dwóch punktów. Szczyt na 850 m n.p.m. wznosi się 600 m nad dolinę leżącą na 250 m n.p.m.',
@@ -297,6 +311,10 @@ TYTULY = {
     'wykresy-bio': ('Czytanie wykresów i tabel z biologii – ćwiczenia online', 'Reading biology charts and tables – online practice'),
     'krajobraz-gra': ('Krajobrazy świata – gra ze zdjęciami', 'Landscapes of the world – photo game'),
     'swiat-gra': ('Państwa i stolice świata – gra z globusem', 'Countries and capitals of the world – globe game'),
+    'polska-gra': ('Mapa Polski 3D – gra: krainy, góry, rzeki, miasta', ''),
+    'gdzie-gra': ('Mapa fizyczna świata – gra: góry, rzeki, morza, wyspy', ''),
+    'szczyt-gra': ('Poziomice – gra z mapą poziomicową w 3D', ''),
+    'czlowiek-gra': ('Narządy i układy człowieka – gra: złóż ciało człowieka', ''),
     'panstwa-gra': ('Zgadnij państwo – quiz geograficzny', 'Guess the country – geography quiz'),
     'taksonomia-gra': ('Kto jest bliżej spokrewniony? – gra z biologii', 'Who is more closely related? – biology game'),
     'krzyzowki': ('Generator krzyżówek i wykreślanek – darmowe, do druku (Word, PDF)', ''),
