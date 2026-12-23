@@ -233,7 +233,11 @@ FAQ = {
   ('Jak zbudowany jest układ krwionośny człowieka?',
    'Tworzą go serce i naczynia krwionośne: tętnice, żyły i naczynia włosowate. Krew krąży w dwóch obiegach – dużym, przez całe ciało, i małym, przez płuca.',
    'How is the human circulatory system built?',
-   'It is made up of the heart and blood vessels: arteries, veins and capillaries. Blood flows in two circuits – the systemic one through the whole body and the pulmonary one through the lungs.')],
+   'It is made up of the heart and blood vessels: arteries, veins and capillaries. Blood flows in two circuits – the systemic one through the whole body and the pulmonary one through the lungs.'),
+  ('Czym różni się tętnica od żyły?',
+   'Tętnica prowadzi krew od serca, ma grubą, sprężystą ścianę i wysokie ciśnienie. Żyła prowadzi krew do serca, ma cieńszą ścianę, niskie ciśnienie i zastawki, które nie pozwalają krwi się cofać.',
+   'What is the difference between an artery and a vein?',
+   'An artery carries blood away from the heart, has a thick elastic wall and high pressure. A vein carries blood to the heart, has a thinner wall, low pressure and valves that stop blood flowing back.')],
  'klucz': [
   ('Jak korzystać z klucza do oznaczania gatunków?',
    'Klucz dwudzielny składa się z par opisów. Na każdym kroku wybierasz opis, który pasuje do organizmu, i przechodzisz do wskazanego kroku, aż dojdziesz do nazwy gatunku.',
