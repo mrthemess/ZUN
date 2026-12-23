@@ -395,6 +395,11 @@ const TOOLS = [
        ['globus z kątami w środku i płaska mapa – kliknij punkt i zobacz, jak odczytać jego współrzędne','wyjaśnienie, skąd biorą się stopnie i jak poprawnie zapisać współrzędne','ćwiczenia z podpowiedziami']],
    en:['Geographic coordinates','The geographic grid step by step: parallels, meridians and how to read latitude and longitude from a map.',
        ['a globe with the angles inside and a flat map – click a point and see how to read its coordinates','why coordinates are measured in degrees and how to write them correctly','practice with hints']]},
+  {id:'odwzorowania', s:'geo', file:'geografia/kazda-mapa-klamie.html', lang:'full',
+   pl:['Każda mapa kłamie','Odwzorowania kartograficzne: globus rozwija się na Twoich oczach w 32 różne mapy, od Merkatora po motyla, serce i mapę dla ryb. Od razu widać, co która psuje.',
+       ['trasa zaznaczona na globusie i to, jak wygina się na każdej mapie; najkrótsza droga i droga od linijki w kilometrach','przesuwanie krajów: Grenlandia przeciągnięta do Afryki wraca do właściwej wielkości','jednakowe kółka rozsypane po globusie pokazują, gdzie mapa rozciąga i powiększa','mapy rozcięte na oceanach, z Antarktydą w kawałkach, i takie, które przechodzą jedna w drugą','przy każdej mapie: co zachowuje, a co psuje']],
+   en:['Every map lies','Map projections: a globe unfolds before your eyes into 32 different maps, from Mercator to a butterfly, a heart and a map for fish. You can see at once what each one spoils.',
+       ['a route marked on the globe and how it bends on every map; the shortest route and the ruler route in kilometres','moving countries: Greenland dragged to Africa goes back to its real size','identical circles scattered over the globe show where a map stretches and enlarges','maps cut along the oceans, with Antarctica in pieces, and maps that turn into one another','for every map: what it keeps and what it spoils']]},
   {id:'skala', s:'geo', file:'geografia/kalkulator-skali-i-czasu.html', lang:'full',
    pl:['Obliczenia skali','Przeliczanie odległości na mapie i w terenie oraz rodzaje skali. W części „Praktyka” rozwiązujesz zadania na różnych poziomach trudności.',
        ['animacja: szkoła z boiskiem zmniejsza się 500 razy i staje się planem na kartce','palec na mapie i piechur w terenie: jak krok po kroku obliczyć odległość','kalkulatory: odległość w terenie, odległość na mapie, obliczanie skali','skala liczbowa, mianowana i liniowa; która skala jest większa','zadania do ćwiczenia z punktacją, także z powierzchnią']],
@@ -700,6 +705,7 @@ const ZDANIA = {
     plyty:['skąd się biorą trzęsienia ziemi','where earthquakes come from'],
     skala:['ile kilometrów ma 5 cm na mapie','how many kilometres 5 cm on a map is'],
     taksonomia:['jak blisko mi do muchomora','how closely I am related to a toadstool'],
+    odwzorowania:['czemu Grenlandia jest taka wielka','why Greenland looks so huge'],
     wspolrzedne:['gdzie jest 52°N 21°E','where 52°N 21°E is'],
     laboratorium:['po co mi próba kontrolna','what a control group is for'],
     rzezba:['po co rzeka tak zakręca','why rivers bend'],
@@ -747,6 +753,7 @@ const SCIAGI = {
   pogoda:['Wyże, niże i fronty, aktualna prognoza dla Polski i kreator własnej mapy.','Highs, lows and fronts, the current forecast for Poland and a map creator.'],
   plyty:['Trzęsienia ziemi z ostatnich 30 dni i animacje tego, co robią płyty.','Earthquakes from the last 30 days and animations of what plates do.'],
   skala:['Odległość na mapie i w terenie, zamiana skal, zadania na kilku poziomach.','Map and real distances, converting scales, tasks at several levels.'],
+  odwzorowania:['Globus rozwija się w 32 mapy. Zobacz, jak wygina się trasa i czemu Grenlandia puchnie.','A globe unfolds into 32 maps. See how a route bends and why Greenland swells.'],
   wspolrzedne:['Równoleżniki i południki krok po kroku, odczytywanie położenia z mapy.','Parallels and meridians step by step, reading a position from a map.'],
   rzezba:['Piętnaście animacji: meandry, klify, delty, moreny i wydmy etap po etapie.','Fifteen animations: meanders, cliffs, deltas, moraines and dunes, stage by stage.'],
   panstwa:['Porównanie do 5 państw: ludność, gospodarka, środowisko i poziom życia.','Compare up to 5 countries: population, economy, environment, living standards.'],
@@ -780,6 +787,7 @@ const IKONY = {
   'pogoda':'<circle cx="68" cy="30" r="17"/><path class=s d="M68.0 7.0L68.0 0.0"/><path class=s d="M84.3 13.7L89.2 8.8"/><path class=s d="M91.0 30.0L98.0 30.0"/><path class=s d="M84.3 46.3L89.2 51.2"/><path class=s d="M68.0 53.0L68.0 60.0"/><path class=s d="M51.7 46.3L46.8 51.2"/><path class=s d="M45.0 30.0L38.0 30.0"/><path class=s d="M51.7 13.7L46.8 8.8"/><path class=ob d="M24 75C2 75 1 49 20 47C22 25 54 24 58 44C80 40 86 75 64 75Z"/><path class=s d="M26 82L20 96M43 82L37 96M60 82L54 96"/>',
   'plyty':'<path d="M3 95L33 45L41 49L50 44L58 49L67 45L97 95Z"/><path class=os d="M50 48L46 62L55 70L48 86"/><path class=s d="M50 37L50 18M37 36L29 21M63 36L71 21"/><circle cx="50" cy="7" r="4"/><circle cx="23" cy="11" r="4"/><circle cx="77" cy="11" r="4"/>',
   'skala':'<g transform="rotate(-38 50 50)"><rect x="-6" y="34" width="112" height="32"/><path class=os4 d="M3.0 34L3.0 50"/><path class=os4 d="M12.4 34L12.4 43"/><path class=os4 d="M21.8 34L21.8 43"/><path class=os4 d="M31.2 34L31.2 43"/><path class=os4 d="M40.6 34L40.6 43"/><path class=os4 d="M50.0 34L50.0 50"/><path class=os4 d="M59.4 34L59.4 43"/><path class=os4 d="M68.8 34L68.8 43"/><path class=os4 d="M78.2 34L78.2 43"/><path class=os4 d="M87.6 34L87.6 43"/><path class=os4 d="M97.0 34L97.0 50"/><path class=os4 d="M106.4 34L106.4 43"/></g>',
+  'odwzorowania':'<path d="M50 96C40 78 34 84 26 78C14 70 3 58 3 42C3 24 14 8 28 8C40 8 47 18 50 30C53 18 60 8 72 8C86 8 97 24 97 42C97 58 86 70 74 78C66 84 60 78 50 96Z"/><path class=os3 d="M5 44C30 56 70 56 95 44M12 22C28 34 72 34 88 22M50 30L50 94M28 9C12 34 22 62 47 90M72 9C88 34 78 62 53 90"/>',
   'wspolrzedne':'<circle cx="50" cy="50" r="46"/><path class=os3 d="M4 50L96 50M11 27L89 27M11 73L89 73M50 4L50 96M50 4C18 26 18 74 50 96M50 4C82 26 82 74 50 96"/>',
   'rzezba':'<path d="M1 95L30 28L43 50L60 12L99 95Z"/><path class=os9 d="M53 46C42 56 74 62 58 72C44 80 32 82 44 97"/>',
   'panstwa':'<path class=s d="M14 97L10 8"/><path d="M11 10C26 1 38 20 56 9L59 45C42 55 30 36 14 46Z"/><path class=s d="M55 97L52 40"/><path class=ob d="M53 42C66 33 78 51 95 41L97 73C82 82 70 65 56 74Z"/>',
@@ -868,6 +876,7 @@ const norm = x => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '
 // Słowa do wyszukiwarki, których nie widać na stronie: tak pytają uczniowie i nauczyciele.
 // Generator i gra z tego samego pliku biorą też słowa narzędzia, z którego pochodzą.
 const SLOWA = {
+  'odwzorowania': ['odwzorowanie kartograficzne kartografia projekcja Merkator Robinson Peters Goode Peirce Guyou Dymaxion Mollweide Lambert zniekształcenia siatka globus trasa samolotu ortodroma loksodroma wielkość krajów Grenlandia Afryka', 'map projection cartography Mercator Robinson Peters Goode distortion Tissot great circle rhumb line true size Greenland Africa'],
   'wspolrzedne': ['szerokość długość równik południk zerowy Greenwich biegun półkula globus położenie stopnie minuty', 'latitude longitude equator meridian poles globe position'],
   'skala': ['skala mapy odległość centymetry kilometry powierzchnia plan podziałka przeliczanie', 'map scale distance area conversion'],
   'czas': ['strefy czasowe godzina zegar zegarek Tokio Nowy Jork południk zmiana daty czas letni zimowy', 'time zones clock hour date line'],

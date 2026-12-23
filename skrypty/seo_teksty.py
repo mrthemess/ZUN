@@ -1,6 +1,19 @@
 # Pytania i odpowiedzi do sekcji „O narzędziu” – frazy, których ludzie szukają w Google.
 # Klucz = id z TOOLS na stronie głównej. Każda pozycja: (pytanie PL, odpowiedź PL, pytanie EN, odpowiedź EN).
 FAQ = {
+ 'odwzorowania': [
+  ('Dlaczego Grenlandia na mapie jest tak duża jak Afryka?',
+   'Bo mapa Merkatora powiększa wszystko, co leży daleko od równika. Naprawdę Grenlandia ma ok. 2,2 mln km², a Afryka ok. 30 mln km², czyli jest prawie 14 razy większa.',
+   'Why does Greenland look as big as Africa on a map?',
+   'Because the Mercator map enlarges everything far from the equator. In reality Greenland covers about 2.2 million km² and Africa about 30 million km², almost 14 times more.'),
+  ('Co to jest odwzorowanie kartograficzne?',
+   'To sposób przeniesienia powierzchni kuli na płaską kartkę. Kuli nie da się rozłożyć bez rozciągania albo cięcia, więc każde odwzorowanie coś psuje: kąty, wielkość, odległości albo ciągłość oceanów.',
+   'What is a map projection?',
+   'A way of moving the surface of a ball onto a flat sheet. A ball cannot be flattened without stretching or cutting, so every projection spoils something: angles, areas, distances or the continuity of the oceans.'),
+  ('Dlaczego samoloty lecą łukiem?',
+   'Lecą prawie prosto, tylko mapa tę drogę wygina. Najkrótsza trasa z Warszawy do Tokio ma ok. 8580 km i na mapie Merkatora wygląda jak łuk nad Syberią. Droga narysowana na niej linijką ma ok. 9580 km.',
+   'Why do planes fly in a curve?',
+   'They fly almost straight; it is the map that bends the route. The shortest way from Warsaw to Tokyo is about 8,580 km and looks like an arc over Siberia on the Mercator map. The route drawn on it with a ruler is about 9,580 km.')],
  'wspolrzedne': [
   ('Jak odczytać współrzędne geograficzne z mapy?',
    'Najpierw szerokość geograficzną: odczytujesz równoleżnik, na którym leży punkt, i dopisujesz N (na północ od równika) albo S (na południe). Potem długość: południk punktu i E (na wschód od Greenwich) albo W (na zachód). Przykład: Warszawa ma ok. 52°N, 21°E.',
@@ -287,6 +300,7 @@ FAQ = {
 # Klucz to id z TOOLS. „PDF” jest w tytułach generatorów, bo tego szukają nauczyciele; plik to Word,
 # a sekcja „O narzędziu” mówi, że można go zapisać jako PDF.
 TYTULY = {
+    'odwzorowania': ('Odwzorowania kartograficzne – interaktywny globus i 32 mapy', 'Map projections – interactive globe and 32 maps'),
     'wspolrzedne': ('Współrzędne geograficzne – ćwiczenia online z mapą', 'Geographic coordinates – online map practice'),
     'skala': ('Skala mapy – kalkulator i zadania z odpowiedziami', 'Map scale – calculator and exercises with answers'),
     'czas': ('Strefy czasowe i czas słoneczny – kalkulator i zegary świata', 'Time zones and solar time – calculator and world clocks'),

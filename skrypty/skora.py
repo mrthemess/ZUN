@@ -17,7 +17,7 @@ import pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # plik: ikona w górze strony. Rysunki są w jednym miejscu: w liście IKONY na stronie głównej (index.html)
 IKONA = {
-    'geografia/wspolrzedne-geograficzne': 'wspolrzedne', 'geografia/kalkulator-skali-i-czasu': 'skala',
+    'geografia/kazda-mapa-klamie': 'odwzorowania', 'geografia/wspolrzedne-geograficzne': 'wspolrzedne', 'geografia/kalkulator-skali-i-czasu': 'skala',
     'geografia/dane-o-panstwach': 'panstwa', 'geografia/demografia': 'demografia', 'geografia/generator-map-konturowych': 'kontury',
     'geografia/europa-polityczna': 'europa', 'geografia/poziomice': 'poziomice', 'geografia/plyty-litosfery': 'plyty',
     'geografia/rzezba-terenu': 'rzezba', 'geografia/mineraly-i-skaly': 'mineraly', 'geografia/klimatogramy': 'klimat',
