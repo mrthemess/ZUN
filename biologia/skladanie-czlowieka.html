@@ -188,7 +188,7 @@ body:has(#nl-badge-frame) #report-link{bottom:72px}
 <header class="zg"><!--skora--><div class="zg-pas"><a href="../index.html" onclick="var h=document.getElementById('home-link');if(h)this.href=h.href"><span data-zg-n>Powrót</span></a></div><div class="zg-ik" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="14" r="12"/><path d="M34 30L66 30C78 30 84 36 85 46L88 70L78 71L73 50L70 98L55 98L50 72L45 98L30 98L27 50L22 71L12 70L15 46C16 36 22 30 34 30Z"/><path class=o d="M54 59C44 52 40 47 43 42C46 38 52 39 54 44C56 39 62 38 65 42C68 47 64 52 54 59Z"/></svg></div><!--/skora--><div><h1 id="t1">Składanie człowieka</h1><p id="t2">Przeciągnij narządy i kości na właściwe miejsca w przezroczystym ciele. Możesz składać układ po układzie albo wszystko naraz.</p></div></header>
 </div>
 <section id="ghud" hidden></section>
-<main id="scena"><canvas id="globus" role="img"></canvas><svg id="ludz" hidden></svg><div id="dymek" hidden></div>
+<main id="scena"><canvas id="globus" role="img"></canvas><svg id="ludz" hidden></svg><div id="dymek" hidden></div><div id="mp" hidden></div>
 <div id="zoom"><button data-z="1" aria-label="Przybliż" title="Przybliż">+</button><button data-z="-1" aria-label="Oddal" title="Oddal">−</button><button data-z="0" aria-label="Wróć do widoku początkowego" title="Wróć do widoku początkowego"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12a7 7 0 1 0 2.200-5.100M7 2.500V7.200H11.700"/></svg></button></div>
 <aside id="panel"><div id="karta"></div></aside></main>
 <script>
@@ -212,7 +212,7 @@ const cv=$('#globus'),cx=cv.getContext('2d');
 const RM=matchMedia('(prefers-reduced-motion:reduce)');
 let Z=1,W=0,H=0,DPR=1,jakosc=1,cam={...VIEW.W,ins:0},lot=null,brudne=true,klatka=0,P={},ostRuch=0,FX=[],stoi=false;
 const STARS=Array.from({length:170},(_,i)=>{const r=s=>{const x=Math.sin(i*s)*43758.5453;return x-Math.floor(x);};return[r(12.9898),r(78.233),r(37.719)*1.1+.35,r(93.989)];});
-function rozmiar(){const b=cv.getBoundingClientRect();if(!b.width)return;W=b.width;H=b.height;Z=W/cv.clientWidth||1;DPR=Math.min(devicePixelRatio||1,2)*jakosc;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);brudne=true;tick();}
+function rozmiar(){const b=cv.getBoundingClientRect();if(!b.width)return;W=b.width;H=b.height;Z=W/cv.clientWidth||1;DPR=Math.min(devicePixelRatio||1,2)*jakosc;{const w=Math.round(W*DPR),h=Math.round(H*DPR);if(cv.width!==w||cv.height!==h){let o=null;if(cv.width>1&&cv.height>1){o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;o.getContext('2d').drawImage(cv,0,0);}cv.width=w;cv.height=h;if(o){cx.setTransform(1,0,0,1,0,0);cx.drawImage(o,0,0,w,h);}}}brudne=true;tick();}
 const jedn=ins=>Math.min(H,(W-ins)*1.02);
 // Im bliżej, tym mocniej kula jest pochylona: u góry zostaje widoczny horyzont, a dół wychodzi poza ekran.
 function rzut(){
@@ -240,7 +240,7 @@ function tick(){brudne=true;}
 const przerwanaTxt='<div class="gcheat" role="alert"><h3>Nie ma takiego oszukiwania :(</h3><p>Okno gry zostało zamknięte albo zasłonięte w trakcie rozgrywki, więc gra została przerwana, a punkty przepadły. Zacznij od nowa i graj do końca.</p></div>';
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&AKT&&AKT.st==='play'&&AKT.przerwij)AKT.przerwij();});
 // miejsce zajęte przez panel z prawej strony
-const waski=()=>innerWidth<=900,wciecie=()=>waski()||document.body.classList.contains('gsam')?0:document.body.classList.contains('gplay')?376*Z:(412+Math.max(150,$('#scena').clientWidth/2-600)+20)*Z;
+const waski=()=>innerWidth<=900,wciecie=()=>waski()||document.body.classList.contains('gsam')?0:document.body.classList.contains('gplay')?(document.body.classList.contains('mhost')?454:376)*Z:(412+Math.max(150,$('#scena').clientWidth/2-600)+20)*Z;
 // dźwięki: tylko po włączeniu
 let AC=null;const DZW={on:!!wczyt('dzwiek').on};
 function beep(ok,n0=0){if(!DZW.on)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}const n=AC.currentTime;(ok?[523+n0*30,659+n0*30]:[196,155]).forEach((f,i)=>{const o=AC.createOscillator(),a=AC.createGain();o.type=ok?'triangle':'sawtooth';o.frequency.value=f;a.gain.setValueAtTime(ok?.16:.07,n+i*.09);a.gain.exponentialRampToValueAtTime(.001,n+i*.09+.2);o.connect(a).connect(AC.destination);o.start(n+i*.09);o.stop(n+i*.09+.22);});}
@@ -252,6 +252,7 @@ const stat=(l,v,kl='',id='')=>`<div class="${kl}"><small>${l}</small><b ${id?`id
 const hudHtml=(a,b,st,tr='')=>`<div class="gh-in"><div class="gq" aria-live="polite"><p>${a}</p><h2>${b}</h2></div><div class="gst">${st}</div></div>${tr?`<div class="gtrack">${tr}</div>`:''}`;
 // ----- przejścia między stanami -----
 function odswiez(){
+  if(typeof MP!=='undefined'){if(MP.on)return MP.render();$('#mp').hidden=true;document.body.classList.remove('mpel','mhost');}
   const b=document.body.classList,g=AKT,st=g.st||'menu',play=st==='play';
   b.toggle('gplay',play);b.toggle('gkon',st==='end');b.toggle('gsam',play&&!!(g.sam&&g.sam()));b.toggle('gklik',play&&!!(g.klikalny&&g.klikalny()));
   $$('[data-gra]').forEach(x=>x.setAttribute('aria-selected',x.dataset.gra===(g.zakl||g.id)||GRY[x.dataset.gra]===g));

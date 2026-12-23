@@ -40,7 +40,7 @@ WARIANTY = {
     'krzyzowka': ('przedmiot', 'bio', 'gen-krzyzowki-bio'),
 }
 RYSUNKI = dict(re.findall(r"^  '([\w-]+)':'(<.*>)',$", (ROOT / 'index.html').read_text(encoding='utf-8').split('const IKONY = {')[1].split('\n};')[0], re.M))
-POMIN = {'index', '404', 'googlea5f9242020871ca4'}
+POMIN = {'index', '404', 'dolacz/index', 'googlea5f9242020871ca4'}
 A, B = '<!--skora-->', '<!--/skora-->'
 FONT = 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap'
 
