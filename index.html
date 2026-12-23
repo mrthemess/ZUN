@@ -243,6 +243,50 @@ fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:700;padding:0}
  .dlg{padding:20px 18px}
 }
 @media print{.l,.top,.q{display:none}.r{margin:0}}
+
+/* ---- okno powitalne ---- */
+#kto{display:none}
+#dopasuj{margin:22px 0 0}
+body.notes #kto:not([hidden]){display:block;margin:0 0 4px;color:var(--mut)}
+#kto button,#dopasuj button{min-height:40px;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+/* Okno leży na szwie strony i ma odwrócone kolory: limonka na tablicy, tablica na limonce. Kot zostaje odsłonięty. */
+#witaj{--f:min(4.8vw,8.4vh);--pelna:max(var(--f)*3.68 + 122px,var(--f)*2.6 + 215px);position:fixed;z-index:20;left:19vw;width:58vw;top:max(8px,calc(102vh - min(22.88vw,40vh) - var(--pelna)));height:var(--pelna);display:grid;grid-template-columns:25vw 1fr;background:var(--lime);color:#131a10;clip-path:polygon(4px 7px,calc(100% - 2px) 0,calc(100% - 6px) calc(100% - 3px),0 100%)}
+#witaj[hidden]{display:none}
+#tlo{position:fixed;inset:0;z-index:19;background:rgba(8,12,10,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#witaj.k1{--g:calc(var(--f)*1.32)}
+#witaj.k1 .wb{top:calc(113px + .92em)}#witaj.k1 .wk{top:104px}
+#witaj .wk small{display:block;font:400 17px/1.3 'Atkinson Hyperlegible',ZunIk,sans-serif;letter-spacing:0;margin:9px 0 6px;text-decoration:none}
+#witaj.k1 .wk button{text-decoration:none;background:none}
+#witaj.k1 .wk button::first-line{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:.035em;text-underline-offset:.08em}
+#witaj .wl{position:relative}
+#witaj .wp{position:relative;margin:9px 11px 9px 0;background:var(--wall);color:var(--chalk);padding:14px 0 0 24px}
+#witaj :is(.wb,.wk){font:800 var(--g,var(--f))/.92 'Bricolage Grotesque',ZunIk,sans-serif;font-stretch:80%;letter-spacing:-.022em;white-space:nowrap;font-variant-ligatures:none}
+#witaj .wb{position:absolute;right:20px;top:calc(87px + .92em);translate:0 -100%;text-align:right}
+#witaj .wk{position:absolute;left:24px;top:78px;display:grid;justify-items:start}
+#witaj .wk button{font:inherit;font-stretch:inherit;letter-spacing:inherit;text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:.035em;text-underline-offset:.08em}
+#witaj .wk button:is(:hover,:focus-visible){color:var(--lime);text-decoration-thickness:.075em}
+#witaj p{margin:0;padding-right:66px;font-size:17px;line-height:1.35;min-height:46px;display:flex;align-items:center;max-width:26em}
+#witaj .wx{position:absolute;right:6px;top:8px;width:48px;height:48px;display:grid;place-items:center}
+#witaj .wx svg{width:26px;height:26px;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;fill:none}
+#witaj .wx:hover{color:var(--lime)}
+#witaj .wr{position:absolute;left:24px;bottom:12px;display:flex;gap:22px}
+#witaj .wr button{min-height:44px;text-decoration:underline;text-underline-offset:3px}
+#witaj .wp :focus-visible{outline-color:var(--lime)}
+#witaj .swap{animation:ink .4s ease-out both}
+@media (min-width:761px) and (max-width:1100px){#witaj{left:12vw;width:74vw;grid-template-columns:32vw 1fr}#witaj p{font-size:16px}}
+/* telefon: okno na dole ekranu, nad nim widać kota i początek listy */
+@media (max-width:760px){
+ #witaj{--f:min(12.6vw,54px);left:8px;right:8px;top:auto;width:auto;bottom:8px;display:block;background:var(--wall);color:var(--chalk);border:0;padding:12px 16px 22px;clip-path:polygon(3px 5px,calc(100% - 2px) 0,calc(100% - 5px) calc(100% - 2px),0 100%)}
+ #witaj,#witaj.k1{height:auto;--g:var(--f)}
+ #witaj .wl{display:contents}
+ #witaj .wp{margin:0;padding:0;background:none;position:static}
+ #witaj p{min-height:0;margin:10px 0 8px;padding-right:0;font-size:16px}
+ #witaj :is(.wb,.wk){position:static;translate:none;text-align:left}
+ #witaj .wb{color:var(--lime);margin-top:8px}#witaj .wb br{display:none}
+ #witaj .wk button{min-height:48px;line-height:1.06}
+ #witaj .wr{position:static;margin-top:8px;color:var(--chalk)}
+}
+@media print{#witaj,#tlo{display:none}}
 </style>
 </head>
 <body>
@@ -258,6 +302,7 @@ fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:700;padding:0}
   <div class="q" role="search"><input id="q" type="search" autocomplete="off" enterkeyhint="search"><span id="info" aria-live="polite"></span><button type="button" id="clear" hidden></button></div>
   <h1 class="title" id="title" hidden></h1>
   <p class="hint" id="hint" hidden></p>
+  <p id="kto" hidden></p>
   <div id="list"></div>
   <section class="more" id="materialy">
     <h2><span data-l="pl">Materiały dodatkowe</span><span data-l="en">Extra resources</span></h2>
@@ -278,8 +323,10 @@ fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:700;padding:0}
         </ul>
       </div>
     </div>
+    <p id="dopasuj" hidden><button type="button" data-zmien></button></p>
   </section>
 </main>
+<div id="tlo" data-zamknij hidden></div><div id="witaj" role="dialog" aria-modal="true" hidden></div>
 <footer>
   <div class="row r1"><div class="b"><span data-l="pl">Korzystajcie,</span><span data-l="en">Use the tools,</span></div>
     <p><span data-l="pl">uczcie się, zdajcie te sprawdziany i żyjcie długo i szczęśliwie. Pamiętajcie tylko, kto Wam to wszystko ogarnął. Autor tej strony nie oczekuje wiele. Wystarczy dozgonna wdzięczność, pomnik przed szkołą i ewentualnie Nobel. Kolejność dowolna.</span><span data-l="en">learn some stuff, pass your tests, and live happily ever after. Just remember who made all this possible. The creator of this website doesn't ask for much. Eternal gratitude, a statue in front of the school, and maybe a Nobel Prize. In any order you like.</span></p></div>
@@ -776,7 +823,7 @@ const MODES = {
   k:{hash:'nie-mam-kartkowki', pl:['Nie mam kartkówki','Nie<br>mam'], en:['I don’t have a worksheet','I don’t<br>have'], fw:'23.5cqw', fm:'20cqw'},
   c:{hash:'konkursy', pl:['Nie odpuszczę konkursu','Nie<br>odpuszczę<br>konkursu'], en:null, fw:'17.5cqw', fm:'16cqw'},
 };
-const SUBJ = {all:['Wszystko','All'], geo:['Geografia','Geography'], bio:['Biologia','Biology'], prz:['Przyroda','Science'], gry:['Gry','Games'], gen:['Generatory','Worksheets']};
+const SUBJ = {moje:['Moje','Mine'], all:['Wszystko','All'], geo:['Geografia','Geography'], bio:['Biologia','Biology'], prz:['Przyroda','Science'], gry:['Gry','Games'], gen:['Generatory','Worksheets']};
 // zakładki zbierające jeden rodzaj narzędzi ze wszystkich przedmiotów: zakładka → tryb
 const RODZAJ = {gry:'g', gen:'k'};
 // Tytuł strony przedmiotu: „Nie ogarniam …”
@@ -798,6 +845,21 @@ const $ = s => document.querySelector(s);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const save = (k, v) => { try { sessionStorage.setItem(k, v); } catch(e) {} };
 const load = k => { try { return sessionStorage.getItem(k); } catch(e) { return null; } };
+// Okno powitalne pyta raz na urządzeniu. KTO: '' = jeszcze nie pytaliśmy, geo | bio | prz | oba = uczeń, n = nauczyciel, all = okno zamknięte bez wyboru
+const ROLE = ['geo', 'bio', 'prz', 'oba', 'n'];
+let KTO = '', witam = false, krok = 1;
+try { const k = localStorage.getItem('zunKto'); if (k === 'all' || ROLE.includes(k)) KTO = k; } catch(e) {}
+const zapiszKto = k => { KTO = k; try { localStorage.setItem('zunKto', k); } catch(e) {} };
+const KT = {
+  pl:{big:['Nie<br>ogarniam','Nie<br>ogarniam'], a1:[['u','nauczycieli','mam lekcje'],['n','uczniów','prowadzę lekcje']], a2:[['bio','biologii'],['geo','geografii'],['prz','przyrody'],['oba','niczego']],
+      i1:'Dokończ zdanie, a na początku zobaczysz to, co Ci się przyda.', i2:'A czego dokładnie?', close:'Zamknij i pokaż stronę startową', back:'Wróć', change:'Zmień wybór',
+      dop:'Wybierz, co pokazać Ci na początku', oba:'Nie ogarniam niczego', hoba:'Wszystkie gry i narzędzia do nauki. Bez kart pracy, te są w Generatorach.',
+      kp:{geo:'Karty pracy z geografii',bio:'Karty pracy z biologii',prz:'Karty pracy z przyrody'}},
+  en:{big:['I don’t<br>get','I don’t<br>get'], a1:[['u','my teachers','I have classes'],['n','my students','I teach classes']], a2:[['bio','biology'],['geo','geography'],['prz','science'],['oba','any of it']],
+      i1:'Finish the sentence and you’ll see what you need first.', i2:'What exactly?', close:'Close and show the home page', back:'Back', change:'Change my choice',
+      dop:'Choose what you see first', oba:'I don’t get any of it', hoba:'All the games and learning tools. Worksheets are under Worksheets.',
+      kp:{geo:'Geography worksheets',bio:'Biology worksheets',prz:'Science worksheets'}},
+};
 let L = document.documentElement.lang === 'en' ? 'en' : 'pl', mode = 'w', subj = 'all', open = null;
 const li = () => L === 'en' ? 1 : 0;
 const modesNow = () => Object.keys(MODES).filter(m => MODES[m][L]);
@@ -860,7 +922,7 @@ function words(){
 const pasuje = (t, ws) => ws.every(w => TOK[t.id].some(x => x.startsWith(w)));
 // najpierw narzędzia, które mają szukane słowo w nazwie
 const trafnosc = (t, ws) => { const n = norm(t[L][0]).split(/[^a-z0-9]+/); return ws.filter(w => n.some(x => x.startsWith(w))).length; };
-const inSubj = t => subj === 'all' || (RODZAJ[subj] ? t.m === RODZAJ[subj] : subj === 'prz' ? PRZ.has(t.id) : t.s === subj);
+const inSubj = t => subj === 'all' || (subj === 'moje' ? KTO === 'n' || (t.m !== 'k' && (KTO === 'oba' || (KTO === 'prz' ? PRZ.has(t.id) : t.s === KTO))) : false) || subj !== 'moje' && ( (RODZAJ[subj] ? t.m === RODZAJ[subj] : subj === 'prz' ? PRZ.has(t.id) : t.s === subj));
 const href = t => t.file + '?lang=' + L + (t.q || '') + (t.g ? '&tryb=generator' : '');
 
 function row(t){
@@ -888,7 +950,7 @@ function scissors(id){
   return `${k()}px ${k()}px,calc(100% - ${k()}px) ${k()}px,calc(100% - ${k()}px) calc(100% - ${k()}px),${k()}px calc(100% - ${k()}px)`;
 }
 function note(t){
-  const u = T[L], on = open === t.id, p = subj === 'prz' && PRZ.get(t.id), own = SCIAGI[t.id] || [], ico = IKONY[t.id] || IKONY[t.id.replace('gen-', '')];
+  const u = T[L], on = open === t.id, p = (subj === 'prz' || (subj === 'moje' && KTO === 'prz')) && PRZ.get(t.id), own = SCIAGI[t.id] || [], ico = IKONY[t.id] || IKONY[t.id.replace('gen-', '')];
   const box = el('article', 'n ' + t.s + (t[L][0].length > 26 ? ' wide' : '') + (on ? ' on' : '')), sign = el('div', 'ik'), h = el('h2'), a = el('a', '', t[L][0]), b = el('button', 'in', on ? u.hide : u.inside);
   box.id = 'n-' + t.id; box.style.setProperty('--cut', scissors(t.id)); sign.setAttribute('aria-hidden', 'true');
   if (ico) sign.innerHTML = '<svg viewBox="0 0 100 100">' + ico + '</svg>';
@@ -913,12 +975,14 @@ function render(){
   if (B.dataset.t !== html) { B.innerHTML = html; if (B.dataset.t) { B.classList.remove('swap'); void B.offsetWidth; B.classList.add('swap'); } B.dataset.t = html; }
   B.classList.toggle('three', mode === 'c'); B.style.setProperty('--fw', M.fw); B.style.setProperty('--fm', M.fm);
   const tiles = subj !== 'all'; document.body.classList.toggle('notes', tiles);
-  $('#title').hidden = !tiles; $('#title').textContent = RODZAJ[subj] ? MODES[RODZAJ[subj]][L][0] : tiles ? (L === 'en' ? 'I don’t get ' : 'Nie ogarniam ') + CO[subj][li()] : '';
+  $('#title').hidden = !tiles; $('#title').textContent = subj === 'moje' ? (KTO === 'n' ? MODES.k[L][0] : KTO === 'oba' ? KT[L].oba : (L === 'en' ? 'I don’t get ' : 'Nie ogarniam ') + CO[KTO][li()]) : RODZAJ[subj] ? MODES[RODZAJ[subj]][L][0] : tiles ? (L === 'en' ? 'I don’t get ' : 'Nie ogarniam ') + CO[subj][li()] : '';
   const put = ts => { if (tiles) { const g = el('div', 'gr'); g.append(...ts.map(note)); out.push(g); } else out.push(...ts.map(row)); };
   const head = x => out.push(el('h2', 'gh' + (tiles ? ' on-wall' : ''), x));
-  $('#subj').replaceChildren(...Object.keys(SUBJ).filter(() => mode !== 'c').map(k => { const b = el('button', '', SUBJ[k][li()]); b.type = 'button'; b.dataset.subj = k; b.setAttribute('aria-pressed', k === subj); return b; }));
-  const hv = HINT[subj === 'all' ? mode : RODZAJ[subj] || 'w'], ht = Array.isArray(hv) ? hv : hv[subj];
+  $('#subj').replaceChildren(...Object.keys(SUBJ).filter(k => mode !== 'c' && (k !== 'moje' || ROLE.includes(KTO))).map(k => { const b = el('button', '', SUBJ[k][li()]); b.type = 'button'; b.dataset.subj = k; b.setAttribute('aria-pressed', k === subj); return b; }));
+  const hv = subj === 'moje' ? (KTO === 'n' ? HINT.k : KTO === 'oba' ? [KT.pl.hoba, KT.en.hoba] : HINT.w[KTO]) : HINT[subj === 'all' ? mode : RODZAJ[subj] || 'w'], ht = Array.isArray(hv) ? hv : hv[subj];
   $('#hint').hidden = s || !ht; $('#hint').textContent = ht ? ht[li()] : '';
+  { const k = $('#kto'), b = el('button', '', KT[L].change); k.hidden = subj !== 'moje'; b.type = 'button'; b.dataset.zmien = ''; k.replaceChildren(b);
+    const d = $('#dopasuj'); d.hidden = KTO !== 'all'; d.firstChild.textContent = KT[L].dop; }
   let n = 0;
   if (s) {
     // szukamy we wszystkich działach; wyniki z innych działów mają nagłówek, żeby zdanie nadal miało sens
@@ -940,6 +1004,13 @@ function render(){
     const gs = [...PRZYRODA], hasGen = g => g.items.some(i => BY[i[0]]?.g);
     if (mode === 'k') gs.sort((a, b) => hasGen(b) - hasGen(a));
     gs.forEach(g => { const ts = g.items.map(i => BY[i[0]]).filter(Boolean); if (ts.length) { head(g[L]); put(ts); } });
+  } else if (subj === 'moje' && KTO === 'prz') {
+    // przyroda: działy podstawy programowej jak w zakładce Przyroda, tylko bez generatorów
+    PRZYRODA.forEach(g => { const ts = g.items.map(i => BY[i[0]]).filter(t => t && inSubj(t)); if (ts.length) { head(g[L]); put(ts); } });
+  } else if (subj === 'moje') {
+    // nauczyciel: karty pracy na samej górze, niżej wszystko inne; uczeń: narzędzia, gry, konkurs
+    if (KTO === 'n') ['geo', 'bio', 'prz'].forEach(k => { const ts = TOOLS.filter(t => t.m === 'k' && t.s === k); if (ts.length) { head(KT[L].kp[k]); put(ts); } });
+    modesNow().filter(m => m !== 'k').forEach(m => { const ts = Object.keys(ZDANIA[m]).map(id => BY[id]).filter((t, i, a) => t && inSubj(t) && a.findIndex(u => u && inSubj(u) && u.file === t.file && u.pl[0] === t.pl[0]) === i); if (ts.length) { head(DZIAL[m][li()]); put(ts); } });
   } else if (RODZAJ[subj]) {
     ['geo', 'bio', 'prz'].forEach(k => { const ts = TOOLS.filter(t => t.m === RODZAJ[subj] && t.s === k); if (ts.length) { head(SUBJ[k][li()]); put(ts); } });
   } else if (tiles) {
@@ -954,7 +1025,7 @@ function render(){
   $('#clear').textContent = T[L].clear;
   save('zunTryb', mode); save('zunPrzedmiot', subj);
 }
-const PH = {geo:'geografia', bio:'biologia', prz:'przyroda', gry:'gry', gen:'generatory'};
+const PH = {moje:'moje', geo:'geografia', bio:'biologia', prz:'przyroda', gry:'gry', gen:'generatory'};
 const home = () => location.pathname + (open ? '#' + open : PH[subj] ? '#' + PH[subj] : MODES[mode].hash ? '#' + MODES[mode].hash : '');
 const url = () => history.replaceState(null, '', home());
 
@@ -1029,7 +1100,7 @@ function setLang(l){
   if (!MODES[mode][L]) { mode = 'w'; open = null; }
   $('#q').placeholder = UI[l].searchPh; $('#q').setAttribute('aria-label', l === 'en' ? 'Search tools' : 'Szukaj narzędzia');
   $('#langBtn').textContent = l === 'en' ? 'Polski' : 'English'; $('#langBtn').lang = l === 'en' ? 'pl' : 'en';
-  render(); reportTools(); $('#repText').placeholder = UI[l].repPh; $('#repLang').value = l; theme();
+  render(); powitanie(); reportTools(); $('#repText').placeholder = UI[l].repPh; $('#repLang').value = l; theme();
 }
 function reportTools(){
   const sel = $('#repTool'), keep = sel.value, opt = (v, txt) => { const o = el('option', '', txt); o.value = v; return o; };
@@ -1058,6 +1129,11 @@ $('#repForm').addEventListener('submit', async e => {
 
 document.addEventListener('click', e => {
   const c = s => e.target.closest(s); let x;
+  if (c('[data-jezyk]')) { setLang(L === 'en' ? 'pl' : 'en'); return $('[data-jezyk]').focus({preventScroll:true}); }
+  if (c('[data-zamknij]')) return zamknij();
+  if (x = c('[data-kto]')) return wybierz(x.dataset.kto);
+  if (c('[data-wroc]')) { krok = 1; return powitanie(true); }
+  if (c('[data-zmien]')) { witam = true; krok = 1; return powitanie(true); }
   if (x = c('[data-id]')) return toggle(x.dataset.id, true);
   if (x = c('[data-mode]')) return setMode(x.dataset.mode, true);
   if (x = c('[data-subj]')) return switchSubj(x.dataset.subj);
@@ -1082,11 +1158,36 @@ function theme(){
 $('#themeBtn').addEventListener('click', () => { const m = dark() ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', m); try { localStorage.setItem('zunMotyw', m); } catch(e) {} theme(); });
 mq.addEventListener('change', theme);
 
+function powitanie(ruch){
+  const W = $('#witaj'), u = KT[L]; W.hidden = $('#tlo').hidden = !witam; ['.brand', '.l', '.sys', '.r', 'footer'].forEach(q => { $(q).inert = witam; }); W.className = 'k' + krok; if (!witam) return;
+  const p = (cls, txt, d) => { const b = el('button', cls, txt); b.type = 'button'; Object.assign(b.dataset, d); return b; };
+  const l = el('div', 'wl'), r = el('div', 'wp'), big = el('div', 'wb'), k = el('div', 'wk'), x = p('wx', null, {zamknij:''});
+  big.innerHTML = u.big[krok - 1].replace('<br>', ' <br>'); const cz = big.textContent;
+  k.append(...(krok === 1 ? u.a1 : u.a2).map(([id, t, o]) => { const b = p('', t, {kto:id}); b.setAttribute('aria-label', cz + ' ' + t + (o ? ' (' + o + ')' : '')); if (o) b.append(el('small', '', o)); return b; }));
+  x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>'; x.title = u.close; x.setAttribute('aria-label', u.close);
+  l.append(big); r.append(el('p', '', krok === 1 ? u.i1 : u.i2), k, x);
+  W.setAttribute('aria-label', cz + '…');
+  W.replaceChildren(l, r); 
+  const dol = el('div', 'wr'), jez = p('', L === 'en' ? 'Polski' : 'English', {jezyk:''}); jez.lang = L === 'en' ? 'pl' : 'en';
+  if (krok === 2) dol.append(p('', u.back, {wroc:''})); dol.append(jez); r.after(dol);
+  if (ruch) { big.classList.add('swap'); k.classList.add('swap'); k.firstChild.focus({preventScroll:true}); }
+}
+// zamknięcie bez wyboru też jest odpowiedzią: zostaje zwykła strona startowa i nie pytamy drugi raz
+function zamknij(){ if (!KTO) zapiszKto('all'); witam = false; powitanie(); render(); }
+function wybierz(k){
+  if (k === 'u') { krok = 2; return powitanie(true); }
+  zapiszKto(k); witam = false; mode = 'w'; $('#q').value = ''; powitanie(); scrollTo(0, 0);
+  if (subj === 'moje') { open = null; return render(); }
+  switchSubj('moje');
+}
+addEventListener('keydown', e => { if (e.key === 'Escape' && witam && !document.querySelector('dialog[open]') && e.target !== $('#q')) zamknij(); });
 // powrót z narzędzia: ten sam dział i przedmiot co przed wyjściem
 if (MODES[load('zunTryb')]) mode = load('zunTryb');
-if (SUBJ[load('zunPrzedmiot')]) subj = load('zunPrzedmiot');
+if (SUBJ[load('zunPrzedmiot')]) subj = load('zunPrzedmiot'); else if (!location.hash) subj = 'moje';
+if (subj === 'moje' && !ROLE.includes(KTO)) subj = 'all';
 function fromHash(){
   const h = decodeURIComponent(location.hash.slice(1)); if (!h) return;
+  if (h === 'moje' && !ROLE.includes(KTO)) return url();
   const ph = Object.keys(PH).find(k => PH[k] === h); if (ph) { mode = 'w'; subj = ph; open = null; return render(); }
   const m = Object.keys(MODES).find(k => MODES[k].hash === h);
   if (m) return setMode(m);
@@ -1094,8 +1195,10 @@ function fromHash(){
   if (h === 'o-autorze') return $('#about').showModal();
   show(h);
 }
-setLang(L);
 const rp = new URLSearchParams(location.search), from = rp.get('zglos');
+// pytamy tylko na stronie startowej; link do działu, narzędzia albo zgłoszenia otwiera się bez okna
+witam = !KTO && from === null && ['', '#moje'].includes(location.hash);
+setLang(L);
 if (from !== null) {
   const rq = ['czesc','przedmiot','tab'].filter(k => rp.get(k)).map(k => '&' + k + '=' + rp.get(k)).join(''), fl = TOOLS.filter(t => t.file === from + '.html');
   openReport((fl.find(t => !t.g === (rp.get('tryb') !== 'generator') && (t.q || '') === rq) || fl.find(t => !t.g) || {}).id);
