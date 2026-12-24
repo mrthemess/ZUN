@@ -92,6 +92,15 @@ FAQ = {
    'Pomaga szukanie miejsc na mapie bez podpisów. Tutaj klikasz na globusie, a gra pokazuje właściwe miejsce i odległość w kilometrach. Na końcu można powtórzyć same błędy.',
    'How can I learn the physical map of the world?',
    'Looking for places on a map without labels helps. Here you click on a globe, and the game shows the right place and the distance in kilometres. At the end you can repeat just your mistakes.')],
+ 'pizza-gra': [
+  ('Jak nie pomylić szerokości z długością geograficzną?',
+   'Szerokość geograficzną (N, S) liczysz od równika w górę albo w dół i nigdy nie przekracza 90°. Długość (E, W) liczysz od południka 0° w prawo albo w lewo, najwyżej do 180°. W grze jeden zły punkt leży zawsze tam, gdzie trafia się po zamianie tych liczb, więc pomyłkę od razu widać na mapie.',
+   'How do I stop mixing up latitude and longitude?',
+   'Count latitude (N, S) up or down from the equator; it never goes above 90°. Count longitude (E, W) right or left from the 0° meridian, up to 180°. In the game one wrong point is always where you land if you swap the two numbers, so you see the mistake on the map straight away.'),
+  ('Czy w grę o współrzędnych może grać cała klasa?',
+   'Tak. W trybie multiplayer mapa z punktami jest na tablicy, a uczniowie dołączają telefonami przez kod QR i wpisują współrzędne. Po każdym pytaniu widać, gdzie wylądowały kawałki od całej klasy.',
+   'Can a whole class play this coordinates game?',
+   'Yes. In multiplayer the map with the points is on the board, and students join on their phones with a QR code and type the coordinates. After each question you see where the slices from the whole class landed.')],
  'szczyt-gra': [
   ('Jak po poziomicach poznać strome zbocze?',
    'Im gęściej leżą poziomice, tym bardziej stromy jest stok. Rzadkie poziomice oznaczają łagodne zbocze, a poziomice prawie stykające się ze sobą to urwisko.',
@@ -358,6 +367,7 @@ TYTULY = {
     'swiat-gra': ('Państwa i stolice świata – gra z globusem', 'Countries and capitals of the world – globe game'),
     'polska-gra': ('Mapa Polski 3D – gra: krainy, góry, rzeki, miasta', '3D map of Poland game – regions, mountains, rivers, cities'),
     'gdzie-gra': ('Mapa fizyczna świata – gra: góry, rzeki, morza, wyspy', 'Physical map of the world game – mountains, rivers, seas'),
+    'pizza-gra': ('Współrzędne geograficzne – gra online, solo i z klasą', 'Geographic coordinates game – latitude and longitude'),
     'szczyt-gra': ('Poziomice – gra z mapą poziomicową w 3D', 'Contour lines game – plan a route on a 3D contour map'),
     'epidemia': ('Epidemia – gra o chorobach zakaźnych i szczepieniach', 'Epidemic – a class game about infection and vaccination'),
     'czlowiek-gra': ('Narządy i układy człowieka – gra: złóż ciało człowieka', 'Human body game – put the organs and bones in place'),

@@ -174,6 +174,21 @@ body.gplay{background:var(--noc)!important}
 .gakc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 @media (max-width:900px){.gplay .gtrasa{display:flex;gap:4px 12px;flex-wrap:wrap;margin-bottom:10px}.gplay .gtrasa li{padding:0;gap:6px}.gplay .gtrasa i{flex-basis:24px;height:24px;font-size:.85rem}.gplay .gtrasa small{display:none}.gplay .gakc{margin-top:8px}}
 .gakc .gbtn.gbtn{margin-top:0}.gakc .big{flex:1 0 100%}
+/* formularz ze współrzędnymi: gra o pizzy, solo i na telefonie */
+.wsp{display:grid;gap:12px;margin:0}.wsp-r label{display:block;font-weight:700;margin-bottom:5px;border-left:10px solid var(--kw);padding-left:9px;line-height:1.2}.wsp-la{--kw:#5da9dc}.wsp-lo{--kw:#e8875f}
+.wsp-r>div{display:flex;gap:6px;align-items:stretch}.wsp-r input{flex:1 1 90px;min-width:0;width:90px;min-height:56px;padding:4px 12px;border:2px solid var(--muted);border-radius:0;background:var(--paper);color:var(--ink);font:800 1.8rem/1 'Bricolage Grotesque',ZunIk,system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:right}
+.wsp-r i{font:800 1.8rem/1 'Bricolage Grotesque',ZunIk,system-ui,sans-serif;align-self:start;padding-top:8px;margin:0 6px 0 -2px}
+.wsp-r button{flex:0 0 58px;min-height:56px;border:0;background:var(--soft);color:var(--ink);font:800 1.6rem/1 'Bricolage Grotesque',ZunIk,system-ui,sans-serif;cursor:pointer}.wsp-r button:hover:not(:disabled){box-shadow:inset 0 -4px var(--kw)}
+.wsp-r button[aria-pressed=true]{background:var(--kw);color:#131a10}
+.wsp-b{margin:0;font-weight:700;color:var(--bad)}.wsp-b:empty{display:none}.wsp .gbtn.big{margin:0}.wsp :disabled{opacity:.6;cursor:default}
+#mp .mwsp{max-width:520px;padding:18px 18px 28px}#mp .wsp{gap:20px}#mp .wsp-r label{font-size:1.2rem}#mp .wsp-r input{background:var(--krem);color:#131a10;border:0;min-height:72px;font-size:2.4rem}#mp .wsp-r button{background:var(--noc2);color:var(--krem);flex-basis:76px;min-height:72px;font-size:2.1rem}#mp .wsp-r button[aria-pressed=true]{background:var(--kw);color:#131a10}#mp .wsp-r i{font-size:2.4rem}#mp .wsp-b{color:#ff9d92}
+.mwys2{font:800 2.2rem/1.1 'Bricolage Grotesque',ZunIk,system-ui,sans-serif;color:var(--krem)!important}
+/* gra o pizzy */
+.pleg{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:5px;font-size:.97rem;line-height:1.3}.pleg li{display:flex;gap:9px;align-items:center}.pleg li::before{content:'';flex:none;width:15px;height:15px;border-radius:50%;background:var(--k);box-shadow:0 0 0 1.5px var(--ink)}
+.pcen{display:grid;grid-template-columns:1fr auto;gap:3px 14px;margin:12px 0 0;font-size:.97rem}.pcen dt{color:var(--muted)}.pcen dd{margin:0;font-weight:700;text-align:right}
+.pkaw{display:flex;gap:3px;justify-content:flex-end}.gst .pkaw svg{width:27px;height:27px;fill:none}.gst .pkaw .pu{opacity:.22;stroke:none}
+.gfb+.wsp{margin-top:12px}.pfakt{margin-top:14px!important;font-size:.95rem;color:var(--muted)}
+@media (max-width:900px){.gplay .pleg{display:none}.gplay #karta .wsp{gap:8px}.gplay #karta .wsp-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.gplay #karta .wsp-r label{margin:0}.gplay #karta .wsp-r input{flex:none;width:84px;min-height:48px}.gplay #karta .wsp-r button{flex-basis:50px;min-height:48px}}
 </style>
 <!--skora--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap"><style id="zun-skora">@media screen{:root{--zs:#0a4263;--zst:#fff}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--zs:#93c9ea;--zst:#131a10}}:root[data-theme=dark]{--zs:#93c9ea;--zst:#131a10}:root[data-zs=bio]{--zs:#6b1f2a;--zst:#fff}@media (prefers-color-scheme:dark){:root[data-zs=bio]:not([data-theme=light]){--zs:#f2aab2;--zst:#131a10}}:root[data-zs=bio][data-theme=dark]{--zs:#f2aab2;--zst:#131a10}:root[data-zs=prz]{--zs:#1f4a17;--zst:#fff}@media (prefers-color-scheme:dark){:root[data-zs=prz]:not([data-theme=light]){--zs:#a5d88f;--zst:#131a10}}:root[data-zs=prz][data-theme=dark]{--zs:#a5d88f;--zst:#131a10}:root{--bg:#e9ecc9!important;--paper:#fbfcf1!important;--panel:#fbfcf1!important;--card:#fbfcf1!important;--ink:#131a10!important;--muted:#4a5436!important;--line:#bfc68d!important;--soft:#dde2b0!important;--stage:#fbfcf1!important;--focus:var(--zs)!important;--chip:#dde2b0!important;--accs:#dde2b0!important;--slot:#e9ecc9!important;--band:#dde2b0!important;--bandt:#bfc68d!important;--acc:var(--zs)!important;--acc-t:var(--zs)!important;--accent:var(--zs)!important;--acc-ink:var(--zst)!important;--accent-ink:var(--zst)!important;color-scheme:light}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1b2111!important;--paper:#262e18!important;--panel:#262e18!important;--card:#262e18!important;--ink:#eaefc9!important;--muted:#b6bf90!important;--line:#4a5529!important;--soft:#333d20!important;--stage:#262e18!important;--focus:var(--zs)!important;--chip:#333d20!important;--accs:#333d20!important;--slot:#1b2111!important;--band:#333d20!important;--bandt:#4a5529!important;--acc:var(--zs)!important;--acc-t:var(--zs)!important;--accent:var(--zs)!important;--acc-ink:var(--zst)!important;--accent-ink:var(--zst)!important;color-scheme:dark}}:root[data-theme=dark]{--bg:#1b2111!important;--paper:#262e18!important;--panel:#262e18!important;--card:#262e18!important;--ink:#eaefc9!important;--muted:#b6bf90!important;--line:#4a5529!important;--soft:#333d20!important;--stage:#262e18!important;--focus:var(--zs)!important;--chip:#333d20!important;--accs:#333d20!important;--slot:#1b2111!important;--band:#333d20!important;--bandt:#4a5529!important;--acc:var(--zs)!important;--acc-t:var(--zs)!important;--accent:var(--zs)!important;--acc-ink:var(--zst)!important;--accent-ink:var(--zst)!important;color-scheme:dark}
 
@@ -234,8 +249,30 @@ body:has(#nl-badge-frame) #report-link{bottom:72px}
 <section id="ghud" hidden></section>
 <main id="scena"><div id="mp"></div><aside id="panel" hidden><div id="karta"></div></aside></main>
 <script>
-const $=s=>document.querySelector(s),num=n=>Math.round(n).toLocaleString(document.documentElement.lang==='en'?'en-GB':'pl-PL'),rnd=n=>Math.floor(Math.random()*n),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const $=s=>document.querySelector(s),num=n=>Math.round(n).toLocaleString(document.documentElement.lang==='en'?'en-GB':'pl-PL').replace('-','−'),rnd=n=>Math.floor(Math.random()*n),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+// ===== wpisywanie współrzędnych: ten sam formularz w grze solo (../gry/gra-pizza.js) i na telefonach (klasa.js) =====
+// wynik to napis „szer.,dług.” ze znakiem, np. „-35,120” = 35°S 120°E
+const WSP={s:{la:'',ns:'',lo:'',ew:''},wyslij(){},zmiana(){},
+ nowe(){this.s={la:'',ns:'',lo:'',ew:''};},
+ v(){const{la,ns,lo,ew}=this.s;if(this.czego())return null;return(ns==='S'?-la:+la)+','+(ew==='W'?-lo:+lo);},
+ // czego brakuje, żeby wysłać: [pole, po polsku, po angielsku]
+ czego(){const{la,ns,lo,ew}=this.s;return la===''?['la','Wpisz szerokość geograficzną.','Type the latitude.']:+la>90?['la','Szerokość geograficzna ma najwyżej 90°.','Latitude never goes above 90°.']:+la&&!ns?['ns','Wybierz N albo S.','Choose N or S.']:lo===''?['lo','Wpisz długość geograficzną.','Type the longitude.']:+lo>180?['lo','Długość geograficzna ma najwyżej 180°.','Longitude never goes above 180°.']:+lo&&+lo<180&&!ew?['ew','Wybierz E albo W.','Choose E or W.']:null;},
+ opis(v){const[a,b]=String(v).split(',').map(Number);return Math.abs(a)+'°'+(a?a>0?'N':'S':'')+' '+Math.abs(b)+'°'+(b&&Math.abs(b)<180?b>0?'E':'W':'');},
+ // co się pomyliło: NS, EW, oba (półkule), zam (szerokość z długością), la, lo (dobra tylko jedna liczba)
+ diag(d,en){const x={NS:['Liczby są dobre, ale N i S masz odwrotnie.','The numbers are right, but N and S are the wrong way round.'],EW:['Liczby są dobre, ale E i W masz odwrotnie.','The numbers are right, but E and W are the wrong way round.'],oba:['Liczby są dobre, ale obie półkule masz odwrotnie.','The numbers are right, but both hemispheres are the wrong way round.'],zam:['Szerokość i długość są zamienione miejscami. Szerokość (N, S) liczysz od równika w górę albo w dół, a długość (E, W) od południka 0° w prawo albo w lewo.','Latitude and longitude are swapped. Count latitude (N, S) up or down from the equator, and longitude (E, W) right or left from the 0° meridian.'],la:['Szerokość się zgadza, długość nie.','The latitude is right, the longitude is not.'],lo:['Długość się zgadza, szerokość nie.','The longitude is right, the latitude is not.']}[d];return x?x[+!!en]:'';},
+ // kod błędu „gdzie:co:kto” → zdanie dla ucznia; gdzie: w = zły punkt, p = pusto
+ kom(k,en){if(!k)return'';const[g,d,kto]=k.split(':'),K={nonna:['Pizzę dostała włoska nonna. Zobaczyła ananasa i wezwała karabinierów.','An Italian nonna got the pizza. She saw the pineapple and called the carabinieri.'],golab:['Pizzę zjadł gołąb w garniturze, który twierdzi, że to on jest kotkiem.','The pizza was eaten by a pigeon in a suit who claims to be the kitten.'],odk:['Pizzę wciągnął odkurzacz, odwieczny wróg kotka, i urósł.','The pizza was sucked up by the vacuum cleaner, the kitten’s oldest enemy. It grew.']}[kto]||['Nikogo tam nie było.','Nobody was there.'];return(K[+!!en]+' '+this.diag(d,en)).trim();},
+ html(en,guzik,off){const s=this.s,d=off?'disabled':'',rz=(p,k,nazwa,lit)=>`<div class="wsp-r wsp-${p}"><label for="wsp-${p}">${nazwa}</label><div><input id="wsp-${p}" name="${p}" inputmode="numeric" autocomplete="off" enterkeyhint="${p==='la'?'next':'send'}" maxlength="4" value="${s[p]}" ${d}><i aria-hidden="true">°</i>${lit.map(l=>`<button type="button" data-w="${k}" value="${l}" aria-pressed="${s[k]===l}" ${d}>${l}</button>`).join('')}</div></div>`;
+  return`<form class="wsp" novalidate>${rz('la','ns',en?'Latitude':'Szerokość geograficzna',['N','S'])}${rz('lo','ew',en?'Longitude':'Długość geograficzna',['E','W'])}<p class="wsp-b" role="alert"></p><button class="gbtn big" ${d}>${guzik}</button></form>`;},
+ pokaz(){for(const b of document.querySelectorAll('.wsp [data-w]'))b.setAttribute('aria-pressed',this.s[b.dataset.w]===b.value);const e=document.querySelector('.wsp-b');if(e)e.textContent='';this.zmiana(this.v());}};
+document.addEventListener('input',e=>{const i=e.target;if(!i.closest||!i.closest('.wsp'))return;const p=i.name,t=i.value.toUpperCase(),k=p==='la'?'ns':'ew';
+ // „35N” albo „-35” też działa: litera i minus wybierają półkulę
+ const l=p==='la'?(t.match(/[NS]/)||[])[0]||(/[-−]/.test(t)?'S':''):(t.match(/[EW]/)||[])[0]||(/[-−]/.test(t)?'W':'');if(l)WSP.s[k]=l;
+ const n=t.replace(/\D/g,'').slice(0,3);if(i.value!==n)i.value=n;WSP.s[p]=n;WSP.pokaz();});
+document.addEventListener('click',e=>{const b=e.target.closest('.wsp [data-w]');if(!b)return;WSP.s[b.dataset.w]=b.value;WSP.pokaz();});
+document.addEventListener('submit',e=>{if(!e.target.classList.contains('wsp'))return;e.preventDefault();const c=WSP.czego();if(!c)return WSP.wyslij(WSP.v());
+ const f=e.target.querySelector(c[0].length===2&&/^l/.test(c[0])?`[name=${c[0]}]`:`[data-w=${c[0]}]`);if(f)f.focus();e.target.querySelector('.wsp-b').textContent=c[document.documentElement.lang==='en'?2:1];});
 // ===== MULTIPLAYER: wspólny kod dla gier =====
 // Tablica (R) prowadzi grę, telefony (U) odpowiadają, łączność przez Firebase (SIEC). To, co różni gry, jest w obiekcie A (pliki gra-*.js).
 const MP=(()=>{
@@ -296,7 +333,7 @@ const c=()=>A.cfg(),online=()=>[...R.gr.values()].filter(x=>x.on),ranking=()=>[.
 const przelacznik=()=>`<div class="gtryb">${[['0','solo'],['1','klasa']].map(([v,k])=>`<button data-m="tryb" data-v="${v}" aria-pressed="${!!c().klasa===(v==='1')}">${t(k)}</button>`).join('')}</div>`;
 const segM=(k,o,cur)=>`<div class="gseg">${o.map(([v,l])=>`<button data-${k}="${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
 // wspólne ustawienia; dod = to, co dokłada konkretna gra
-const ustaw=(dod='',chki='')=>{const cf=c();return`<h3>${t('ile')}</h3>${segM('kn',[5,10,15,20].map(n=>[n,n]),cf.kn)}<h3>${t('czas')}</h3>${segM('klim',[...[10,20,30,60].map(n=>[n,n+' s']),[0,t('bez')]],cf.klim)}
+const ustaw=(dod='',chki='')=>{const cf=c();return`<h3>${t('ile')}</h3>${segM('kn',[5,10,15,20].map(n=>[n,n]),cf.kn)}<h3>${t('czas')}</h3>${segM('klim',[...(A.czasy||[10,20,30,60]).map(n=>[n,n+' s']),[0,t('bez')]],cf.klim)}
  ${dod}<div class="gchks">${cf.klim?A.chk('kszyb',t('szyb'),cf.kszyb):''}${chki}</div>
  <div class="gstart">${prz('otworz',t(R?'wroc':'otw'),'gbtn big')}</div>`;};
 function otworz(){if(!R){R={gra:0,kod:nowyKod(),gr:new Map(),wyrz:new Set(),faza:'lobby',nr:0,pyt:[],i:-1,q:null,to:[]};SIEC.polacz(R.kod,odGracza);}
@@ -314,7 +351,7 @@ function odGracza(d){
 const wolne=s=>{const z=new Set([...R.gr.values()].map(x=>x.imie.toLowerCase()));let n=s,i=2;while(z.has(n.toLowerCase()))n=s+' '+i++;return n;};
 function graj(){if(!online().length)return;const p=A.losuj(c().kn);if(!p.length)return;R.stat=[];R.gra++;R.i=-1;R.gr.forEach(x=>{x.pkt=0;x.plus=0;x.odp=null;});R.pyt=p;R.lim=c().klim;nastepne();}
 function nastepne(){czysc();R.i++;if(R.i>=R.pyt.length)return finisz();R.q=R.pyt[R.i];R.tr=A.tresc(R.q);R.faza='pyt';R.gr.forEach(x=>{x.odp=null;x.plus=0;x.ok=false;});R.t0=teraz_();odsw();A.kameraP(R.q);scrollTo(0,0);}
-function przyjmij(x,i,v,ms){if(R.faza!=='pyt'||i!==R.i||x.odp)return;if(A.klik(R.q)?!A.jest(v):!(Number.isInteger(v)&&v>=0&&v<R.tr.opts.length))return;const s=clamp((ms||0)/1000,0,R.lim||1e6);x.odp={v,s};licznik();}
+function przyjmij(x,i,v,ms){if(R.faza!=='pyt'||i!==R.i||x.odp)return;if(A.klik(R.q)?!A.jest(v):!(Number.isInteger(v)&&v>=0&&v<R.tr.opts.length))return;const s=clamp((ms||0)/1000,0,R.lim||1e6);x.odp={v:A.naWynik?A.naWynik(v):v,s,sur:v};licznik();}
 function licznik(){const o=online(),n=o.filter(x=>x.odp).length,e=$('#mile');if(e)e.textContent=n+'/'+o.length;if(o.length&&n===o.length){const i=R.i;R.to.push(setTimeout(()=>{if(R&&R.faza==='pyt'&&R.i===i)wynik();},600));}}
 function wynik(){if(R.faza!=='pyt')return;czysc();const d=R.tr.dob;let ok=0,all=0;
   R.gr.forEach(x=>{if(!x.on&&!x.odp)return;all++;x.ok=!!x.odp&&x.odp.v===d;x.plus=x.ok?100+(R.lim&&c().kszyb?Math.round(100*(1-x.odp.s/R.lim)):0):A.kara?A.kara(x):0;x.pkt+=x.plus;if(x.ok)ok++;});
@@ -322,8 +359,8 @@ function wynik(){if(R.faza!=='pyt')return;czysc();const d=R.tr.dob;let ok=0,all=
   A.kameraW(R.q);const b=$('#mdalej');if(b)b.focus({preventScroll:true});}
 function finisz(){czysc();R.q=null;R.faza='koniec';odsw();scrollTo(0,0);}
 setInterval(()=>{if(!R||R.faza!=='pyt')return;const s=(teraz_()-R.t0)/1000,e=$('#mczas');if(e){e.textContent=mmss(R.lim?Math.ceil(Math.max(0,R.lim-s)):s);e.parentNode.classList.toggle('low',!!R.lim&&R.lim-s<=5);}const u=$('#mbar');if(u)u.style.transform=`scaleX(${Math.max(0,1-s/R.lim)})`;if(R.lim&&s>=R.lim+1.2)wynik();},200); // chwila zapasu na odpowiedzi wysłane w ostatniej sekundzie
-function stanDoWszystkich(){const q=R.q,gr={};R.gr.forEach(x=>{gr[x.id]={imie:x.imie,pkt:x.pkt,msc:A.ukryj&&A.ukryj()?null:msc(x),ok:!!x.ok,plus:x.plus||0,odp:!!x.odp};});
-  SIEC.wyslij({t:'stan',nr:++R.nr,gra:R.gra,wyrz:[...R.wyrz],L,faza:R.faza,cfg:A.stan(),i:R.i,n:R.pyt.length,lim:R.lim||0,zost:R.faza==='pyt'&&R.lim?Math.max(0,R.lim-(teraz_()-R.t0)/1000):0,q:R.faza==='pyt'?{k:q.k,a:R.tr.at,b:R.tr.bt??R.tr.b,...(R.tr.kol?{kol:1}:{}),...(R.tr.lit?{lit:R.tr.opts.length}:{opts:R.tr.opts}),wid:A.klik(q)?A.wid(q):null}:null,fakt:R.faza==='wyn'?R.fakt:'',opis:R.faza==='wyn'?R.opis:'',gr,ile:R.gr.size});}
+function stanDoWszystkich(){const q=R.q,gr={};R.gr.forEach(x=>{gr[x.id]={imie:x.imie,pkt:x.pkt,msc:A.ukryj&&A.ukryj()?null:msc(x),ok:!!x.ok,plus:x.plus||0,odp:!!x.odp,...(A.jaDod?A.jaDod(x):{})};});
+  SIEC.wyslij({t:'stan',nr:++R.nr,gra:R.gra,wyrz:[...R.wyrz],L,faza:R.faza,cfg:A.stan(),i:R.i,n:R.pyt.length,lim:R.lim||0,zost:R.faza==='pyt'&&R.lim?Math.max(0,R.lim-(teraz_()-R.t0)/1000):0,q:R.faza==='pyt'?{k:q.k,a:R.tr.at,b:R.tr.bt??R.tr.b,...(R.tr.kol?{kol:1}:{}),...(R.tr.wsp?{wsp:1}:{}),...(R.tr.lit?{lit:R.tr.opts.length}:{opts:R.tr.opts}),wid:A.klik(q)?A.wid(q):null}:null,fakt:R.faza==='wyn'?R.fakt:'',opis:R.faza==='wyn'?R.opis:'',gr,ile:R.gr.size});}
 function odsw(){rend();stanDoWszystkich();}
 const tabela=(l,plus)=>`<ol class="mtab">${l.map(x=>`<li class="${x.on?'':'off'}"><i>${msc(x)}</i><span>${esc(x.imie)}</span>${plus?`<small>${x.plus?(x.plus>0?'+':'−')+Math.abs(x.plus):''}</small>`:''}<b>${num(x.pkt)}</b></li>`).join('')}</ol>`;
 const litera=i=>`<em class="mli" style="--k:${KLIT[i]}">${LIT[i]}</em>`;
@@ -343,7 +380,7 @@ function qrRys(){const e=$('#mqr');if(!e)return;const u=A.adres()+'?pokoj='+R.ko
 // ==================== TELEFON UCZNIA ====================
 const U={st:null,kod:(par.get('pokoj')||'').replace(/\D/g,'').slice(0,5),id:'',imie:'',faza:'wejscie',nr:0,wyb:null,sent:false,i:-1,t0:0,info:''};
 const pam='zunKlasa';
-function uczStart(){MP.on=true;A.wejdz();if(['pl','en'].includes(par.get('lang')))L=par.get('lang');
+function uczStart(){MP.on=true;A.wejdz();if(typeof WSP!=='undefined'){WSP.wyslij=wyslijOdp;WSP.zmiana=v=>{U.wyb=v;};}if(['pl','en'].includes(par.get('lang')))L=par.get('lang');
   try{const z=JSON.parse(sessionStorage.getItem(pam)||'null');if(z&&z.kod===U.kod){U.id=z.id;U.imie=z.imie;wejdz();}}catch(e){}
   addEventListener('pagehide',()=>{if(U.id)SIEC.wyslij({t:'wy',id:U.id});});}
 let pon=0;
@@ -352,7 +389,7 @@ function wejdz(){if(!U.id)U.id=Date.now().toString(36)+Math.random().toString(36
 function wypad(txt){clearTimeout(pon);SIEC.rozlacz();U.st=null;U.id='';U.faza='wejscie';U.info=txt;try{sessionStorage.removeItem(pam);}catch(e){}rend();}
 function odTablicy(d){if(d.t==='niema'){if(U.faza==='lacze'){wypad(t('niema'));}return;}if(d.t==='zamk')return wypad(t('zamkn'));if(d.t==='wyrz')return d.id===U.id&&wypad(t('wyrz'));if(d.t!=='stan'||d.nr<=U.nr||!d.gr)return;const ja=d.gr[U.id];if(!ja){if(U.faza==='gra')wypad(t('wyrz'));return;}
   U.nr=d.nr;U.st=d;U.ja=ja;U.faza='gra';L=d.L==='en'?'en':'pl';A.odStanu(d.cfg);
-  if(d.faza==='pyt'){if(U.i!==d.i||U.fz!=='pyt'){U.i=d.i;U.wyb=null;U.sent=ja.odp;U.min=false;U.t0=teraz_()-(d.lim?(d.lim-d.zost)*1000:0);U.fz='pyt';rend();if(d.q.wid&&!U.sent)A.lec(d.q.wid);return;}if(U.sent)return;}
+  if(d.faza==='pyt'){if(U.i!==d.i||U.fz!=='pyt'){U.i=d.i;U.wyb=null;U.sent=ja.odp;U.min=false;if(d.q.wsp)WSP.nowe();U.t0=teraz_()-(d.lim?(d.lim-d.zost)*1000:0);U.fz='pyt';rend();if(d.q.wid&&!U.sent)A.lec(d.q.wid);return;}if(U.sent||d.q.wsp)return;}
   U.fz=d.faza;rend();}
 function wyslijOdp(v){const d=U.st;if(U.sent||U.min||!d||d.faza!=='pyt'||v==null)return;U.sent=true;U.wyb=v;SIEC.wyslij({t:'odp',id:U.id,gra:d.gra,i:d.i,v,ms:teraz_()-U.t0});rend();}
 if(UCZ)setInterval(()=>{const d=U.st;if(U.faza!=='gra'||!d||d.faza!=='pyt'||U.sent||U.min)return;const s=(teraz_()-U.t0)/1000,e=$('#mczas');if(e){e.textContent=mmss(d.lim?Math.ceil(Math.max(0,d.lim-s)):s);e.parentNode.classList.toggle('low',!!d.lim&&d.lim-s<=5);}const u=$('#mbar');if(u)u.style.transform=`scaleX(${Math.max(0,1-s/d.lim)})`;
@@ -363,11 +400,12 @@ function uczWidok(){const d=U.st,kom=(h,p,kl='',r='')=>({pel:1,mp:`<div class="m
   if(U.faza==='lacze')return kom(t('lacze'),'');
   const wyn=`<div class="mja"><b>${num(U.ja.pkt)} ${t('pkt')}</b>${U.ja.msc?`<span>${t('msc',U.ja.msc,d.ile)}</span>`:''}</div>`;
   if(d.faza==='lobby')return kom(esc(U.ja.imie),t('jest')+'. '+t('czekaj'));
-  if(d.faza==='wyn')return kom(U.ja.ok?t('dob')+' +'+U.ja.plus:t(U.ja.odp?'zle':'nic')+(U.ja.plus<0?' −'+-U.ja.plus:''),`<b>${esc(d.fakt)}</b>${d.opis?'<br>'+esc(d.opis):''}`,U.ja.ok?'ok':'bad',wyn);
+  if(d.faza==='wyn')return kom(U.ja.ok?t('dob')+' +'+U.ja.plus:t(U.ja.odp?'zle':'nic')+(U.ja.plus<0?' −'+-U.ja.plus:''),`${U.ja.kom?esc(WSP.kom(U.ja.kom,L==='en'))+'<br>'+t('popr')+': ':''}<b>${esc(d.fakt)}</b>${d.opis?'<br>'+esc(d.opis):''}`,U.ja.ok?'ok':'bad',wyn);
   if(d.faza==='koniec'&&!U.ja.msc)return kom(t('koniec'),`${num(U.ja.pkt)} ${t('pkt')}`,'',`<p>${t('doLobby')}</p>`);
   if(d.faza==='koniec')return kom(t('msc',U.ja.msc,d.ile),`${num(U.ja.pkt)} ${t('pkt')}`,U.ja.msc<=3?'ok':'',`<p>${t('doLobby')}</p>`);
-  if(U.sent)return kom(t('wysl'),t('czekajR'),'',d.q&&d.q.lit&&LIT[U.wyb]?`<div class="mlit jeden"><i style="--k:${KLIT[U.wyb]}" aria-label="${t('twoja')}: ${LIT[U.wyb]}">${LIT[U.wyb]}</i></div>`:'');if(U.min)return kom(t('minal'),t('czekajR'));
+  if(U.sent)return kom(t('wysl'),t('czekajR'),'',d.q&&d.q.lit&&LIT[U.wyb]?`<div class="mlit jeden"><i style="--k:${KLIT[U.wyb]}" aria-label="${t('twoja')}: ${LIT[U.wyb]}">${LIT[U.wyb]}</i></div>`:d.q&&d.q.wsp&&U.wyb?`<p class="mwys2">${WSP.opis(U.wyb)}</p>`:'');if(U.min)return kom(t('minal'),t('czekajR'));
   const q=d.q,hud=`<div class="gh-in"><div class="gq"><p>${esc(q.a)}</p><h2${dlug(q.b)}>${esc(q.b)}</h2></div><div class="gst"><div><small>${t('task')}</small><b>${d.i+1}/${d.n}</b></div><div><small>${t('clock')}</small><b id="mczas"></b></div></div></div>${d.lim?'<div class="gtrack"><u id="mbar"></u></div>':''}`;
+  if(q.wsp)return{pel:1,hud,mp:`<div class="mwsp">${WSP.html(L==='en',t('wyslij'))}</div>`};
   if(q.lit)return{pel:1,hud,mp:`<div class="mlit">${Array.from({length:q.lit},(_,i)=>`<button data-m="odp" data-v="${i}" style="--k:${KLIT[i]}">${LIT[i]}</button>`).join('')}</div>`};
   if(q.opts)return{pel:1,hud,mp:`<div class="mopt gopts${q.kol?' kol':''}">${q.opts.map((x,i)=>`<button data-m="odp" data-v="${i}"${q.kol?` style="--k:${KLIT[i]}"`:''}><kbd>${LIT[i]}</kbd>${esc(x)}</button>`).join('')}</div>`};
   return{hud,sam:1,karta:`<p class="ghint">${t(U.wyb?'zazn':'tapnij')}</p><div class="gfoot"><button class="gbtn mwys" data-m="wyslij" ${U.wyb?'':'disabled'}>${t('wyslij')}</button></div>`};}
