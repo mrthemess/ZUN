@@ -183,7 +183,11 @@ FAQ = {
   ('Czym różnią się ciało stałe, ciecz i gaz?',
    'W ciele stałym drobiny drgają na swoich miejscach, w cieczy przesuwają się blisko siebie, a w gazie pędzą daleko od siebie. Dlatego ciało stałe ma własny kształt, ciecz przyjmuje kształt naczynia, a gaz wypełnia je całe i daje się ścisnąć.',
    'How do solids, liquids and gases differ?',
-   'In a solid the particles vibrate in place, in a liquid they slide about close together, and in a gas they race around far apart. That’s why a solid keeps its shape, a liquid takes the shape of its container, and a gas fills the container and can be squeezed.')],
+   'In a solid the particles vibrate in place, in a liquid they slide about close together, and in a gas they race around far apart. That’s why a solid keeps its shape, a liquid takes the shape of its container, and a gas fills the container and can be squeezed.'),
+  ('Dlaczego pompka do roweru robi się ciepła?',
+   'Szybko ściskane powietrze się ogrzewa, bo tłok popycha drobiny i te przyspieszają. Przy szybkim rozprężaniu gaz stygnie. Taką przemianę, w której ciepło nie zdąży uciec ani napłynąć, nazywamy adiabatyczną.',
+   'Why does a bicycle pump get warm?',
+   'Air heats up when squeezed quickly, because the piston pushes the particles and they speed up. When a gas expands quickly, it cools. A change too quick for heat to get in or out is called adiabatic.')],
  'ksiezyc': [
   ('Skąd się biorą fazy Księżyca?',
    'Słońce zawsze oświetla połowę Księżyca. Księżyc krąży wokół Ziemi, więc widzimy tę jasną połowę pod różnym kątem. Cień Ziemi nie ma z fazami nic wspólnego.',
