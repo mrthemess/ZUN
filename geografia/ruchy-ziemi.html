@@ -699,15 +699,20 @@ return{NZ,ob,MIE,RN,noc,slonce,linie,dzien,dzienZyw,dzienSuwak,modulo};})();
 {const {NZ,ob,MIE,RN,noc,slonce,linie,dzien,dzienSuwak,modulo}=RUCH,st={m:'waw',cala:false,gr:false,b:''};
 const godz=()=>modulo(NZ.utc+(MIE[st.m][1]-21)/15,24),slon=()=>[21-(NZ.utc-12)*15,ob(NZ.day)];
 const war=()=>{const f=MIE[st.m][2],d=ob(NZ.day),h=noonH(f,d),n=dayLen(f,d);return{gz:clock(godz()),gs:godz(),dl:n>=24?tr('24 h, dzień polarny','24 h, polar day'):n<=0?tr('0 h, noc polarna','0 h, polar night'):hrs(n),ws:h>0?dm(h):tr('pod horyzontem','below horizon'),wg:st.m==='waw'?'':tr('W Warszawie jest wtedy ','In Warsaw it is then ')+clock(NZ.utc)+'.'};};
+// oś przy biegunie północnym i strzałka wokół niej: Ziemia obraca się z zachodu na wschód (pierścień leży równolegle do równika, tył chowa się za osią)
+function osObrotu(){const sf=P.n[2];if(sf<-.02)return;const B=ekran([0,0,1]),C=ekran([0,0,1.09]),K=ekran([0,0,1.2]),r=Math.max(20,P.R*.13),k=Math.max(.24,sf),g=clamp(P.R*.011,2.5,6),kon=62*RAD,pocz=kon-300*RAD,q=t=>[C.x+r*Math.sin(t),C.y+r*k*Math.cos(t)],ciem='rgba(12,20,18,.8)',ziel='#d3dc74';
+ const luk=(a,b)=>{for(const[w,c]of [[g+3.5,ciem],[g,ziel]]){cx.beginPath();for(let i=0;i<=40;i++)cx.lineTo(...q(a+(b-a)*i/40));cx.lineCap=c===ciem?'butt':'round';cx.lineWidth=w;cx.strokeStyle=c;cx.stroke();}};
+ cx.save();cx.lineCap='round';cx.lineJoin='round';const gl=g*2.1/r,sz=kon-gl*1.5;luk(pocz,-Math.PI/2);
+ for(const[w,c]of [[g+3.5,ciem],[g,'#f3eee2']]){cx.beginPath();cx.moveTo(B.x,B.y);cx.lineTo(K.x,K.y);cx.lineWidth=w;cx.strokeStyle=c;cx.stroke();}kolo(B.x,B.y,g*1.1,'#f3eee2');
+ luk(-Math.PI/2,sz);const[X,Y]=q(sz),[x2,y2]=q(kon),h=Math.atan2(y2-Y,x2-X);cx.translate(X,Y);cx.rotate(h);cx.beginPath();cx.moveTo(g*3.4,0);cx.lineTo(-g*.6,-g*2);cx.lineTo(-g*.6,g*2);cx.closePath();cx.lineWidth=3.5;cx.strokeStyle=ciem;cx.stroke();cx.fillStyle=ziel;cx.fill();cx.restore();
+ const t=tr('kierunek obrotu','direction of rotation'),f=W<600?11.5:13.5;cx.font=`800 ${f}px 'Bricolage Grotesque'`;napis(t,C.x+r+g*3+cx.measureText(t).width/2+4,C.y,f,ziel);}
 SCN.obrot={zoom:true,stan:st,opis:['Globus z dniem i nocą','Globe with day and night'],hint:()=>tr('Przeciągnij, żeby obejrzeć Ziemię. Najedź na ląd, żeby zobaczyć, co tam rośnie.','Drag to look around. Hover over land to see what grows there.'),
  start(){CEL={lon:14,lat:30,r:.6,w:.5};},wroc(){CEL=st.cala?{lon:cam.lon,lat:0,r:.415}:{lon:MIE[st.m][1],lat:clamp(MIE[st.m][2],-30,34),r:.6,w:.5};},
  rys(dt){const r=lot2(dt);if(NZ.play&&!ciag&&!od0){NZ.utc=modulo(NZ.utc+Math.min(dt,.05)*.8*NZ.spd,24);zyw(war());}const[sl,sd]=slon(),s=vec(sl,sd);
   kula({ruch:true,bezCienia:true,bezGranic:!st.gr,gran:.5,kol:()=>'#a9b48a',lad:()=>ziemia(r||ciag),
    tyl(){const ex=dot3(s,P.e),ey=-dot3(s,P.u),l=Math.hypot(ex,ey)||1;slonce(clamp(P.x+ex/l*P.R*1.33,48,W-48),P.y+ey/l*P.R*1.33,30,P.R*.9,clamp(1.15-Math.max(0,dot3(s,P.n))*.6,.3,1));},
    srodek(){noc(s,true);linie();},
-   przod(){const B=ekran([0,0,1]);if(B.z>0){const q=1.13;cx.strokeStyle='#f3eee2';cx.lineWidth=3;cx.beginPath();cx.moveTo(B.x,B.y);cx.lineTo(P.x+(B.x-P.x)*q,P.y+(B.y-P.y)*q);cx.stroke();kolo(B.x,B.y,4,'#f3eee2');
-     // strzałka: Ziemia obraca się z zachodu na wschód
-     const x=P.x+(B.x-P.x)*1.08,y=P.y+(B.y-P.y)*1.08;cx.beginPath();cx.ellipse(x,y,26,9,0,Math.PI*.85,Math.PI*.15,true);cx.lineWidth=2.5;cx.strokeStyle='#c2cb68';cx.stroke();const a=Math.PI*.15,X=x+26*Math.cos(a),Y=y+9*Math.sin(a);cx.fillStyle='#c2cb68';cx.beginPath();cx.moveTo(X-9,Y+7);cx.lineTo(X+6,Y+6);cx.lineTo(X+2,Y-7);cx.fill();}
+   przod(){osObrotu();
     for(const l of RN){const v=vec(cam.lon-34*Math.min(1,.7/cam.r),l.a),p=ekran(v);const zz=ekran(s);if(p.z>.12&&!(zz.z>0&&Math.abs(zz.x-p.x)<170&&Math.abs(zz.y+12-p.y)<48))napis(jz(l.t),clamp(p.x,60,W-60),p.y-11,W<600?11.5:13.5,l.k);}
     const z=ekran(s);if(z.z>0){kolo(z.x,z.y,11,'rgba(255,233,168,.35)');kolo(z.x,z.y,6,'#ffe9a8');napis(tr('tu Słońce świeci w zenicie','the Sun is overhead here'),clamp(z.x,104,W-104),z.y+24,W<600?12.5:15,'#ffe9a8');}
     const[t,lo,la]=MIE[st.m],m=ekran(vec(lo,la));if(m.z>0){const u=.3;cx.beginPath();cx.arc(m.x,m.y,8+u*24,0,TAU);cx.globalAlpha=1-u;cx.strokeStyle=KOL.cel;cx.lineWidth=2.5;cx.stroke();cx.globalAlpha=1;gwiazda(m.x,m.y,9);napis(jz(t),m.x,m.y-25,W<600?18:23,KOL.cel);}}});},
