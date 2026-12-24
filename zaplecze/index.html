@@ -109,12 +109,13 @@ button{cursor:pointer;border:0;background:none;border-radius:0}
 (function(){
   // HASLO i LISTA wpisuje skrypty/zaplecze.py – nie edytuj ręcznie
   var HASLO=/*haslo*/'4321a760da61c4a13b6ecd7e745211daecd075eb2b0f992aafa967babf5b8cdc'/*/haslo*/;
-  var LISTA=/*lista*/[{"id": "grupy", "nazwa": "Losowanie grup", "ikona": "", "opis": "Dzieli klasę na grupy: losowo lub według zasad, z tematami, rolami i widokiem na rzutnik."}, {"id": "mapa-migracji", "nazwa": "Mapa migracji – karty postaci", "ikona": "", "opis": "Postacie z kart migracji: wybierz osobę, kliknij cel na mapie i zbierz klasową mapę strzałek."}, {"id": "minutnik", "nazwa": "Minutnik", "ikona": "", "opis": "Duży licznik czasu na tablicę: kartkówka, praca w grupach, przerwa na oddech."}]/*/lista*/;
+  var LISTA=/*lista*/[{"id": "grupy", "nazwa": "Losowanie grup", "ikona": "", "opis": "Dzieli klasę na grupy: losowo lub według zasad, z tematami, rolami i widokiem na rzutnik."}, {"id": "mapa-migracji", "nazwa": "Mapa migracji – karty postaci", "ikona": "", "opis": "Postacie z kart migracji: wybierz osobę, kliknij cel na mapie i zbierz klasową mapę strzałek."}, {"id": "minutnik", "nazwa": "Minutnik", "ikona": "", "opis": "Duży licznik czasu na tablicę: kartkówka, praca w grupach, przerwa na oddech."}, {"id": "quiz", "nazwa": "Quiz na żywo", "ikona": "❓", "opis": "Wklejasz swoje pytania, uczniowie dołączają telefonami i wybierają jedną z czterech odpowiedzi."}]/*/lista*/;
   // rysunki na kafelkach; narzędzie bez rysunku dostaje swój znak z LISTY
   var RYS={
     'grupy':'<circle cx="24" cy="22" r="10"/><path d="M8 52a16 16 0 0 1 32 0z"/><circle cx="76" cy="22" r="10"/><path d="M60 52a16 16 0 0 1 32 0z"/><circle cx="50" cy="60" r="10"/><path d="M34 90a16 16 0 0 1 32 0z"/><path class="s" d="M50 8v34M44 46L14 70M56 46l30 24" stroke-dasharray="7 6" style="stroke-width:3.5"/>',
     'mapa-migracji':'<circle cx="17" cy="78" r="9"/><circle class="o" cx="17" cy="78" r="3.5"/><path class="s" d="M20 63C24 34 40 20 58 26"/><path d="M55 14l17 17-23 7z"/><path d="M78 40a16 16 0 0 1 16 16c0 12-16 32-16 32S62 68 62 56a16 16 0 0 1 16-16z"/><circle class="o" cx="78" cy="56" r="6"/><path class="s" d="M32 80h20" stroke-dasharray="6 5" style="stroke-width:4"/>',
-    'minutnik':'<path d="M41 3h18v8H41zM46 9h8v12h-8zM78 20l8 8-7 7-8-8z"/><circle cx="50" cy="57" r="38"/><circle class="o" cx="50" cy="57" r="29"/><path d="M50 57V32a25 25 0 0 1 21.7 37.5z"/><circle cx="50" cy="57" r="5"/>'
+    'minutnik':'<path d="M41 3h18v8H41zM46 9h8v12h-8zM78 20l8 8-7 7-8-8z"/><circle cx="50" cy="57" r="38"/><circle class="o" cx="50" cy="57" r="29"/><path d="M50 57V32a25 25 0 0 1 21.7 37.5z"/><circle cx="50" cy="57" r="5"/>',
+    'quiz':'<path d="M6 8h41v38H6zM53 8h41v38H53zM6 54h41v38H6zM53 54h41v38H53z"/><path class="os" d="M61 73l9 10 16-20"/><circle class="o" cx="26.5" cy="27" r="7"/><path class="o" d="M73.5 17l11 19h-22zM19 65.500h15v15H19z"/>'
   };
   // brzegi kartek ucięte nożyczkami, każdy trochę inaczej
   var CIECIE=['0 1.8%,100% 0,99.2% 98.4%,.6% 100%','.8% 0,99.4% 1.4%,100% 100%,0 98.2%','0 .6%,99.2% 0,100% 98.8%,.9% 100%'];

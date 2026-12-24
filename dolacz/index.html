@@ -140,6 +140,9 @@ body.gplay{background:var(--noc)!important}
 .mlit button,.mlit i{display:grid;place-items:center;border:0;background:var(--k);color:#fff;font:800 clamp(4rem,24vw,8rem)/1 'Bricolage Grotesque',ZunIk,system-ui,sans-serif;min-height:150px;cursor:pointer}.mlit button:hover{box-shadow:inset 0 0 0 6px var(--krem)}
 #mp .mlit.jeden{display:block;padding:0;margin-top:26px}.mlit.jeden i{width:128px;min-height:128px;margin:auto;font-size:5rem;font-style:normal}
 .mhost.gsam #panel{max-width:none!important}.mhost.gsam #karta .gfoot{display:flex;gap:8px;margin:0;padding:0;border:0}.mhost.gsam #karta .ghint+.gfoot{margin-top:10px}.mhost.gsam #karta .gfoot .gbtn{margin:0}
+/* quiz nauczyciela: długie pytania i kolorowe odpowiedzi */
+.gq h2.dl{font-size:clamp(1.45rem,3.2vw,2.6rem);line-height:1.12}.gq h2.dl2{font-size:clamp(1.2rem,2.4vw,2rem);line-height:1.18}
+#mp .mopt.kol button{background:var(--k);color:#fff}#mp .mopt.kol button:nth-child(3){color:#131a10}#mp .mopt.kol kbd{color:inherit;font:800 1.7rem/1 'Bricolage Grotesque',ZunIk,system-ui,sans-serif}#mp .mopt.kol button:hover{box-shadow:inset 0 0 0 4px var(--krem)}
 /* zakładki czterech gier i drobiazgi ponad styl gry o państwach */
 .zg-zak button{display:inline-block}
 #ghud .gq h2{font-size:clamp(1.7rem,3.8vw,3rem)}
@@ -314,15 +317,15 @@ function nastepne(){czysc();R.i++;if(R.i>=R.pyt.length)return finisz();R.q=R.pyt
 function przyjmij(x,i,v,ms){if(R.faza!=='pyt'||i!==R.i||x.odp)return;if(A.klik(R.q)?!A.jest(v):!(Number.isInteger(v)&&v>=0&&v<R.tr.opts.length))return;const s=clamp((ms||0)/1000,0,R.lim||1e6);x.odp={v,s};licznik();}
 function licznik(){const o=online(),n=o.filter(x=>x.odp).length,e=$('#mile');if(e)e.textContent=n+'/'+o.length;if(o.length&&n===o.length){const i=R.i;R.to.push(setTimeout(()=>{if(R&&R.faza==='pyt'&&R.i===i)wynik();},600));}}
 function wynik(){if(R.faza!=='pyt')return;czysc();const d=R.tr.dob;let ok=0,all=0;
-  R.gr.forEach(x=>{if(!x.on&&!x.odp)return;all++;x.ok=!!x.odp&&x.odp.v===d;x.plus=x.ok?100+(R.lim&&c().kszyb?Math.round(100*(1-x.odp.s/R.lim)):0):0;x.pkt+=x.plus;if(x.ok)ok++;});
-  R.ile={};R.gr.forEach(x=>{if(x.odp)R.ile[x.odp.v]=(R.ile[x.odp.v]||0)+1;});R.brak=online().filter(x=>!x.odp).length;R.fakt=A.fakt(R.q);R.opis=A.opis?A.opis(R.q):'';R.stat.push({f:R.fakt,ok,all});R.faza='wyn';odsw();
+  R.gr.forEach(x=>{if(!x.on&&!x.odp)return;all++;x.ok=!!x.odp&&x.odp.v===d;x.plus=x.ok?100+(R.lim&&c().kszyb?Math.round(100*(1-x.odp.s/R.lim)):0):A.kara?A.kara(x):0;x.pkt+=x.plus;if(x.ok)ok++;});
+  R.ile={};R.gr.forEach(x=>{if(x.odp)R.ile[x.odp.v]=(R.ile[x.odp.v]||0)+1;});R.brak=online().filter(x=>!x.odp).length;R.fakt=A.fakt(R.q);R.opis=A.opis?A.opis(R.q):'';R.stat.push({f:R.fakt,ok,all});if(A.zapis)A.zapis();R.faza='wyn';odsw();
   A.kameraW(R.q);const b=$('#mdalej');if(b)b.focus({preventScroll:true});}
 function finisz(){czysc();R.q=null;R.faza='koniec';odsw();scrollTo(0,0);}
 setInterval(()=>{if(!R||R.faza!=='pyt')return;const s=(teraz_()-R.t0)/1000,e=$('#mczas');if(e){e.textContent=mmss(R.lim?Math.ceil(Math.max(0,R.lim-s)):s);e.parentNode.classList.toggle('low',!!R.lim&&R.lim-s<=5);}const u=$('#mbar');if(u)u.style.transform=`scaleX(${Math.max(0,1-s/R.lim)})`;if(R.lim&&s>=R.lim+1.2)wynik();},200); // chwila zapasu na odpowiedzi wysłane w ostatniej sekundzie
-function stanDoWszystkich(){const q=R.q,gr={};R.gr.forEach(x=>{gr[x.id]={imie:x.imie,pkt:x.pkt,msc:msc(x),ok:!!x.ok,plus:x.plus||0,odp:!!x.odp};});
-  SIEC.wyslij({t:'stan',nr:++R.nr,gra:R.gra,wyrz:[...R.wyrz],L,faza:R.faza,cfg:A.stan(),i:R.i,n:R.pyt.length,lim:R.lim||0,zost:R.faza==='pyt'&&R.lim?Math.max(0,R.lim-(teraz_()-R.t0)/1000):0,q:R.faza==='pyt'?{k:q.k,a:R.tr.at,b:R.tr.b,...(R.tr.lit?{lit:R.tr.opts.length}:{opts:R.tr.opts}),wid:A.klik(q)?A.wid(q):null}:null,fakt:R.faza==='wyn'?R.fakt:'',opis:R.faza==='wyn'?R.opis:'',gr,ile:R.gr.size});}
+function stanDoWszystkich(){const q=R.q,gr={};R.gr.forEach(x=>{gr[x.id]={imie:x.imie,pkt:x.pkt,msc:A.ukryj&&A.ukryj()?null:msc(x),ok:!!x.ok,plus:x.plus||0,odp:!!x.odp};});
+  SIEC.wyslij({t:'stan',nr:++R.nr,gra:R.gra,wyrz:[...R.wyrz],L,faza:R.faza,cfg:A.stan(),i:R.i,n:R.pyt.length,lim:R.lim||0,zost:R.faza==='pyt'&&R.lim?Math.max(0,R.lim-(teraz_()-R.t0)/1000):0,q:R.faza==='pyt'?{k:q.k,a:R.tr.at,b:R.tr.bt??R.tr.b,...(R.tr.kol?{kol:1}:{}),...(R.tr.lit?{lit:R.tr.opts.length}:{opts:R.tr.opts}),wid:A.klik(q)?A.wid(q):null}:null,fakt:R.faza==='wyn'?R.fakt:'',opis:R.faza==='wyn'?R.opis:'',gr,ile:R.gr.size});}
 function odsw(){rend();stanDoWszystkich();}
-const tabela=(l,plus)=>`<ol class="mtab">${l.map(x=>`<li class="${x.on?'':'off'}"><i>${msc(x)}</i><span>${esc(x.imie)}</span>${plus?`<small>${x.plus?'+'+x.plus:''}</small>`:''}<b>${num(x.pkt)}</b></li>`).join('')}</ol>`;
+const tabela=(l,plus)=>`<ol class="mtab">${l.map(x=>`<li class="${x.on?'':'off'}"><i>${msc(x)}</i><span>${esc(x.imie)}</span>${plus?`<small>${x.plus?(x.plus>0?'+':'−')+Math.abs(x.plus):''}</small>`:''}<b>${num(x.pkt)}</b></li>`).join('')}</ol>`;
 const litera=i=>`<em class="mli" style="--k:${KLIT[i]}">${LIT[i]}</em>`;
 function slupki(){const q=R.q,d=R.tr.dob,w=A.klik(q)?[[d,R.ile[d]||0],...Object.entries(R.ile).filter(([k])=>k!==d).sort((a,b)=>b[1]-a[1]).slice(0,5)].map(([k,n])=>[A.nazwa(k),n,k===d]):R.tr.opts.map((o,i)=>[(R.tr.lit?'':LIT[i]+'. ')+o,R.ile[i]||0,i===d,R.tr.lit&&i]);if(R.brak)w.push([t('brak'),R.brak,null]);
   const m=Math.max(1,...w.map(x=>x[1]));return`<ul class="mslup">${w.map(([n,k,o,l])=>`<li class="${o?'o':o===false?'x':'n'}"><u style="width:${100*k/m}%"></u><span>${Number.isInteger(l)?litera(l):''}${esc(n)}</span><b>${k}</b></li>`).join('')}</ul>`;}
@@ -354,21 +357,23 @@ function odTablicy(d){if(d.t==='niema'){if(U.faza==='lacze'){wypad(t('niema'));}
 function wyslijOdp(v){const d=U.st;if(U.sent||U.min||!d||d.faza!=='pyt'||v==null)return;U.sent=true;U.wyb=v;SIEC.wyslij({t:'odp',id:U.id,gra:d.gra,i:d.i,v,ms:teraz_()-U.t0});rend();}
 if(UCZ)setInterval(()=>{const d=U.st;if(U.faza!=='gra'||!d||d.faza!=='pyt'||U.sent||U.min)return;const s=(teraz_()-U.t0)/1000,e=$('#mczas');if(e){e.textContent=mmss(d.lim?Math.ceil(Math.max(0,d.lim-s)):s);e.parentNode.classList.toggle('low',!!d.lim&&d.lim-s<=5);}const u=$('#mbar');if(u)u.style.transform=`scaleX(${Math.max(0,1-s/d.lim)})`;
   if(d.lim&&s>=d.lim){if(U.wyb!=null)wyslijOdp(U.wyb);else{U.min=true;rend();}}},200);
+const dlug=s=>s.length>130?' class="dl2"':s.length>55?' class="dl"':''; // długie pytania z quizu nauczyciela mniejszą czcionką
 function uczWidok(){const d=U.st,kom=(h,p,kl='',r='')=>({pel:1,mp:`<div class="mkom ${kl}"><h2>${h}</h2>${p?`<p>${p}</p>`:''}${r}</div>`});
   if(U.faza==='wejscie')return{pel:1,mp:`<form class="mwej" id="mwej"><h1>${A.tytul()}</h1>${U.info?`<p class="minf" role="alert">${esc(U.info)}</p>`:''}<label>${t('kod')}<input name="kod" inputmode="numeric" maxlength="5" autocomplete="off" required pattern="[0-9]{5}" value="${esc(U.kod)}"></label><label>${t('imie')}<input name="imie" maxlength="16" autocomplete="off" autocapitalize="words" required value="${esc(U.imie)}"><small>${t('imieP')}</small></label><button class="gbtn big">${t('wejdz')}</button></form>`};
   if(U.faza==='lacze')return kom(t('lacze'),'');
-  const wyn=`<div class="mja"><b>${num(U.ja.pkt)} ${t('pkt')}</b><span>${t('msc',U.ja.msc,d.ile)}</span></div>`;
+  const wyn=`<div class="mja"><b>${num(U.ja.pkt)} ${t('pkt')}</b>${U.ja.msc?`<span>${t('msc',U.ja.msc,d.ile)}</span>`:''}</div>`;
   if(d.faza==='lobby')return kom(esc(U.ja.imie),t('jest')+'. '+t('czekaj'));
-  if(d.faza==='wyn')return kom(U.ja.ok?t('dob')+' +'+U.ja.plus:t(U.ja.odp?'zle':'nic'),`<b>${esc(d.fakt)}</b>${d.opis?'<br>'+esc(d.opis):''}`,U.ja.ok?'ok':'bad',wyn);
+  if(d.faza==='wyn')return kom(U.ja.ok?t('dob')+' +'+U.ja.plus:t(U.ja.odp?'zle':'nic')+(U.ja.plus<0?' −'+-U.ja.plus:''),`<b>${esc(d.fakt)}</b>${d.opis?'<br>'+esc(d.opis):''}`,U.ja.ok?'ok':'bad',wyn);
+  if(d.faza==='koniec'&&!U.ja.msc)return kom(t('koniec'),`${num(U.ja.pkt)} ${t('pkt')}`,'',`<p>${t('doLobby')}</p>`);
   if(d.faza==='koniec')return kom(t('msc',U.ja.msc,d.ile),`${num(U.ja.pkt)} ${t('pkt')}`,U.ja.msc<=3?'ok':'',`<p>${t('doLobby')}</p>`);
   if(U.sent)return kom(t('wysl'),t('czekajR'),'',d.q&&d.q.lit&&LIT[U.wyb]?`<div class="mlit jeden"><i style="--k:${KLIT[U.wyb]}" aria-label="${t('twoja')}: ${LIT[U.wyb]}">${LIT[U.wyb]}</i></div>`:'');if(U.min)return kom(t('minal'),t('czekajR'));
-  const q=d.q,hud=`<div class="gh-in"><div class="gq"><p>${esc(q.a)}</p><h2>${esc(q.b)}</h2></div><div class="gst"><div><small>${t('task')}</small><b>${d.i+1}/${d.n}</b></div><div><small>${t('clock')}</small><b id="mczas"></b></div></div></div>${d.lim?'<div class="gtrack"><u id="mbar"></u></div>':''}`;
+  const q=d.q,hud=`<div class="gh-in"><div class="gq"><p>${esc(q.a)}</p><h2${dlug(q.b)}>${esc(q.b)}</h2></div><div class="gst"><div><small>${t('task')}</small><b>${d.i+1}/${d.n}</b></div><div><small>${t('clock')}</small><b id="mczas"></b></div></div></div>${d.lim?'<div class="gtrack"><u id="mbar"></u></div>':''}`;
   if(q.lit)return{pel:1,hud,mp:`<div class="mlit">${Array.from({length:q.lit},(_,i)=>`<button data-m="odp" data-v="${i}" style="--k:${KLIT[i]}">${LIT[i]}</button>`).join('')}</div>`};
-  if(q.opts)return{pel:1,hud,mp:`<div class="mopt gopts">${q.opts.map((x,i)=>`<button data-m="odp" data-v="${i}"><kbd>${LIT[i]}</kbd>${esc(x)}</button>`).join('')}</div>`};
+  if(q.opts)return{pel:1,hud,mp:`<div class="mopt gopts${q.kol?' kol':''}">${q.opts.map((x,i)=>`<button data-m="odp" data-v="${i}"${q.kol?` style="--k:${KLIT[i]}"`:''}><kbd>${LIT[i]}</kbd>${esc(x)}</button>`).join('')}</div>`};
   return{hud,sam:1,karta:`<p class="ghint">${t(U.wyb?'zazn':'tapnij')}</p><div class="gfoot"><button class="gbtn mwys" data-m="wyslij" ${U.wyb?'':'disabled'}>${t('wyslij')}</button></div>`};}
 
 // ==================== WSPÓLNY WIDOK ====================
-function rend(){document.documentElement.lang=L;document.title=A.tytul();const w=UCZ?uczWidok():hostWidok(),b=document.body.classList;b.add('gplay');b.remove('gkon','gklik');b.toggle('gsam',!!w.sam);b.toggle('mpel',!!w.pel);b.toggle('mhost',!UCZ);
+function rend(){document.documentElement.lang=L;document.title=A.tytul();const w=UCZ?uczWidok():A.widok&&A.widok()||hostWidok(),b=document.body.classList;b.add('gplay');b.remove('gkon','gklik');b.toggle('gsam',!!w.sam);b.toggle('mpel',!!w.pel);b.toggle('mhost',!UCZ);
   const h=$('#ghud');h.hidden=!w.hud;h.innerHTML=w.hud||'';const m=$('#mp');m.hidden=!w.pel;
   // wpisywanego pseudonimu nie wolno zgubić przy odświeżeniu
   m.innerHTML=w.pel?w.mp:'';$('#karta').innerHTML=w.karta||'';$('#karta').scrollTop=0;m.scrollTop=0;

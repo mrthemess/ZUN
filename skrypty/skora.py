@@ -181,6 +181,7 @@ body{background:var(--bg)!important;color:var(--ink)!important}
 :focus-visible{outline-color:var(--ink)!important}
 """
 ZAPLECZE = {
+    'zaplecze/quiz': '.gseg button[aria-pressed=true]{background:#101715}CIEMNE{.gseg button[aria-pressed=true]{background:#c2cb68;color:#131a10}}',
     'zaplecze/minutnik': """#t{font:800 min(35vw,54vh)/.95 'Bricolage Grotesque',system-ui,sans-serif;font-stretch:80%;letter-spacing:-.01em;display:flex;justify-content:center}#t span{width:1ch;text-align:center}
 #t.end{color:light-dark(#8a1420,#ff9d9d)}
 button{font:700 1.15rem 'Atkinson Hyperlegible',ZunIk,sans-serif;background:var(--paper);color:var(--ink);border:2px solid var(--line);padding:13px 20px}
